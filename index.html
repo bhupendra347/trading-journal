@@ -2483,6 +2483,333 @@
       });
     })();
   </script>
+<!-- ==================== FIREBASE PRIVATE LOGIN (GOOGLE + EMAIL) ==================== -->
+  <div id="fb-auth-overlay" class="fixed inset-0 z-[100] bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 my-auto">
+      <!-- Brand Header -->
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <h2 id="fb-auth-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Trader Login</h2>
+        <p id="fb-auth-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Apna private trading journal access karne ke liye login karein</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="fb-loading-box" class="py-8 text-center text-sm font-medium text-slate-500 dark:text-slate-400">
+        Checking account session...
+      </div>
+
+      <!-- Error / Info Alert -->
+      <div id="fb-auth-alert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+      <!-- Auth Controls Container (Google Button + Email Form) -->
+      <div id="fb-auth-controls" class="hidden space-y-4">
+        <!-- 1-Click Google Sign-In Button -->
+        <button type="button" id="fb-google-btn" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-100 text-sm font-bold shadow-sm flex items-center justify-center gap-2.5 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+          <span class="shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">or with email</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+
+        <!-- Email / Password Form -->
+        <form id="fb-auth-form" class="space-y-4">
+          <div>
+            <label for="fb-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+            <input type="email" id="fb-email" required placeholder="trader@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="fb-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+            <input type="password" id="fb-password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+
+          <button type="submit" id="fb-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+            Login to Journal
+          </button>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <button type="button" id="fb-reset-btn" class="text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium">
+              Forgot Password?
+            </button>
+            <button type="button" id="fb-toggle-mode" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
+              New Trader? Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      sendPasswordResetEmail,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 👇 YAHAN APNA FIREBASE CONFIG PASTE KAREIN (Step 5 se copy kiya hua) 👇
+    // =========================================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyDXuteW_5NUfnGFIK5PabPp_BkxgKIKBIY",
+  authDomain: "journaltrades-d8c6e.firebaseapp.com",
+  projectId: "journaltrades-d8c6e",
+  storageBucket: "journaltrades-d8c6e.firebasestorage.app",
+  messagingSenderId: "1097286702756",
+  appId: "1:1097286702756:web:f39bf8d3be0af312777831"
+};
+
+    const overlay = document.getElementById('fb-auth-overlay');
+    const loadingBox = document.getElementById('fb-loading-box');
+    const authControls = document.getElementById('fb-auth-controls');
+    const authForm = document.getElementById('fb-auth-form');
+    const googleBtn = document.getElementById('fb-google-btn');
+    const alertBox = document.getElementById('fb-auth-alert');
+    const titleEl = document.getElementById('fb-auth-title');
+    const subtitleEl = document.getElementById('fb-auth-subtitle');
+    const submitBtn = document.getElementById('fb-submit-btn');
+    const toggleBtn = document.getElementById('fb-toggle-mode');
+    const resetBtn = document.getElementById('fb-reset-btn');
+    const emailInput = document.getElementById('fb-email');
+    const passInput = document.getElementById('fb-password');
+
+    let isSignUpMode = false;
+    let currentUser = null;
+
+    function showAuthAlert(msg, type = 'error') {
+      alertBox.textContent = msg;
+      alertBox.className = type === 'success'
+        ? 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+        : 'p-3 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+      alertBox.classList.remove('hidden');
+    }
+
+    function hideAuthAlert() {
+      alertBox.classList.add('hidden');
+    }
+
+    // Check agar user ne abhi apna Firebase Config nahi dala hai
+    if (firebaseConfig.apiKey === "YAHAN_API_KEY_DALEIN") {
+      loadingBox.classList.add('hidden');
+      showAuthAlert("Pehle index.html mein apna Firebase Config paste karein (Step 5 & 6 dekhein).", "error");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const googleProvider = new GoogleAuthProvider();
+      const db = getFirestore(app);
+
+      // Header mein Logout button automatically add karein
+      function ensureLogoutButton(label) {
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (!themeBtn) return;
+
+        let logoutBtn = document.getElementById('fb-logout-btn');
+        if (!logoutBtn) {
+          themeBtn.insertAdjacentHTML('afterend', `
+            <button id="fb-logout-btn" title="Logout (${label})" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 text-xs font-bold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span class="hidden sm:inline">Logout</span>
+            </button>
+          `);
+          logoutBtn = document.getElementById('fb-logout-btn');
+          logoutBtn.addEventListener('click', async () => {
+            await signOut(auth);
+            if (typeof showToast === 'function') showToast('Logged out safely!', 'info');
+          });
+        } else {
+          logoutBtn.title = `Logout (${label})`;
+          logoutBtn.classList.remove('hidden');
+        }
+      }
+
+      // Cloud mein Trades aur Settings save karne ke functions connect karein
+      async function syncUserCloudData() {
+        if (!currentUser) return;
+        try {
+          await setDoc(doc(db, "users", currentUser.uid), {
+            email: currentUser.email || '',
+            name: currentUser.displayName || '',
+            trades: state.trades,
+            settings: state.settings,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Cloud sync error:", err);
+          if (typeof showToast === 'function') showToast("Cloud save failed. Check internet/rules.", "error");
+        }
+      }
+
+      window.saveTradesToStorage = function () {
+        syncUserCloudData();
+      };
+
+      window.saveSettingsToStorage = function () {
+        syncUserCloudData();
+      };
+
+      // Google Sign-In Click Handler
+      googleBtn.addEventListener('click', async () => {
+        hideAuthAlert();
+        googleBtn.disabled = true;
+        googleBtn.classList.add('opacity-60');
+        try {
+          await signInWithPopup(auth, googleProvider);
+        } catch (err) {
+          let msg = 'Google login fail ho gaya. Dobara try karein.';
+          if (err.code === 'auth/popup-closed-by-user') msg = 'Aapne Google login popup band kar diya.';
+          else if (err.code === 'auth/popup-blocked') msg = 'Browser ne popup block kar diya hai. Please popup allow karein.';
+          else if (err.code === 'auth/unauthorized-domain') msg = 'Firebase Console → Authentication → Settings → Authorized domains mein apna GitHub domain add karein.';
+          showAuthAlert(msg, 'error');
+        } finally {
+          googleBtn.disabled = false;
+          googleBtn.classList.remove('opacity-60');
+        }
+      });
+
+      // Login vs Create Account mode switch
+      toggleBtn.addEventListener('click', () => {
+        isSignUpMode = !isSignUpMode;
+        hideAuthAlert();
+        if (isSignUpMode) {
+          titleEl.textContent = 'Create Trader Account';
+          subtitleEl.textContent = 'Naya private trading journal account banayein';
+          submitBtn.textContent = 'Create Account';
+          toggleBtn.textContent = 'Already have an account? Login';
+        } else {
+          titleEl.textContent = 'Trader Login';
+          subtitleEl.textContent = 'Apna private trading journal access karne ke liye login karein';
+          submitBtn.textContent = 'Login to Journal';
+          toggleBtn.textContent = 'New Trader? Create Account';
+        }
+      });
+
+      // Form Submit (Email Login ya Sign Up)
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAuthAlert();
+        const email = emailInput.value.trim();
+        const password = passInput.value;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = isSignUpMode ? 'Creating account...' : 'Logging in...';
+
+        try {
+          if (isSignUpMode) {
+            await createUserWithEmailAndPassword(auth, email, password);
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+          }
+          authForm.reset();
+        } catch (err) {
+          let msg = 'Login fail ho gaya. Dobara try karein.';
+          if (err.code === 'auth/email-already-in-use') msg = 'Yeh email pehle se registered hai. Please Login karein.';
+          else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'Email ya Password galat hai.';
+          else if (err.code === 'auth/weak-password') msg = 'Password kam se kam 6 characters ka hona chahiye.';
+          else if (err.code === 'auth/invalid-email') msg = 'Please sahi email address dalein.';
+          showAuthAlert(msg, 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = isSignUpMode ? 'Create Account' : 'Login to Journal';
+        }
+      });
+
+      // Forgot Password
+      resetBtn.addEventListener('click', async () => {
+        hideAuthAlert();
+        const email = emailInput.value.trim();
+        if (!email) {
+          showAuthAlert('Pehle upar apna Email Address likhein, phir Forgot Password dabayein.', 'error');
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showAuthAlert('Password reset link aapke email par bhej diya gaya hai!', 'success');
+        } catch (err) {
+          showAuthAlert('Reset email bhejne mein error aaya. Email check karein.', 'error');
+        }
+      });
+
+      // User Login/Logout Status Listener
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+
+        if (user) {
+          loadingBox.textContent = 'Loading your private journal...';
+          loadingBox.classList.remove('hidden');
+          authControls.classList.add('hidden');
+          hideAuthAlert();
+
+          try {
+            const userRef = doc(db, "users", user.uid);
+            const snap = await getDoc(userRef);
+
+            if (snap.exists()) {
+              const data = snap.data();
+              state.trades = Array.isArray(data.trades) ? data.trades : [];
+              if (data.settings) {
+                state.settings = { ...state.settings, ...data.settings };
+              }
+            } else {
+              // Naye trader ke liye bilkul fresh empty private journal
+              state.trades = [];
+              state.settings = { currency: '₹', initialBalance: 10000, darkMode: state.settings.darkMode };
+              await syncUserCloudData();
+            }
+
+            if (typeof dismissDemoBanner === 'function') dismissDemoBanner();
+            if (typeof applyTheme === 'function') applyTheme();
+            if (typeof refreshCurrentView === 'function') refreshCurrentView();
+
+            ensureLogoutButton(user.displayName || user.email || 'Trader');
+            overlay.classList.add('hidden');
+          } catch (err) {
+            console.error('Firestore load error:', err);
+            loadingBox.classList.add('hidden');
+            authControls.classList.remove('hidden');
+            showAuthAlert('Database connect nahi ho paya. Step 3 & 4 (Firestore Rules) check karein.', 'error');
+          }
+        } else {
+          // Logged out: data clear karein aur login screen dikhayein
+          state.trades = [];
+          const logoutBtn = document.getElementById('fb-logout-btn');
+          if (logoutBtn) logoutBtn.classList.add('hidden');
+          if (typeof refreshCurrentView === 'function') refreshCurrentView();
+
+          loadingBox.classList.add('hidden');
+          authControls.classList.remove('hidden');
+          overlay.classList.remove('hidden');
+        }
+      });
+    }
+  </script>
 </body>
 </html>
 ```
