@@ -3182,9 +3182,132 @@
             const safeEmail = String(r.email || '').replace(/</g, '&lt;');
             const safeUtr = String(r.utr || '').replace(/</g, '&lt;');
             const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
+html += `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs space-y-0.5">
+                  <p class="font-bold text-slate-900 dark:text-white">${safeEmail}</p>
+                  <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono">${safeUtr}</strong></p>
+                  <p class="text-[11px] text-slate-400">${dateStr}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">30d (₹99)</button>
+                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">365d (₹798)</button>
+                  <button type="button" onclick="window.rejectSubRequest('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
+                </div>
+              </div>`;
+          });
+          listEl.innerHTML = html;
+        } catch (err) {
+          console.error('Admin load error:', err);
+          listEl.innerHTML = '<p class="text-xs text-rose-500">Requests load nahi ho paayi. Firestore Rules mein ADMIN_EMAIL check karein.</p>';
+        }
+      };
 
-            html += `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:bord
-</body>
+      window.approveSubRequest = async function (reqId, uid, email, planType) {
+        if (!subState.isOwner) return;
+        const days = planType === 'annual' ? 365 : 30;
+        const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+
+        try {
+          await setDoc(doc(db, 'subscriptions', uid), {
+            email,
+            plan: planType,
+            active: true,
+            activatedAt: new Date().toISOString(),
+            expiresAt
+          });
+          await updateDoc(doc(db, 'payment_requests', reqId), { status: 'approved' });
+          if (typeof showToast === 'function') showToast(`${email} ko ${days} din ka Pro activate ho gaya!`, 'success');
+          window.loadAdminRequests();
+        } catch (err) {
+          console.error('Approve error:', err);
+          if (typeof showToast === 'function') showToast('Activation failed. Check rules.', 'error');
+        }
+      };
+
+      window.rejectSubRequest = async function (reqId) {
+        if (!subState.isOwner) return;
+        try {
+          await deleteDoc(doc(db, 'payment_requests', reqId));
+          if (typeof showToast === 'function') showToast('Request rejected.', 'info');
+          window.loadAdminRequests();
+        } catch (err) {
+          console.error('Reject error:', err);
+        }
+      };
+
+      // ==================== HOOK 60-TRADE LIMIT ====================
+      // 1. "+ Log Trade" button par check (Edit hamesha allowed rahega)
+      const origOpenTradeModal = window.openTradeModal;
+      window.openTradeModal = function (tradeId = null) {
+        if (!tradeId && !canAddNewTrade()) {
+          window.openSubModal(`Aapne apne ${SUB_CONFIG.FREE_TRADE_LIMIT} free trades poore kar liye hain. Aage aur trades save karne ke liye Pro lein!`);
+          return;
+        }
+        if (typeof origOpenTradeModal === 'function') origOpenTradeModal(tradeId);
+      };
+
+      // 2. Trade Submit par double-check + badge update
+      const origHandleTradeSubmit = window.handleTradeSubmit;
+      window.handleTradeSubmit = function (e) {
+        const editingId = document.getElementById('trade-id')?.value;
+        if (!editingId && !canAddNewTrade()) {
+          e.preventDefault();
+          if (typeof closeTradeModal === 'function') closeTradeModal();
+          window.openSubModal(`Aapne apne ${SUB_CONFIG.FREE_TRADE_LIMIT} free trades poore kar liye hain!`);
+          return;
+        }
+        if (typeof origHandleTradeSubmit === 'function') origHandleTradeSubmit(e);
+        setTimeout(updatePlanBadge, 150);
+      };
+
+      // 3. View refresh par badge sync rakhein
+      const origRefresh = window.refreshCurrentView;
+      window.refreshCurrentView = function () {
+        if (typeof origRefresh === 'function') origRefresh();
+        updatePlanBadge();
+      };
+
+      // ==================== LOAD USER SUBSCRIPTION ON LOGIN ====================
+      onAuthStateChanged(auth, async (user) => {
+        subState.user = user;
+        subState.isOwner = false;
+        subState.isPro = false;
+        subState.plan = 'free';
+        subState.expiresAt = null;
+
+        if (!user) {
+          const badge = document.getElementById('sub-plan-badge');
+          if (badge) badge.remove();
+          return;
+        }
+
+        // Check Owner (100% Free & Unlimited Forever)
+        if ((user.email || '').toLowerCase() === SUB_CONFIG.ADMIN_EMAIL.toLowerCase()) {
+          subState.isOwner = true;
+          subState.isPro = true;
+          subState.plan = 'owner';
+        } else {
+          // Firestore se user ka subscription check karein
+          try {
+            const subSnap = await getDoc(doc(db, 'subscriptions', user.uid));
+            if (subSnap.exists()) {
+              const s = subSnap.data();
+              if (s.active && s.expiresAt && new Date(s.expiresAt) > new Date()) {
+                subState.isPro = true;
+                subState.plan = s.plan || 'pro';
+                subState.expiresAt = s.expiresAt;
+              }
+            }
+          } catch (err) {
+            console.error('Subscription check error:', err);
+          }
+        }
+
+        setTimeout(updatePlanBadge, 400);
+      });
+    });
+  </script>
+ </body>
 </html>
 ```
