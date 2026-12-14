@@ -791,15 +791,15 @@
   <script>
     /**
      * =========================================================================
-     * TRADEFLOW — CLIENT-SIDE TRADING JOURNAL APPLICATION
+     * TRADEBOOK — CLIENT-SIDE TRADING JOURNAL APPLICATION
      * Storage: Browser localStorage (GitHub Pages Ready, 100% Private)
      * =========================================================================
      */
 
     const STORAGE_KEYS = {
-      TRADES: 'tradeflow_trades_v1',
-      SETTINGS: 'tradeflow_settings_v1',
-      DEMO_DISMISSED: 'tradeflow_demo_dismissed_v1'
+      TRADES: 'tradebook_trades_v1',
+      SETTINGS: 'tradebook_settings_v1',
+      DEMO_DISMISSED: 'tradebook_demo_dismissed_v1'
     };
 
     // Global Application State
@@ -2042,7 +2042,7 @@
       ]);
 
       const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      triggerDownload(csvContent, `TradeFlow_Journal_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
+      triggerDownload(csvContent, `TradeBook_Journal_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
       showToast('Exported journal to CSV!', 'success');
     }
 
@@ -2052,7 +2052,7 @@
         settings: state.settings,
         trades: state.trades
       };
-      triggerDownload(JSON.stringify(payload, null, 2), `TradeFlow_Backup_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+      triggerDownload(JSON.stringify(payload, null, 2), `TradeBook_Backup_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
       showToast('JSON backup downloaded!', 'success');
     }
 
@@ -2958,7 +2958,7 @@
       MONTHLY_PRICE: 99,                  // ₹99 / month (30 days)
       ANNUAL_PRICE: 798,                  // ₹798 / year (365 days)
       UPI_ID: "singhbhupendra8236-1@okhdfcbank",           // 👈 Apna UPI ID dalein (GPay / PhonePe / Paytm)
-      PAYEE_NAME: "TradeFlow Pro",        // Payment app mein dikhne wala naam
+      PAYEE_NAME: "TradeBook Pro",        // Payment app mein dikhne wala naam
       MONTHLY_PAY_LINK: "",               // Optional: Razorpay ₹99 link (khali chhod dein toh UPI khulega)
       ANNUAL_PAY_LINK: ""                 // Optional: Razorpay ₹798 link (khali chhod dein toh UPI khulega)
     };
