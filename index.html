@@ -2779,7 +2779,7 @@
         }
         try {
           await sendPasswordResetEmail(auth, email);
-          showAuthAlert('Check email spam folder for password reset link!', 'success');
+          showAuthAlert('Check your email for password reset link!', 'success');
         } catch (err) {
           showAuthAlert('Reset email bhejne mein error aaya. Email check karein.', 'error');
         }
