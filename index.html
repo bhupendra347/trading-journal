@@ -2619,34 +2619,66 @@
       const auth = getAuth(app);
       const googleProvider = new GoogleAuthProvider();
       const db = getFirestore(app);
-
-      // Header mein Logout button automatically add karein
+// Header mein Logged-in Email + Logout Confirmation Popup add karein
       function ensureLogoutButton(label) {
         const themeBtn = document.getElementById('theme-toggle-btn');
         if (!themeBtn) return;
 
-        let logoutBtn = document.getElementById('fb-logout-btn');
-        if (!logoutBtn) {
+        const userEmail = (currentUser && currentUser.email) || label || 'Trader';
+
+        let box = document.getElementById('fb-logout-btn');
+        if (!box) {
           themeBtn.insertAdjacentHTML('afterend', `
-            <button id="fb-logout-btn" title="Logout (${label})" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 text-xs font-bold transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-              <span class="hidden sm:inline">Logout</span>
-            </button>
+            <div id="fb-logout-btn" class="inline-flex items-center gap-2">
+              <div id="fb-user-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 max-w-[180px]" title="">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span id="fb-user-email-text" class="truncate"></span>
+              </div>
+              <button type="button" id="fb-logout-action" title="Logout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 text-xs font-bold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span class="hidden sm:inline">Logout</span>
+              </button>
+            </div>
           `);
-          logoutBtn = document.getElementById('fb-logout-btn');
-          logoutBtn.addEventListener('click', async () => {
-            await signOut(auth);
-            if (typeof showToast === 'function') showToast('Logged out safely!', 'info');
+
+          const logoutAction = document.getElementById('fb-logout-action');
+          logoutAction.addEventListener('click', () => {
+            const activeEmail = (currentUser && currentUser.email) || 'your account';
+            const doLogout = async () => {
+              await signOut(auth);
+              if (typeof showToast === 'function') showToast('Logged out safely!', 'info');
+            };
+
+            if (typeof openConfirmModal === 'function') {
+              openConfirmModal(
+                'Logout karna chahte hain?',
+                `Logged in as: ${activeEmail}`,
+                doLogout
+              );
+            } else if (window.confirm(`Logged in as: ${activeEmail}\n\nKya aap logout karna chahte hain?`)) {
+              doLogout();
+            }
           });
-        } else {
-          logoutBtn.title = `Logout (${label})`;
-          logoutBtn.classList.remove('hidden');
+        }
+
+        const emailTextEl = document.getElementById('fb-user-email-text');
+        const userPill = document.getElementById('fb-user-pill');
+        if (emailTextEl) emailTextEl.textContent = userEmail;
+        if (userPill) userPill.title = `Logged in as: ${userEmail}`;
+
+        box = document.getElementById('fb-logout-btn');
+        if (box) box.classList.remove('hidden');
+
+        // Mobile + Desktop dono ke liye Settings modal mein bhi email dikhayein
+        const settingsSub = document.querySelector('#settings-modal p.text-xs');
+        if (settingsSub) {
+          settingsSub.textContent = `Logged in as: ${userEmail}`;
         }
       }
-
-      // Cloud mein Trades aur Settings save karne ke functions connect karein
+     
+ // Cloud mein Trades aur Settings save karne ke functions connect karein
       async function syncUserCloudData() {
         if (!currentUser) return;
         try {
