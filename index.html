@@ -2838,7 +2838,9 @@
       });
     }
   </script>
-<!-- ==================== SUBSCRIPTION SYSTEM (60 FREE + ₹99/MO + ₹798/YR) ==================== -->
+<!-- ==================== SUBSCRIPTION SYSTEM (60 FREE + ₹99/MO + ₹798/YR + QR) ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <!-- Upgrade / Pricing Modal -->
   <div id="sub-upgrade-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-auto overflow-hidden">
@@ -2853,14 +2855,14 @@
         </button>
       </div>
 
-      <div class="p-5 space-y-5">
+      <div class="p-5 space-y-4">
         <!-- Plan Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Monthly Plan -->
-          <div id="plan-card-monthly" onclick="window.selectSubPlan('monthly')" class="cursor-pointer p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative">
+          <div id="plan-card-monthly" onclick="window.selectSubPlan('monthly')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative">
             <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Pro</p>
-            <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">₹99 <span class="text-xs font-medium text-slate-400">/ month</span></p>
-            <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 space-y-1">
+            <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹99 <span class="text-xs font-medium text-slate-400">/ month</span></p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
               <li>✓ Unlimited Trades Save</li>
               <li>✓ Cloud Sync &amp; All Charts</li>
               <li>✓ 30 Days Validity</li>
@@ -2868,11 +2870,11 @@
           </div>
 
           <!-- Annual Plan -->
-          <div id="plan-card-annual" onclick="window.selectSubPlan('annual')" class="cursor-pointer p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative">
+          <div id="plan-card-annual" onclick="window.selectSubPlan('annual')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative">
             <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-sm">SAVE ₹390</span>
             <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Annual Pro</p>
-            <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">₹798 <span class="text-xs font-medium text-slate-400">/ year</span></p>
-            <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 space-y-1">
+            <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹798 <span class="text-xs font-medium text-slate-400">/ year</span></p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
               <li>✓ Unlimited Trades Save</li>
               <li>✓ Sirf ₹66.5/month padega</li>
               <li>✓ 365 Days Full Access</li>
@@ -2880,25 +2882,38 @@
           </div>
         </div>
 
-        <!-- Step 1: Payment Box -->
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Step 1: Payment Karein (<span id="sub-selected-price" class="text-indigo-600 dark:text-indigo-400">₹798 — Annual</span>)</p>
-          </div>
-          <div id="sub-upi-box" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-            <div class="text-xs">
-              <span class="text-slate-400 block text-[11px]">UPI ID (GPay / PhonePe / Paytm):</span>
-              <strong id="sub-upi-text" class="font-mono text-slate-900 dark:text-white select-all">yourupi@bank</strong>
+        <!-- Step 1: QR Code + UPI Payment Box -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
+            Step 1: Scan QR ya UPI se Pay Karein (<span id="sub-selected-price" class="text-indigo-600 dark:text-indigo-400">₹798 — Annual</span>)
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3.5">
+            <!-- White-padded QR Box (works cleanly in Dark Mode too) -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 flex flex-col items-center">
+              <div id="sub-qr-code" class="w-[136px] h-[136px] flex items-center justify-center"></div>
+              <span class="text-[10px] font-bold text-slate-500 mt-1">GPay · PhonePe · Paytm</span>
             </div>
-            <button type="button" id="sub-copy-upi-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold transition">Copy UPI</button>
+
+            <!-- UPI ID + Action Button -->
+            <div class="flex-1 w-full space-y-2.5">
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs min-w-0">
+                  <span class="text-slate-400 block text-[11px]">UPI ID:</span>
+                  <strong id="sub-upi-text" class="font-mono text-slate-900 dark:text-white select-all break-all">singhbhupendra8236-1@okhdfcbank</strong>
+                </div>
+                <button type="button" id="sub-copy-upi-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold shrink-0 transition">Copy</button>
+              </div>
+
+              <a id="sub-pay-btn" href="#" class="block w-full text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                Scan QR with Phone to Pay ₹798
+              </a>
+            </div>
           </div>
-          <a id="sub-pay-btn" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-            Pay ₹798 Now
-          </a>
         </div>
 
         <!-- Step 2: Submit UTR / Transaction ID -->
-        <form id="sub-utr-form" class="space-y-2.5">
+        <form id="sub-utr-form" class="space-y-2">
           <label for="sub-utr-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
             Step 2: Payment ke baad UTR / Transaction ID dalein
           </label>
@@ -2950,17 +2965,17 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
-    // 👇 YAHAN APNI DETAILS SET KAREIN 👇
+    // SUBSCRIPTION CONFIGURATION
     // =========================================================================
     const SUB_CONFIG = {
-      ADMIN_EMAIL: "singhbhupendra8236@gmail.com", // 👈 Apna Gmail dalein (Aapke liye 100% FREE + Admin Panel)
-      FREE_TRADE_LIMIT: 60,               // Free users ke liye 60 trades limit
-      MONTHLY_PRICE: 99,                  // ₹99 / month (30 days)
-      ANNUAL_PRICE: 798,                  // ₹798 / year (365 days)
-      UPI_ID: "singhbhupendra8236-1@okhdfcbank",           // 👈 Apna UPI ID dalein (GPay / PhonePe / Paytm)
-      PAYEE_NAME: "TradeBook Pro",        // Payment app mein dikhne wala naam
-      MONTHLY_PAY_LINK: "",               // Optional: Razorpay ₹99 link (khali chhod dein toh UPI khulega)
-      ANNUAL_PAY_LINK: ""                 // Optional: Razorpay ₹798 link (khali chhod dein toh UPI khulega)
+      ADMIN_EMAIL: "singhbhupendra8236@gmail.com",
+      FREE_TRADE_LIMIT: 60,
+      MONTHLY_PRICE: 99,
+      ANNUAL_PRICE: 798,
+      UPI_ID: "singhbhupendra8236-1@okhdfcbank",
+      PAYEE_NAME: "TradeBook Pro",
+      MONTHLY_PAY_LINK: "",
+      ANNUAL_PAY_LINK: ""
     };
 
     let subState = {
@@ -2972,7 +2987,6 @@
       selectedPlan: 'annual'
     };
 
-    // Wait karein jab tak upar wala Firebase app initialize ho jaaye
     function waitForFirebase(callback) {
       let tries = 0;
       const timer = setInterval(() => {
@@ -2990,14 +3004,12 @@
       const auth = getAuth(app);
       const db = getFirestore(app);
 
-      // Check karein kya user naya trade add kar sakta hai
       function canAddNewTrade() {
         if (subState.isOwner || subState.isPro) return true;
         const count = (typeof state !== 'undefined' && Array.isArray(state.trades)) ? state.trades.length : 0;
         return count < SUB_CONFIG.FREE_TRADE_LIMIT;
       }
 
-      // Header mein Plan Badge dikhayein (Owner / Pro / Free X/60)
       function updatePlanBadge() {
         const themeBtn = document.getElementById('theme-toggle-btn');
         if (!themeBtn || !subState.user) return;
@@ -3035,7 +3047,6 @@
           badge.onclick = () => window.openSubModal('Unlimited trades save karne ke liye Pro plan choose karein.');
         }
 
-        // Settings modal mein bhi Owner Admin Button ya Upgrade Button add karein
         const settingsBody = document.querySelector('#settings-modal .p-5');
         if (settingsBody) {
           let subSettingsBtn = document.getElementById('sub-settings-box');
@@ -3063,7 +3074,26 @@
         }
       }
 
-      // Pricing Modal Controls
+      // Render Dynamic UPI QR Code
+      function renderUpiQRCode(upiUrl) {
+        const qrContainer = document.getElementById('sub-qr-code');
+        if (!qrContainer) return;
+        qrContainer.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrContainer, {
+            text: upiUrl,
+            width: 136,
+            height: 136,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          qrContainer.innerHTML = '<span class="text-[11px] text-slate-400 text-center px-2">UPI ID copy karke pay karein</span>';
+        }
+      }
+
+      // Pricing Modal Controls (No blank white tab on Chrome!)
       window.selectSubPlan = function (plan) {
         subState.selectedPlan = plan;
         const mCard = document.getElementById('plan-card-monthly');
@@ -3071,23 +3101,47 @@
         const priceLabel = document.getElementById('sub-selected-price');
         const payBtn = document.getElementById('sub-pay-btn');
 
-        const activeCls = 'cursor-pointer p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
-        const idleCls = 'cursor-pointer p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
+        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
+        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
 
-        if (plan === 'monthly') {
-          mCard.className = activeCls;
-          aCard.className = idleCls;
-          priceLabel.textContent = `₹${SUB_CONFIG.MONTHLY_PRICE} — Monthly`;
-          payBtn.textContent = `Pay ₹${SUB_CONFIG.MONTHLY_PRICE} Now (Monthly)`;
-          payBtn.href = SUB_CONFIG.MONTHLY_PAY_LINK
-            || `upi://pay?pa=${encodeURIComponent(SUB_CONFIG.UPI_ID)}&pn=${encodeURIComponent(SUB_CONFIG.PAYEE_NAME)}&am=${SUB_CONFIG.MONTHLY_PRICE}&cu=INR&tn=MonthlyPro`;
+        const isAnnual = plan === 'annual';
+        const amount = isAnnual ? SUB_CONFIG.ANNUAL_PRICE : SUB_CONFIG.MONTHLY_PRICE;
+        const note = isAnnual ? 'AnnualPro' : 'MonthlyPro';
+        const customLink = isAnnual ? SUB_CONFIG.ANNUAL_PAY_LINK : SUB_CONFIG.MONTHLY_PAY_LINK;
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(SUB_CONFIG.UPI_ID)}&pn=${encodeURIComponent(SUB_CONFIG.PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
+
+        mCard.className = isAnnual ? idleCls : activeCls;
+        aCard.className = isAnnual ? activeCls : idleCls;
+        priceLabel.textContent = `₹${amount} — ${isAnnual ? 'Annual' : 'Monthly'}`;
+
+        // Update QR Code automatically for ₹99 or ₹798
+        renderUpiQRCode(upiUrl);
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (customLink) {
+          payBtn.href = customLink;
+          payBtn.target = '_blank';
+          payBtn.rel = 'noopener noreferrer';
+          payBtn.onclick = null;
+          payBtn.textContent = `Pay ₹${amount} Now (${isAnnual ? 'Annual' : 'Monthly'})`;
+        } else if (isMobile) {
+          payBtn.href = upiUrl;
+          payBtn.removeAttribute('target');
+          payBtn.removeAttribute('rel');
+          payBtn.onclick = null;
+          payBtn.textContent = `Open UPI App — Pay ₹${amount}`;
         } else {
-          aCard.className = activeCls;
-          mCard.className = idleCls;
-          priceLabel.textContent = `₹${SUB_CONFIG.ANNUAL_PRICE} — Annual`;
-          payBtn.textContent = `Pay ₹${SUB_CONFIG.ANNUAL_PRICE} Now (Annual)`;
-          payBtn.href = SUB_CONFIG.ANNUAL_PAY_LINK
-            || `upi://pay?pa=${encodeURIComponent(SUB_CONFIG.UPI_ID)}&pn=${encodeURIComponent(SUB_CONFIG.PAYEE_NAME)}&am=${SUB_CONFIG.ANNUAL_PRICE}&cu=INR&tn=AnnualPro`;
+          payBtn.href = 'javascript:void(0)';
+          payBtn.removeAttribute('target');
+          payBtn.removeAttribute('rel');
+          payBtn.onclick = (e) => {
+            e.preventDefault();
+            navigator.clipboard?.writeText(SUB_CONFIG.UPI_ID);
+            if (typeof showToast === 'function') {
+              showToast('Phone se left wala QR Code scan karein (UPI ID bhi copy ho gaya)!', 'info');
+            }
+          };
+          payBtn.textContent = `Scan QR with Phone to Pay ₹${amount}`;
         }
       };
 
@@ -3106,13 +3160,11 @@
         modal.classList.remove('flex');
       };
 
-      // Copy UPI ID Button
       document.getElementById('sub-copy-upi-btn').addEventListener('click', () => {
         navigator.clipboard?.writeText(SUB_CONFIG.UPI_ID);
         if (typeof showToast === 'function') showToast('UPI ID copied!', 'success');
       });
 
-      // Submit UTR Form
       document.getElementById('sub-utr-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!subState.user) return;
@@ -3139,15 +3191,14 @@
           if (typeof showToast === 'function') showToast('Payment request sent for approval!', 'success');
         } catch (err) {
           console.error('UTR submit error:', err);
-          statusEl.textContent = 'Error: Request send nahi hui. Firestore Rules (Step 1) check karein.';
+          statusEl.textContent = 'Error: Request send nahi hui. Firestore Rules check karein.';
           statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
         } finally {
           btn.disabled = false;
           btn.textContent = 'Submit ID';
         }
       });
-
-      // ==================== OWNER ADMIN PANEL ====================
+// ==================== OWNER ADMIN PANEL ====================
       window.openAdminModal = function () {
         if (!subState.isOwner) return;
         const modal = document.getElementById('sub-admin-modal');
@@ -3182,7 +3233,8 @@
             const safeEmail = String(r.email || '').replace(/</g, '&lt;');
             const safeUtr = String(r.utr || '').replace(/</g, '&lt;');
             const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
-html += `
+
+            html += `
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-xs space-y-0.5">
                   <p class="font-bold text-slate-900 dark:text-white">${safeEmail}</p>
@@ -3199,7 +3251,7 @@ html += `
           listEl.innerHTML = html;
         } catch (err) {
           console.error('Admin load error:', err);
-          listEl.innerHTML = '<p class="text-xs text-rose-500">Requests load nahi ho paayi. Firestore Rules mein ADMIN_EMAIL check karein.</p>';
+          listEl.innerHTML = '<p class="text-xs text-rose-500">Requests load nahi ho paayi. Firestore Rules check karein.</p>';
         }
       };
 
@@ -3237,7 +3289,6 @@ html += `
       };
 
       // ==================== HOOK 60-TRADE LIMIT ====================
-      // 1. "+ Log Trade" button par check (Edit hamesha allowed rahega)
       const origOpenTradeModal = window.openTradeModal;
       window.openTradeModal = function (tradeId = null) {
         if (!tradeId && !canAddNewTrade()) {
@@ -3247,7 +3298,6 @@ html += `
         if (typeof origOpenTradeModal === 'function') origOpenTradeModal(tradeId);
       };
 
-      // 2. Trade Submit par double-check + badge update
       const origHandleTradeSubmit = window.handleTradeSubmit;
       window.handleTradeSubmit = function (e) {
         const editingId = document.getElementById('trade-id')?.value;
@@ -3261,14 +3311,12 @@ html += `
         setTimeout(updatePlanBadge, 150);
       };
 
-      // 3. View refresh par badge sync rakhein
       const origRefresh = window.refreshCurrentView;
       window.refreshCurrentView = function () {
         if (typeof origRefresh === 'function') origRefresh();
         updatePlanBadge();
       };
 
-      // ==================== LOAD USER SUBSCRIPTION ON LOGIN ====================
       onAuthStateChanged(auth, async (user) => {
         subState.user = user;
         subState.isOwner = false;
@@ -3282,13 +3330,11 @@ html += `
           return;
         }
 
-        // Check Owner (100% Free & Unlimited Forever)
         if ((user.email || '').toLowerCase() === SUB_CONFIG.ADMIN_EMAIL.toLowerCase()) {
           subState.isOwner = true;
           subState.isPro = true;
           subState.plan = 'owner';
         } else {
-          // Firestore se user ka subscription check karein
           try {
             const subSnap = await getDoc(doc(db, 'subscriptions', user.uid));
             if (subSnap.exists()) {
