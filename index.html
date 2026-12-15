@@ -3391,6 +3391,409 @@
       });
     });
   </script>
- </body>
+<!-- ==================== PUBLIC LANDING PAGE (SHOWN BEFORE LOGIN) ==================== -->
+  <div id="tb-landing-page" class="fixed inset-0 z-[90] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto flex flex-col">
+    <!-- Top Navbar (Brand Left + 3 Tabs Center + Login & Sign Up Top Right) -->
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <!-- Brand Logo -->
+        <a href="#top" onclick="window.switchLandingTab('about')" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+            </svg>
+          </div>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">TradeBook <span class="text-indigo-600 dark:text-indigo-400">Pro</span></span>
+        </a>
+
+        <!-- Desktop 3 Tabs in Header -->
+        <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/60" aria-label="Landing Navigation">
+          <button type="button" onclick="window.switchLandingTab('about', true)" id="lp-top-tab-about" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition">About Us</button>
+          <button type="button" onclick="window.switchLandingTab('subscription', true)" id="lp-top-tab-subscription" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition">Subscription</button>
+          <button type="button" onclick="window.switchLandingTab('help', true)" id="lp-top-tab-help" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition">Help</button>
+        </nav>
+
+        <!-- Top-Right Corner: Theme Toggle + Login + Sign Up -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button type="button" onclick="if(typeof toggleTheme==='function') toggleTheme();" title="Toggle Dark/Light Theme" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="window.openAuthModal('login')" class="px-3 sm:px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition">
+            Login
+          </button>
+
+          <button type="button" onclick="window.openAuthModal('signup')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-600/30 transition">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Landing Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      <!-- HERO SECTION: Big Website Name + 60 Trades Free + Intro -->
+      <section class="text-center max-w-3xl mx-auto space-y-5">
+        <!-- 60 Trades Free Highlight Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-extrabold shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>FIRST 60 TRADES 100% FREE — NO PAYMENT REQUIRED</span>
+        </div>
+
+        <!-- Website Name in Big Bold Letters -->
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
+          TRADEBOOK <span class="bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">PRO</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl font-bold text-slate-700 dark:text-slate-200">
+          Smart Trading Journal &amp; Performance Analytics for Serious Traders
+        </p>
+
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+          Apne <strong>Nifty, BankNifty, Stocks, Options, Forex aur Crypto</strong> trades ko ek jagah track karein. Apna Win Rate, Profit Factor, Equity Curve, Daily P&amp;L Calendar aur Trading Mindset analyze karke ek disciplined profitable trader banein.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="window.openAuthModal('signup')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 active:scale-95 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-indigo-600/25 transition">
+            Start 60 Free Trades Now &rarr;
+          </button>
+          <button type="button" onclick="window.switchLandingTab('subscription', true)" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-bold shadow-sm transition">
+            View Pro Plans (₹99/mo)
+          </button>
+        </div>
+
+        <!-- Quick Highlights Strip -->
+        <div class="pt-4 grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto text-center">
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <p class="text-lg sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">60 Trades</p>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">100% Free Start</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <p class="text-lg sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">100% Private</p>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Encrypted Cloud Sync</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <p class="text-lg sm:text-2xl font-black text-amber-600 dark:text-amber-400">All Markets</p>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Options · Stocks · Crypto</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3 TABS SECTION (ABOUT US / SUBSCRIPTION / HELP) ==================== -->
+      <section id="lp-tabs-anchor" class="space-y-6 pt-2">
+        <!-- 3-Tab Switcher Bar -->
+        <div class="max-w-xl mx-auto grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <button type="button" onclick="window.switchLandingTab('about')" id="lp-tab-about" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            1. About Us
+          </button>
+          <button type="button" onclick="window.switchLandingTab('subscription')" id="lp-tab-subscription" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            2. Subscription
+          </button>
+          <button type="button" onclick="window.switchLandingTab('help')" id="lp-tab-help" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            3. Help
+          </button>
+        </div>
+
+        <!-- TAB 1: ABOUT US -->
+        <div id="lp-panel-about" class="lp-panel space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="max-w-3xl">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">About TradeBook Pro</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Why Every Trader Needs a Smart Journal</h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                90% traders isliye loss karte hain kyunki woh apni galtiyon ko track nahi karte. <strong>TradeBook Pro</strong> aapko boring Excel sheets se azaadi deta hai—yahan aap seconds mein apna trade log kar sakte hain aur apne real winning setups aur emotional mistakes ko pakad sakte hain.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">📈 Interactive Equity Curve</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Apne account ki growth, Net P&amp;L, Win Rate, aur Profit Factor ko live visual chart par dekhein.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-emerald-600 dark:text-emerald-400">📅 Daily P&amp;L Calendar</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Har mahine ke Green aur Red trading days ek nazar mein dekhein aur kisi bhi date par click karke trades check karein.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-amber-600 dark:text-amber-400">🧠 Mindset &amp; Strategy Analytics</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Jaanein ki kaunsi strategy (Breakout, Pullback, VWAP) paisa bana rahi hai aur FOMO/Revenge se kitna loss ho raha hai.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-sky-600 dark:text-sky-400">🧮 Position Size Calculator</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Trade lene se pehle 1–2% risk rule ke hisaab se exact quantity aur Risk:Reward ratio calculate karein.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-purple-600 dark:text-purple-400">☁️ Private Cloud Sync</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Mobile aur laptop dono par apne Google ya Email account se login karein—aapka data 100% private rehta hai.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                <h3 class="font-bold text-sm text-rose-600 dark:text-rose-400">🎁 First 60 Trades Free</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Shuru ke 60 trades bilkul free mein log aur analyze karein, bina kisi advance payment ke.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SUBSCRIPTION (MONTHLY & ANNUAL PLANS) -->
+        <div id="lp-panel-subscription" class="lp-panel hidden space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Simple &amp; Transparent Pricing</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Start Free, Upgrade Only When You Grow</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Pehle 60 trades bilkul free hain. Uske baad unlimited trades ke liye Monthly ya Annual plan chunein.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            <!-- Free Plan -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-6">
+              <div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">FREE STARTER</span>
+                <p class="text-3xl font-black text-slate-900 dark:text-white mt-3">₹0 <span class="text-xs font-medium text-slate-400">/ first 60 trades</span></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Beginners ke liye journal shuru karne ka best tarika</p>
+                <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <li>✓ <strong>First 60 Trades 100% Free</strong></li>
+                  <li>✓ Interactive Equity Curve &amp; Win Rate</li>
+                  <li>✓ Daily P&amp;L Calendar &amp; Analytics</li>
+                  <li>✓ Position Size &amp; Risk Calculator</li>
+                  <li>✓ Private Cloud Sync (Mobile + PC)</li>
+                </ul>
+              </div>
+              <button type="button" onclick="window.openAuthModal('signup')" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm font-extrabold transition">
+                Start Free (60 Trades)
+              </button>
+            </div>
+
+            <!-- Monthly Pro Plan -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 shadow-sm flex flex-col justify-between space-y-6 transition">
+              <div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">MONTHLY PRO</span>
+                <p class="text-3xl font-black text-slate-900 dark:text-white mt-3">₹99 <span class="text-xs font-medium text-slate-400">/ month</span></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active daily &amp; weekly traders ke liye</p>
+                <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <li>✓ <strong>Unlimited Trades</strong> (No 60-trade limit)</li>
+                  <li>✓ Full Strategy &amp; Mindset Breakdown</li>
+                  <li>✓ CSV (Excel) &amp; JSON Backup Export</li>
+                  <li>✓ 30 Days Full Pro Validity</li>
+                  <li>✓ Instant UPI / QR Activation</li>
+                </ul>
+              </div>
+              <button type="button" onclick="window.startPlanSignup('monthly')" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                Choose Monthly — ₹99/mo
+              </button>
+            </div>
+
+            <!-- Annual Pro Plan -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-indigo-600 shadow-lg shadow-indigo-600/10 flex flex-col justify-between space-y-6 relative">
+              <span class="absolute -top-3 right-5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white shadow">BEST VALUE · SAVE ₹390</span>
+              <div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">ANNUAL PRO</span>
+                <p class="text-3xl font-black text-slate-900 dark:text-white mt-3">₹798 <span class="text-xs font-medium text-slate-400">/ year</span></p>
+                <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">Sirf ₹66.5/month padega (Save ₹390/yr)</p>
+                <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <li>✓ <strong>Unlimited Trades</strong> for 365 Days</li>
+                  <li>✓ All Pro Charts, Calendar &amp; Analytics</li>
+                  <li>✓ CSV (Excel) &amp; JSON Backup Export</li>
+                  <li>✓ Priority Support &amp; New Features</li>
+                  <li>✓ Instant UPI / QR Activation</li>
+                </ul>
+              </div>
+              <button type="button" onclick="window.startPlanSignup('annual')" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                Choose Annual — ₹798/yr
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HELP & FAQ -->
+        <div id="lp-panel-help" class="lp-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Help &amp; Quick Guide</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">How to Use TradeBook Pro</h2>
+            </div>
+
+            <!-- 3 Simple Steps -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Step 1</span>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Free Account Banayein</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Top-right corner mein <strong>Sign Up</strong> dabayein aur 1-Click Google Login ya Email/Password se apna private journal kholein.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Step 2</span>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">60 Free Trades Log Karein</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Dashboard par <strong>"+ Log Trade"</strong> dabakar apna Symbol, Entry, Exit, Strategy aur Mindset save karein—saare charts automatic update honge.</p>
+              </div>
+      <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold">Step 3</span>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Pro Upgrade (Optional)</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">60 trades poore hone par Monthly (₹99) ya Annual (₹798) plan QR scan karke pay karein aur UTR ID submit karein.</p>
+              </div>
+            </div>
+
+            <!-- FAQs -->
+            <div class="space-y-3 pt-2">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions (FAQs)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-slate-900 dark:text-white">Q. Kya pehle 60 trades sach mein free hain?</p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">Haan! Aap bina koi card ya UPI diye apne pehle 60 trades bilkul free mein log aur analyze kar sakte hain.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-slate-900 dark:text-white">Q. Kya mera trading data safe aur private hai?</p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">100% private. Har trader ka data unke personal login UID se locked rehta hai—koi dusra user aapka data nahi dekh sakta.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-slate-900 dark:text-white">Q. Payment karne ke baad Pro kab activate hota hai?</p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">QR/UPI se payment karke 12-digit UTR ID submit karne ke baad verify hote hi aapka Pro plan activate ho jaata hai.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-slate-900 dark:text-white">Q. Koi problem aaye toh support kahan milega?</p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">Aap humein kabhi bhi email kar sakte hain: <strong class="text-indigo-600 dark:text-indigo-400 select-all">singhbhupendra8236@gmail.com</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      <p><strong>TradeBook Pro</strong> (tradebookpro.in) · Smart Trading Journal for Traders · Support: singhbhupendra8236@gmail.com</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const landingEl = document.getElementById('tb-landing-page');
+      const authOverlay = document.getElementById('fb-auth-overlay');
+      window.__tbForceShowAuth = false;
+      window.__tbPendingPlan = null;
+
+      // 1. Login Modal ko Popup Modal banayein + Close (✕) button add karein
+      if (authOverlay) {
+        authOverlay.classList.add('hidden');
+        authOverlay.classList.remove('bg-slate-50', 'dark:bg-slate-950');
+        authOverlay.classList.add('bg-slate-950/70', 'backdrop-blur-sm');
+
+        const authCard = authOverlay.firstElementChild;
+        if (authCard && !document.getElementById('tb-close-auth-btn')) {
+          authCard.classList.add('relative');
+          authCard.insertAdjacentHTML('afterbegin', `
+            <button type="button" id="tb-close-auth-btn" title="Close" aria-label="Close Login" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          `);
+          document.getElementById('tb-close-auth-btn').addEventListener('click', window.closeAuthModal);
+        }
+
+        // Backdrop click par modal band karein
+        authOverlay.addEventListener('click', function (e) {
+          if (e.target === authOverlay) window.closeAuthModal();
+        });
+
+        // Agar logged out user hai toh auto-popup rok kar Landing Page dikhayein
+        const observer = new MutationObserver(() => {
+          const isAuthHidden = authOverlay.classList.contains('hidden');
+          if (!isAuthHidden && !window.__tbForceShowAuth) {
+            authOverlay.classList.add('hidden');
+            if (landingEl) landingEl.classList.remove('hidden');
+          }
+        });
+        observer.observe(authOverlay, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // 2. Top-Right Login / Sign Up Open Function
+      window.openAuthModal = function (mode = 'login') {
+        if (!authOverlay) return;
+        const titleEl = document.getElementById('fb-auth-title');
+        const toggleBtn = document.getElementById('fb-toggle-mode');
+
+        if (titleEl && toggleBtn) {
+          const currentlySignUp = titleEl.textContent.toLowerCase().includes('create');
+          if (mode === 'signup' && !currentlySignUp) {
+            toggleBtn.click();
+          } else if (mode === 'login' && currentlySignUp) {
+            toggleBtn.click();
+          }
+        }
+
+        window.__tbForceShowAuth = true;
+        authOverlay.classList.remove('hidden');
+      };
+
+      window.closeAuthModal = function () {
+        window.__tbForceShowAuth = false;
+        if (authOverlay) authOverlay.classList.add('hidden');
+      };
+
+      // Subscription tab se plan select karke Sign Up kholne ke liye
+      window.startPlanSignup = function (plan) {
+        window.__tbPendingPlan = plan;
+        window.openAuthModal('signup');
+        if (typeof showToast === 'function') {
+          showToast('Pehle apna free account banayein ya login karein, phir Pro plan activate karein!', 'info');
+        }
+      };
+
+      // 3. Landing Page 3 Tabs Switcher (About Us / Subscription / Help)
+      window.switchLandingTab = function (tab, shouldScroll = false) {
+        const tabs = ['about', 'subscription', 'help'];
+        tabs.forEach((t) => {
+          const panel = document.getElementById(`lp-panel-${t}`);
+          const btn = document.getElementById(`lp-tab-${t}`);
+          const topBtn = document.getElementById(`lp-top-tab-${t}`);
+
+          if (panel) panel.classList.toggle('hidden', t !== tab);
+
+          if (btn) {
+            btn.className = t === tab
+              ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition'
+              : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+          }
+
+          if (topBtn) {
+            topBtn.className = t === tab
+              ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition'
+              : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+          }
+        });
+
+        if (shouldScroll) {
+          document.getElementById('lp-tabs-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      // Default tab: About Us
+      window.switchLandingTab('about', false);
+
+      // 4. Login hone par Landing Page hide karein, Logout par wapas dikhayein
+      const origRefreshView = window.refreshCurrentView;
+      window.refreshCurrentView = function () {
+        if (typeof origRefreshView === 'function') origRefreshView();
+        const isLoggedIn = Boolean(document.getElementById('fb-logout-btn') && !document.getElementById('fb-logout-btn').classList.contains('hidden'));
+        if (landingEl) {
+          if (isLoggedIn) {
+            window.__tbForceShowAuth = false;
+            landingEl.classList.add('hidden');
+            if (window.__tbPendingPlan && typeof window.selectSubPlan === 'function' && typeof window.openSubModal === 'function') {
+              const chosen = window.__tbPendingPlan;
+              window.__tbPendingPlan = null;
+              setTimeout(() => {
+                window.selectSubPlan(chosen);
+                window.openSubModal('Apna selected Pro plan activate karne ke liye payment karein!');
+              }, 500);
+            }
+          } else {
+            landingEl.classList.remove('hidden');
+          }
+        }
+      };
+    })();
+  </script>
+</body>
 </html>
 ```
