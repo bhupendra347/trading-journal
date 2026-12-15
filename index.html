@@ -4186,10 +4186,9 @@
           return;
         }
 
-        // 5. UTR ko hi Document ID banakar save karein (koi extra Firebase rule nahi chahiye!)
+        // 5. UTR ko hi Document ID banakar save karein
         const reqRef = doc(db, 'payment_requests', utr);
 
-        // Owner test ke liye explicit read check
         const isOwner = (user.email || '').toLowerCase() === 'singhbhupendra8236@gmail.com';
         if (isOwner) {
           const existingDoc = await getDoc(reqRef);
@@ -4205,7 +4204,6 @@
         const plan = isAnnual ? 'annual' : 'monthly';
         const amount = isAnnual ? 798 : 99;
 
-        // Agar kisi aur user ne pehle se yahi UTR dala hoga, toh Firestore Rules overwrite block kar dega
         await setDoc(reqRef, {
           uid: user.uid,
           email: user.email || '',
@@ -4240,7 +4238,7 @@
       }
     }, true);
 
-    // Owner Admin Panel mein Sender UPI/Name dikhayein
+    // Owner Admin Panel mein Sender UPI/Name + sirf ek exact Approve button dikhayein
     const waitAdmin = setInterval(() => {
       if (getApps().length === 0) return;
       clearInterval(waitAdmin);
@@ -4273,6 +4271,11 @@
             const safePayer = String(r.payerName || 'Not provided').replace(/</g, '&lt;');
             const safeUtr = String(r.utr || d.id || '').replace(/</g, '&lt;');
             const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
+            const isAnnual = String(r.plan || '').toLowerCase() === 'annual';
+
+            const approveBtnHtml = isAnnual
+              ? `<button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">✓ Approve 365d (₹798)</button>`
+              : `<button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">✓ Approve 30d (₹99)</button>`;
 
             html += `
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -4283,8 +4286,7 @@
                   <p class="text-[11px] text-slate-400">${dateStr}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">30d (₹99)</button>
-                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">365d (₹798)</button>
+                  ${approveBtnHtml}
                   <button type="button" onclick="window.rejectSubRequest('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
                 </div>
               </div>`;
