@@ -4068,7 +4068,7 @@
     import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc,
+      getFirestore, doc, getDoc, setDoc, deleteDoc,
       collection, query, where, getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -4076,7 +4076,6 @@
       const form = document.getElementById('sub-utr-form');
       if (!form) return;
 
-      // Browser ka default English popup band karein
       form.setAttribute('novalidate', 'true');
 
       const utrInput = document.getElementById('sub-utr-input');
@@ -4088,7 +4087,6 @@
           this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);
         };
 
-        // UPI ID / Name box hamesha form ke andar hi insert hoga
         if (!document.getElementById('sub-payer-name')) {
           const targetNode = (utrInput.parentElement && utrInput.parentElement !== form)
             ? utrInput.parentElement
@@ -4130,7 +4128,7 @@
       const utr = (utrInput?.value || '').trim();
       const payerName = (payerInput?.value || '').trim();
 
-      // 1. Payer UPI ID / Name check (ab kabhi Not provided nahi jayega)
+      // 1. Payer UPI ID / Name check
       if (!payerInput || payerName.length < 3) {
         statusEl.textContent = '❌ Pehle wale box mein apna UPI ID (jaise name@okicici) ya poora naam dalein.';
         statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
@@ -4146,7 +4144,7 @@
         return;
       }
 
-      // 3. Local duplicate check
+      // 3. Browser local duplicate check
       const localUsed = JSON.parse(localStorage.getItem('tb_used_utrs_local') || '[]');
       if (localUsed.includes(utr)) {
         statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi submit ho chuka hai! Naya UTR dalein.';
@@ -4159,7 +4157,7 @@
       submitBtn.textContent = 'Checking...';
 
       try {
-        // 4. User ki pending ya duplicate request check
+        // 4. Current user ki pending ya duplicate request check karein
         const userReqQ = query(
           collection(db, 'payment_requests'),
           where('uid', '==', user.uid)
@@ -4171,7 +4169,9 @@
         userReqSnap.forEach((docSnap) => {
           const d = docSnap.data();
           if (d.status === 'pending') hasPending = true;
-          if (String(d.utr || '').trim() === utr) alreadyUsedByUser = true;
+          if (String(d.utr || '').trim() === utr || docSnap.id === utr) {
+            alreadyUsedByUser = true;
+          }
         });
 
         if (alreadyUsedByUser) {
@@ -4186,15 +4186,18 @@
           return;
         }
 
-        // 5. Global Duplicate UTR Check
-        const utrRef = doc(db, 'used_utrs', utr);
-        const utrSnap = await getDoc(utrRef);
-        if (utrSnap.exists()) {
-          localUsed.push(utr);
-          localStorage.setItem('tb_used_utrs_local', JSON.stringify(localUsed));
-          statusEl.textContent = '❌ Yeh UTR number pehle hi submit ho chuka hai! Naya valid UTR dalein.';
-          statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-          return;
+        // 5. UTR ko hi Document ID banakar save karein (koi extra Firebase rule nahi chahiye!)
+        const reqRef = doc(db, 'payment_requests', utr);
+
+        // Owner test ke liye explicit read check
+        const isOwner = (user.email || '').toLowerCase() === 'singhbhupendra8236@gmail.com';
+        if (isOwner) {
+          const existingDoc = await getDoc(reqRef);
+          if (existingDoc.exists()) {
+            statusEl.textContent = '❌ Yeh 12-digit UTR number pehle se database mein मौजूद hai!';
+            statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+            return;
+          }
         }
 
         const priceText = document.getElementById('sub-selected-price')?.textContent || '';
@@ -4202,14 +4205,8 @@
         const plan = isAnnual ? 'annual' : 'monthly';
         const amount = isAnnual ? 798 : 99;
 
-        // 6. UTR lock karein + request save karein
-        await setDoc(utrRef, {
-          uid: user.uid,
-          email: user.email || '',
-          createdAt: new Date().toISOString()
-        });
-
-        await addDoc(collection(db, 'payment_requests'), {
+        // Agar kisi aur user ne pehle se yahi UTR dala hoga, toh Firestore Rules overwrite block kar dega
+        await setDoc(reqRef, {
           uid: user.uid,
           email: user.email || '',
           payerName: payerName,
@@ -4230,7 +4227,9 @@
       } catch (err) {
         console.error('Secure UTR error:', err);
         if (err && err.code === 'permission-denied') {
-          statusEl.textContent = '❌ Firebase Rules mein "used_utrs" rule publish karein (Step 2 dekhein).';
+          localUsed.push(utr);
+          localStorage.setItem('tb_used_utrs_local', JSON.stringify(localUsed));
+          statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi use ho chuka hai! Naya valid UTR dalein.';
         } else {
           statusEl.textContent = '❌ Submit nahi ho paya. Internet check karke dubara try karein.';
         }
@@ -4241,7 +4240,7 @@
       }
     }, true);
 
-    // Owner Admin Panel mein Sender UPI/Name dikhayein + Reject par UTR unlock karein
+    // Owner Admin Panel mein Sender UPI/Name dikhayein
     const waitAdmin = setInterval(() => {
       if (getApps().length === 0) return;
       clearInterval(waitAdmin);
@@ -4272,7 +4271,7 @@
             const r = d.data();
             const safeEmail = String(r.email || '').replace(/</g, '&lt;');
             const safePayer = String(r.payerName || 'Not provided').replace(/</g, '&lt;');
-            const safeUtr = String(r.utr || '').replace(/</g, '&lt;');
+            const safeUtr = String(r.utr || d.id || '').replace(/</g, '&lt;');
             const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
 
             html += `
@@ -4286,7 +4285,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">30d (₹99)</button>
                   <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">365d (₹798)</button>
-                  <button type="button" onclick="window.rejectSubRequest('${d.id}', '${safeUtr}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
+                  <button type="button" onclick="window.rejectSubRequest('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
                 </div>
               </div>`;
           });
@@ -4297,14 +4296,11 @@
         }
       };
 
-      window.rejectSubRequest = async function (reqId, utr) {
+      window.rejectSubRequest = async function (reqId) {
         const currentEmail = (auth.currentUser && auth.currentUser.email || '').toLowerCase();
         if (currentEmail !== 'singhbhupendra8236@gmail.com') return;
         try {
           await deleteDoc(doc(db, 'payment_requests', reqId));
-          if (utr) {
-            await deleteDoc(doc(db, 'used_utrs', utr)).catch(() => {});
-          }
           if (typeof showToast === 'function') showToast('Fake/invalid request rejected!', 'info');
           window.loadAdminRequests();
         } catch (err) {
