@@ -2270,8 +2270,7 @@
           console.error('Chart analysis error:', err);
         }
       }
-
-      // 1. Win / Loss Donut Chart
+// 1. Win / Loss Donut Chart (Interactive Click & Hover for Profit / Loss)
       function renderWinLossDonut(trades) {
         const container = document.getElementById('winloss-donut-chart');
         const legend = document.getElementById('winloss-legend');
@@ -2286,18 +2285,53 @@
         }
 
         let wins = 0, losses = 0, be = 0;
+        let totalProfit = 0, totalLoss = 0;
+
         trades.forEach(t => {
           const pnl = Number(t.pnl) || 0;
-          if (pnl > 0) wins++;
-          else if (pnl < 0) losses++;
-          else be++;
+          if (pnl > 0) {
+            wins++;
+            totalProfit += pnl;
+          } else if (pnl < 0) {
+            losses++;
+            totalLoss += pnl;
+          } else {
+            be++;
+          }
         });
 
         const winRate = ((wins / trades.length) * 100).toFixed(1);
         const data = [
-          { label: 'Wins', value: wins, color: '#10b981' },
-          { label: 'Losses', value: losses, color: '#f43f5e' },
-          { label: 'Breakeven', value: be, color: '#94a3b8' }
+          {
+            key: 'wins',
+            label: 'Total Profit',
+            shortLabel: 'Wins',
+            value: wins,
+            amount: totalProfit,
+            avg: wins > 0 ? totalProfit / wins : 0,
+            pct: ((wins / trades.length) * 100).toFixed(1),
+            color: '#10b981'
+          },
+          {
+            key: 'losses',
+            label: 'Total Loss',
+            shortLabel: 'Losses',
+            value: losses,
+            amount: totalLoss,
+            avg: losses > 0 ? totalLoss / losses : 0,
+            pct: ((losses / trades.length) * 100).toFixed(1),
+            color: '#f43f5e'
+          },
+          {
+            key: 'be',
+            label: 'Breakeven',
+            shortLabel: 'BE',
+            value: be,
+            amount: 0,
+            avg: 0,
+            pct: ((be / trades.length) * 100).toFixed(1),
+            color: '#94a3b8'
+          }
         ].filter(d => d.value > 0);
 
         const size = Math.min(container.clientWidth || 200, 200);
@@ -2312,42 +2346,121 @@
           .attr('transform', `translate(${radius},${radius})`);
 
         const pie = d3.pie().value(d => d.value).sort(null);
-        const arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius * 0.92).cornerRadius(4);
+        const arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius * 0.90).cornerRadius(4);
+        const arcHover = d3.arc().innerRadius(radius * 0.60).outerRadius(radius * 0.96).cornerRadius(4);
 
-        svg.selectAll('path')
-          .data(pie(data))
-          .enter()
-          .append('path')
-          .attr('d', arc)
-          .attr('fill', d => d.data.color)
-          .attr('stroke', isDark ? '#0f172a' : '#ffffff')
-          .attr('stroke-width', 2.5);
+        const tooltip = d3.select(container)
+          .append('div')
+          .attr('class', 'pointer-events-none hidden absolute z-20 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs shadow-lg border border-slate-700 text-center whitespace-nowrap');
 
-        svg.append('text')
+        const centerMain = svg.append('text')
           .attr('text-anchor', 'middle')
           .attr('dy', '-0.1em')
           .attr('fill', isDark ? '#f8fafc' : '#0f172a')
-          .attr('font-size', '22px')
+          .attr('font-size', '21px')
           .attr('font-weight', '800')
           .text(`${winRate}%`);
 
-        svg.append('text')
+        const centerSub = svg.append('text')
           .attr('text-anchor', 'middle')
-          .attr('dy', '1.4em')
+          .attr('dy', '1.45em')
           .attr('fill', isDark ? '#94a3b8' : '#64748b')
           .attr('font-size', '11px')
           .attr('font-weight', '600')
           .text('Win Rate');
 
-        legend.innerHTML = `
-          <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Wins (${wins})
-          </span>
-          <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Losses (${losses})
-          </span>
-          ${be > 0 ? `<span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> BE (${be})</span>` : ''}
-        `;
+        let lockedKey = null;
+
+        function highlightSlice(sliceData) {
+          svg.selectAll('path.donut-slice')
+            .transition().duration(140)
+            .attr('d', d => (sliceData && d.data.key === sliceData.key) ? arcHover(d) : arc(d))
+            .attr('opacity', d => (!sliceData || d.data.key === sliceData.key) ? 1 : 0.45);
+
+          if (sliceData) {
+            centerMain
+              .attr('fill', sliceData.color)
+              .attr('font-size', '16px')
+              .text(formatMoney(sliceData.amount, true));
+            centerSub
+              .text(`${sliceData.shortLabel}: ${sliceData.value} (${sliceData.pct}%)`);
+
+            tooltip
+              .html(`
+                <div class="font-bold text-slate-300">${sliceData.label} (${sliceData.value} · ${sliceData.pct}%)</div>
+                <div class="font-extrabold text-sm mt-0.5" style="color:${sliceData.color}">${formatMoney(sliceData.amount, true)}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Avg/trade: ${formatMoney(sliceData.avg, true)}</div>
+              `)
+              .classed('hidden', false)
+              .style('left', '50%')
+              .style('top', '-8px')
+              .style('transform', 'translateX(-50%)');
+          } else {
+            centerMain
+              .attr('fill', isDark ? '#f8fafc' : '#0f172a')
+              .attr('font-size', '21px')
+              .text(`${winRate}%`);
+            centerSub.text('Win Rate');
+            tooltip.classed('hidden', true);
+          }
+        }
+
+        svg.selectAll('path.donut-slice')
+          .data(pie(data))
+          .enter()
+          .append('path')
+          .attr('class', 'donut-slice')
+          .attr('d', arc)
+          .attr('fill', d => d.data.color)
+          .attr('stroke', isDark ? '#0f172a' : '#ffffff')
+          .attr('stroke-width', 2.5)
+          .style('cursor', 'pointer')
+          .on('mouseenter', function (event, d) {
+            if (!lockedKey) highlightSlice(d.data);
+          })
+          .on('mouseleave', function () {
+            if (!lockedKey) highlightSlice(null);
+          })
+          .on('click', function (event, d) {
+            event.stopPropagation();
+            if (lockedKey === d.data.key) {
+              lockedKey = null;
+              highlightSlice(null);
+            } else {
+              lockedKey = d.data.key;
+              highlightSlice(d.data);
+            }
+          });
+
+        // Neeche Wins / Losses label par click karne se bhi Profit/Loss dikhega
+        legend.innerHTML = data.map(d => `
+          <button type="button" data-slice-key="${d.key}" class="wl-legend-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${d.color}"></span>
+            <span>${d.shortLabel} (${d.value})</span>
+          </button>
+        `).join('');
+
+        legend.querySelectorAll('.wl-legend-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const key = btn.getAttribute('data-slice-key');
+            const found = data.find(item => item.key === key);
+            if (!found) return;
+            if (lockedKey === key) {
+              lockedKey = null;
+              highlightSlice(null);
+            } else {
+              lockedKey = key;
+              highlightSlice(found);
+            }
+          });
+        });
+
+        // Donut ke khali center par click karne se wapas Win Rate dikhega
+        container.onclick = () => {
+          lockedKey = null;
+          highlightSlice(null);
+        };
       }
 
       // 2. Market-wise P&L Bar Chart
