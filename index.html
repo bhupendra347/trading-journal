@@ -3683,7 +3683,7 @@
         if (authCard && !document.getElementById('tb-close-auth-btn')) {
           authCard.classList.add('relative');
           authCard.insertAdjacentHTML('afterbegin', `
-            <button type="button" id="tb-close-auth-btn" title="Close" aria-label="Close Login" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition">
+            <button type="button" id="tb-close-auth-btn" title="Close" aria-label="Close Login" class="z-20 onclick="window.__tbForceShowAuth=false;document.getElementById('fb-auth-overlay').classList.add('hidden')"absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           `);
