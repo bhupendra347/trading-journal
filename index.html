@@ -2821,20 +2821,41 @@
           showAuthAlert('Reset email bhejne mein error aaya. Email check karein.', 'error');
         }
       });
-
-      // User Login/Logout Status Listener
+// User Login/Logout Status Listener (Instant Cache + Fast Background Sync)
       onAuthStateChanged(auth, async (user) => {
         currentUser = user;
 
         if (user) {
-          loadingBox.textContent = 'Loading your private journal...';
-          loadingBox.classList.remove('hidden');
-          authControls.classList.add('hidden');
-          hideAuthAlert();
+          const cacheKey = `tb_user_cache_${user.uid}`;
+          const cachedRaw = localStorage.getItem(cacheKey);
+          const landingPage = document.getElementById('tb-landing-page');
 
+          // 1. Agar pehle se cache hai toh 0.1 second mein turant dashboard kholein
+          if (cachedRaw) {
+            try {
+              const cached = JSON.parse(cachedRaw);
+              state.trades = Array.isArray(cached.trades) ? cached.trades : [];
+              if (cached.settings) state.settings = { ...state.settings, ...cached.settings };
+              if (typeof applyTheme === 'function') applyTheme();
+              if (typeof refreshCurrentView === 'function') refreshCurrentView();
+              ensureLogoutButton(user.displayName || user.email || 'Trader');
+              if (landingPage) landingPage.classList.add('hidden');
+              overlay.classList.add('hidden');
+            } catch (e) {}
+          } else {
+            loadingBox.textContent = 'Loading your private journal...';
+            loadingBox.classList.remove('hidden');
+            authControls.classList.add('hidden');
+            hideAuthAlert();
+          }
+
+          // 2. Background mein Firestore se latest data sync karein (max 5s timeout)
           try {
             const userRef = doc(db, "users", user.uid);
-            const snap = await getDoc(userRef);
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('timeout')), 5000)
+            );
+            const snap = await Promise.race([getDoc(userRef), timeoutPromise]);
 
             if (snap.exists()) {
               const data = snap.data();
@@ -2843,26 +2864,33 @@
                 state.settings = { ...state.settings, ...data.settings };
               }
             } else {
-              // Naye trader ke liye bilkul fresh empty private journal
               state.trades = [];
               state.settings = { currency: '₹', initialBalance: 10000, darkMode: state.settings.darkMode };
-              await syncUserCloudData();
+              syncUserCloudData();
             }
+
+            localStorage.setItem(cacheKey, JSON.stringify({
+              trades: state.trades,
+              settings: state.settings
+            }));
 
             if (typeof dismissDemoBanner === 'function') dismissDemoBanner();
             if (typeof applyTheme === 'function') applyTheme();
             if (typeof refreshCurrentView === 'function') refreshCurrentView();
-
             ensureLogoutButton(user.displayName || user.email || 'Trader');
+            if (landingPage) landingPage.classList.add('hidden');
             overlay.classList.add('hidden');
           } catch (err) {
-            console.error('Firestore load error:', err);
-            loadingBox.classList.add('hidden');
-            authControls.classList.remove('hidden');
-            showAuthAlert('Database connect nahi ho paya. Step 3 & 4 (Firestore Rules) check karein.', 'error');
+            console.warn('Fast sync fallback:', err);
+            // Slow internet par bhi user ko atkaye bina dashboard khol dein
+            if (typeof applyTheme === 'function') applyTheme();
+            if (typeof refreshCurrentView === 'function') refreshCurrentView();
+            ensureLogoutButton(user.displayName || user.email || 'Trader');
+            if (landingPage) landingPage.classList.add('hidden');
+            overlay.classList.add('hidden');
           }
         } else {
-          // Logged out: data clear karein aur login screen dikhayein
+          // Logged out: data clear karein aur Landing Page dikhayein
           state.trades = [];
           const logoutBtn = document.getElementById('fb-logout-btn');
           if (logoutBtn) logoutBtn.classList.add('hidden');
@@ -2870,10 +2898,16 @@
 
           loadingBox.classList.add('hidden');
           authControls.classList.remove('hidden');
-          overlay.classList.remove('hidden');
+          const landingPage = document.getElementById('tb-landing-page');
+          if (landingPage) {
+            landingPage.classList.remove('hidden');
+            overlay.classList.add('hidden');
+          } else {
+            overlay.classList.remove('hidden');
+          }
         }
       });
-    }
+       }
   </script>
 <!-- ==================== SUBSCRIPTION SYSTEM (60 FREE + ₹99/MO + ₹798/YR + QR) ==================== -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
