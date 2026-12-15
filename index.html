@@ -4063,6 +4063,209 @@
       initLoggedInPlanUpgrade();
     }
   </script>
+<!-- ==================== ANTI-FRAUD 12-DIGIT UTR & DUPLICATE BLOCKER ==================== -->
+  <script type="module">
+    import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc,
+      collection, query, where, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    function setupAntiFraudUTR() {
+      const oldForm = document.getElementById('sub-utr-form');
+      if (!oldForm || oldForm.dataset.secured === '1') return;
+
+      // Purane listener ko hatakar clean secure form banayein
+      const form = oldForm.cloneNode(true);
+      form.dataset.secured = '1';
+      oldForm.parentNode.replaceChild(form, oldForm);
+
+      const utrInput = form.querySelector('#sub-utr-input');
+      const submitBtn = form.querySelector('#sub-utr-submit');
+      const statusEl = form.querySelector('#sub-utr-status');
+
+      if (utrInput) {
+        utrInput.setAttribute('maxlength', '12');
+        utrInput.setAttribute('minlength', '12');
+        utrInput.setAttribute('pattern', '[0-9]{12}');
+        utrInput.setAttribute('inputmode', 'numeric');
+        utrInput.placeholder = 'Exact 12-digit UPI UTR / Ref No.';
+
+        // Sender Name / UPI ID input field add karein
+        if (!form.querySelector('#sub-payer-name')) {
+          utrInput.parentElement.insertAdjacentHTML('beforebegin', `
+            <input type="text" id="sub-payer-name" required minlength="3" maxlength="50"
+              placeholder="Aapka UPI Name ya UPI ID (e.g. Rahul / rahul@okicici)"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          `);
+        }
+      }
+
+      const waitFb = setInterval(() => {
+        if (getApps().length === 0) return;
+        clearInterval(waitFb);
+
+        const app = getApp();
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const user = auth.currentUser;
+          if (!user) return;
+
+          const payerName = (form.querySelector('#sub-payer-name')?.value || '').trim();
+          const utr = (utrInput?.value || '').trim();
+
+          // 1. Strict 12-digit number check
+          if (!/^\d{12}$/.test(utr)) {
+            statusEl.textContent = '❌ Invalid UTR! UPI app se exact 12-digit numeric UTR / Ref number dalein.';
+            statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+            return;
+          }
+
+          if (payerName.length < 3) {
+            statusEl.textContent = '❌ Please apna UPI Name ya UPI ID dalein taaki payment verify ho sake.';
+            statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verifying...';
+
+          try {
+            // 2. Check karein kya user ki pehle se koi pending request hai (Spam Blocker)
+            const pendingQ = query(
+              collection(db, 'payment_requests'),
+              where('uid', '==', user.uid),
+              where('status', '==', 'pending')
+            );
+            const pendingSnap = await getDocs(pendingQ);
+            if (!pendingSnap.empty) {
+              statusEl.textContent = '⏳ Aapki ek payment request pehle se pending hai. Verify hone ka intezaar karein.';
+              statusEl.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
+              return;
+            }
+
+            // 3. Duplicate UTR Check (Kya yeh 12-digit UTR pehle use ho chuka hai?)
+            const utrRef = doc(db, 'used_utrs', utr);
+            const utrSnap = await getDoc(utrRef);
+            if (utrSnap.exists()) {
+              statusEl.textContent = '❌ Yeh UTR number pehle hi submit ho chuka hai. Naya valid UTR dalein.';
+              statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+              return;
+            }
+
+            // Selected plan detect karein
+            const priceText = document.getElementById('sub-selected-price')?.textContent || '';
+            const isAnnual = priceText.includes('798');
+            const plan = isAnnual ? 'annual' : 'monthly';
+            const amount = isAnnual ? 798 : 99;
+
+            // UTR ko lock karein + request save karein
+            await setDoc(utrRef, {
+              uid: user.uid,
+              email: user.email || '',
+              createdAt: new Date().toISOString()
+            });
+
+            await addDoc(collection(db, 'payment_requests'), {
+              uid: user.uid,
+              email: user.email || '',
+              payerName: payerName,
+              plan: plan,
+              amount: amount,
+              utr: utr,
+              status: 'pending',
+              createdAt: new Date().toISOString()
+            });
+
+            form.reset();
+            statusEl.textContent = '✓ UTR & Name submit ho gaya! Bank statement se verify hote hi Pro active ho jayega.';
+            statusEl.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+            if (typeof showToast === 'function') showToast('Secure payment request sent!', 'success');
+          } catch (err) {
+            console.error('Secure UTR submit error:', err);
+            statusEl.textContent = 'Error: Submit nahi ho paya. Step 1 wale Firestore Rules publish karein.';
+            statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit ID';
+          }
+        });
+
+        // Owner Admin Panel mein Sender Name bhi dikhayein + Reject par UTR unlock karein
+        window.loadAdminRequests = async function () {
+          const currentEmail = (auth.currentUser && auth.currentUser.email || '').toLowerCase();
+          if (currentEmail !== 'singhbhupendra8236@gmail.com') return;
+
+          const listEl = document.getElementById('sub-admin-list');
+          if (!listEl) return;
+          listEl.innerHTML = '<p class="text-xs text-slate-400">Loading pending requests...</p>';
+
+          try {
+            const q = query(collection(db, 'payment_requests'), where('status', '==', 'pending'));
+            const snap = await getDocs(q);
+
+            if (snap.empty) {
+              listEl.innerHTML = '<div class="p-6 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs text-slate-400">Abhi koi pending payment request nahi hai.</div>';
+              return;
+            }
+
+            let html = '';
+            snap.forEach((d) => {
+              const r = d.data();
+              const safeEmail = String(r.email || '').replace(/</g, '&lt;');
+              const safePayer = String(r.payerName || 'Not provided').replace(/</g, '&lt;');
+              const safeUtr = String(r.utr || '').replace(/</g, '&lt;');
+              const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
+
+              html += `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-xs space-y-0.5">
+                    <p class="font-bold text-slate-900 dark:text-white">${safeEmail}</p>
+                    <p class="text-emerald-600 dark:text-emerald-400 font-semibold">Sender Name/UPI: ${safePayer}</p>
+                    <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono select-all">${safeUtr}</strong></p>
+                    <p class="text-[11px] text-slate-400">${dateStr}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">30d (₹99)</button>
+                    <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">365d (₹798)</button>
+                    <button type="button" onclick="window.rejectSubRequest('${d.id}', '${safeUtr}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
+                  </div>
+                </div>`;
+            });
+            listEl.innerHTML = html;
+          } catch (err) {
+            console.error('Admin load error:', err);
+            listEl.innerHTML = '<p class="text-xs text-rose-500">Requests load nahi ho paayi.</p>';
+          }
+        };
+
+        window.rejectSubRequest = async function (reqId, utr) {
+          const currentEmail = (auth.currentUser && auth.currentUser.email || '').toLowerCase();
+          if (currentEmail !== 'singhbhupendra8236@gmail.com') return;
+          try {
+            await deleteDoc(doc(db, 'payment_requests', reqId));
+            if (utr) {
+              await deleteDoc(doc(db, 'used_utrs', utr)).catch(() => {});
+            }
+            if (typeof showToast === 'function') showToast('Fake/invalid request rejected!', 'info');
+            window.loadAdminRequests();
+          } catch (err) {
+            console.error('Reject error:', err);
+          }
+        };
+      }, 300);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupAntiFraudUTR);
+    } else {
+      setupAntiFraudUTR();
+    }
+  </script>
 </body>
 </html>
 ```
