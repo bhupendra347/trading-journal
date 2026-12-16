@@ -5166,5 +5166,300 @@
       }
     })();
   </script>
+<!-- ==================== LANDING PAGE LEFT/RIGHT SIDE CARDS & EDGE SIMULATOR ==================== -->
+  <script>
+    (function () {
+      function upgradeLandingPage() {
+        const landing = document.getElementById('tb-landing-page');
+        if (!landing || document.getElementById('tb-lp-pro-upgraded')) return;
+
+        const marker = document.createElement('div');
+        marker.id = 'tb-lp-pro-upgraded';
+        marker.className = 'hidden';
+        landing.appendChild(marker);
+
+        // 1. Top Full-Width Market & Trading Edge Ticker (Header ke theek neeche)
+        const topNav = landing.querySelector('header, nav');
+        const tickerHtml = `
+          <div id="tb-lp-ticker" class="w-full bg-slate-900/95 dark:bg-slate-900/90 border-b border-slate-800 text-slate-300 text-[11px] font-medium overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE JOURNAL ENGINE
+                </span>
+                <span class="text-slate-600">|</span>
+                <span>NIFTY 50 <strong class="text-emerald-400">+0.84%</strong></span>
+                <span>BANKNIFTY <strong class="text-emerald-400">+1.12%</strong></span>
+                <span>FINNIFTY <strong class="text-rose-400">-0.21%</strong></span>
+                <span class="hidden md:inline">GOLD / MCX <strong class="text-emerald-400">+0.65%</strong></span>
+              </div>
+              <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-400">
+                <span>⚡ Avg Pro R:R: <strong class="text-white">1 : 2.4</strong></span>
+                <span>🛡️ <strong class="text-indigo-400">256-bit</strong> Private Cloud</span>
+              </div>
+            </div>
+          </div>
+        `;
+        if (topNav) {
+          topNav.insertAdjacentHTML('afterend', tickerHtml);
+        } else {
+          landing.insertAdjacentHTML('afterbegin', tickerHtml);
+        }
+
+        // 2. Hero Section ke Left aur Right Side mein Floating FinTech Cards lagayein
+        const heroH1 = landing.querySelector('h1');
+        const heroCenterBlock = heroH1 ? heroH1.parentElement : null;
+
+        if (heroCenterBlock && heroCenterBlock.parentElement) {
+          const heroWrapper = document.createElement('div');
+          heroWrapper.className = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-4 flex flex-col lg:flex-row items-center justify-between gap-6 xl:gap-8';
+
+          // Left Floating Card: Mindset & FOMO Loss Saver
+          const leftCard = document.createElement('div');
+          leftCard.className = 'hidden lg:flex flex-col w-64 xl:w-72 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-3 transform -rotate-1 hover:rotate-0 transition duration-300';
+          leftCard.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
+                🧠 Mindset Edge
+              </span>
+              <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">+34% Accuracy</span>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">Disciplined vs FOMO P&amp;L</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Apni emotional galtiyon ko pakdein</p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50">
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-700 dark:text-slate-200">✅ Followed Plan</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">+₹44,200</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-emerald-200/60 dark:bg-emerald-900/60 mt-1.5">
+                  <div class="h-full rounded-full bg-emerald-500" style="width: 84%"></div>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/50">
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-700 dark:text-slate-200">⚠️ FOMO / Revenge</span>
+                  <span class="text-rose-600 dark:text-rose-400">-₹6,850</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-rose-200/60 dark:bg-rose-900/60 mt-1.5">
+                  <div class="h-full rounded-full bg-rose-500" style="width: 28%"></div>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
+              💡 Sirf FOMO trades rokne se mahine ke <strong class="text-slate-800 dark:text-slate-200">₹6,850</strong> bachte hain.
+            </p>
+          `;
+
+          // Right Floating Card: Recent Trades & Streak Snapshot
+          const rightCard = document.createElement('div');
+          rightCard.className = 'hidden lg:flex flex-col w-64 xl:w-72 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-3 transform rotate-1 hover:rotate-0 transition duration-300';
+          rightCard.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
+                🔥 5-Day Green Streak
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">Auto P&amp;L</span>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">Recent Journal Entries</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Instant brokerage &amp; R:R calculation</p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-100">NIFTY 24500 CE</p>
+                  <p class="text-[10px] text-slate-400">Breakout · 1:2.8 R:R</p>
+                </div>
+                <span class="font-extrabold text-emerald-600 dark:text-emerald-400">+₹4,250</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-100">BANKNIFTY FUT</p>
+                  <p class="text-[10px] text-slate-400">Pullback · 1:2.2 R:R</p>
+                </div>
+                <span class="font-extrabold text-emerald-600 dark:text-emerald-400">+₹3,180</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-100">RELIANCE EQ</p>
+                  <p class="text-[10px] text-slate-400">SL Hit · Controlled 1%</p>
+                </div>
+                <span class="font-extrabold text-rose-600 dark:text-rose-400">-₹950</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100 dark:border-slate-800">
+              <span class="text-slate-500 dark:text-slate-400">Net Week Profit:</span>
+              <strong class="text-emerald-600 dark:text-emerald-400 font-extrabold">+₹6,480.00</strong>
+            </div>
+          `;
+
+          // Center Hero Block ko wrap karein taaki Left & Right cards uske dono taraf aa jayein
+          heroCenterBlock.parentNode.insertBefore(heroWrapper, heroCenterBlock);
+          heroCenterBlock.classList.add('flex-1', 'max-w-2xl', 'mx-auto');
+          heroWrapper.appendChild(leftCard);
+          heroWrapper.appendChild(heroCenterBlock);
+          heroWrapper.appendChild(rightCard);
+        }
+
+        // 3. Interactive "Free Trading Edge & Profit Simulator" + 3-Step Workflow
+        const showcaseSection = document.getElementById('tb-app-showcase');
+        const tabsAnchor = document.getElementById('lp-tabs-anchor');
+        const insertTarget = showcaseSection || tabsAnchor;
+
+        const simulatorHtml = `
+          <section id="tb-lp-simulator" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+            <!-- 3 Quick Steps Strip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">10 Second Mein Trade Log Karein</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Entry, Exit, Quantity aur Mindset dalein—Net P&amp;L aur ROI automatic calculate hoga.</p>
+                </div>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Apni Winning Strategy Pehchanein</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Weekly P&amp;L, Win/Loss Ratio aur Strategy breakdown se dekhein kya kaam kar raha hai.</p>
+                </div>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">FOMO Rokein &amp; Capital Bachayein</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1% Risk Calculator aur Pre-Trade Checklist se emotional overtrading band karein.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Trading Edge Simulator Box -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-lg p-5 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Free Interactive Tool</span>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+                    Trading Edge &amp; Monthly Profit Simulator
+                  </h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Sliders ko hilakar check karein ki 1% Risk Management + 1:2 R:R se aapka account kitna grow kar sakta hai.</p>
+                </div>
+                <span class="self-start sm:self-auto px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  Math of Profitable Trading
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5 items-center">
+                <!-- Left Sliders (7 cols) -->
+                <div class="lg:col-span-7 space-y-4">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700 dark:text-slate-300">Starting Trading Capital</span>
+                      <span id="sim-cap-val" class="text-indigo-600 dark:text-indigo-400 font-extrabold">₹50,000</span>
+                    </div>
+                    <input type="range" id="sim-cap" min="10000" max="500000" step="10000" value="50000" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700 dark:text-slate-300">Trades Per Month</span>
+                      <span id="sim-trades-val" class="text-indigo-600 dark:text-indigo-400 font-extrabold">20 Trades</span>
+                    </div>
+                    <input type="range" id="sim-trades" min="5" max="60" step="1" value="20" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700 dark:text-slate-300">Your Win Rate (%)</span>
+                      <span id="sim-win-val" class="text-emerald-600 dark:text-emerald-400 font-extrabold">50%</span>
+                    </div>
+                    <input type="range" id="sim-win" min="30" max="80" step="5" value="50" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700 dark:text-slate-300">Risk : Reward Ratio (1% Risk Per Trade)</span>
+                      <span id="sim-rr-val" class="text-emerald-600 dark:text-emerald-400 font-extrabold">1 : 2.0</span>
+                    </div>
+                    <input type="range" id="sim-rr" min="1" max="4" step="0.5" value="2" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                </div>
+
+                <!-- Right Live Output Card (5 cols) -->
+                <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Max Risk / Trade (1%)</span>
+                    <strong id="sim-risk-out" class="text-sm font-extrabold text-rose-600 dark:text-rose-400">₹500</strong>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Projected Monthly Net Profit</p>
+                    <p id="sim-profit-out" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">+₹5,000</p>
+                    <p id="sim-roi-out" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">+10.0% Monthly Return</p>
+                  </div>
+
+                  <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                    Start Tracking This Edge Free (60 Trades) &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+
+        if (insertTarget) {
+          insertTarget.insertAdjacentHTML('beforebegin', simulatorHtml);
+        } else {
+          landing.insertAdjacentHTML('beforeend', simulatorHtml);
+        }
+
+        // Simulator Live Calculation Logic
+        function updateSimulator() {
+          const cap = Number(document.getElementById('sim-cap')?.value || 50000);
+          const totalTrades = Number(document.getElementById('sim-trades')?.value || 20);
+          const winRate = Number(document.getElementById('sim-win')?.value || 50) / 100;
+          const rr = Number(document.getElementById('sim-rr')?.value || 2);
+
+          const riskPerTrade = cap * 0.01;
+          const wins = totalTrades * winRate;
+          const losses = totalTrades - wins;
+          const netProfit = Math.round((wins * riskPerTrade * rr) - (losses * riskPerTrade));
+          const roi = ((netProfit / cap) * 100).toFixed(1);
+
+          document.getElementById('sim-cap-val').textContent = `₹${cap.toLocaleString('en-IN')}`;
+          document.getElementById('sim-trades-val').textContent = `${totalTrades} Trades`;
+          document.getElementById('sim-win-val').textContent = `${Math.round(winRate * 100)}%`;
+          document.getElementById('sim-rr-val').textContent = `1 : ${rr.toFixed(1)}`;
+          document.getElementById('sim-risk-out').textContent = `₹${Math.round(riskPerTrade).toLocaleString('en-IN')}`;
+
+          const profitEl = document.getElementById('sim-profit-out');
+          const roiEl = document.getElementById('sim-roi-out');
+          if (netProfit >= 0) {
+            profitEl.textContent = `+₹${netProfit.toLocaleString('en-IN')}`;
+            profitEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+            roiEl.textContent = `+${roi}% Monthly Return`;
+          } else {
+            profitEl.textContent = `-₹${Math.abs(netProfit).toLocaleString('en-IN')}`;
+            profitEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1';
+            roiEl.textContent = `${roi}% Monthly Drawdown (Increase Win Rate or R:R)`;
+          }
+        }
+
+        ['sim-cap', 'sim-trades', 'sim-win', 'sim-rr'].forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', updateSimulator);
+        });
+        updateSimulator();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', upgradeLandingPage);
+      } else {
+        setTimeout(upgradeLandingPage, 150);
+      }
+    })();
+  </script>
 </body>
 </html>
