@@ -5805,5 +5805,160 @@
       }
     })();
   </script>
+<!-- ==================== LANDING PAGE SCATTERED CANDLESTICK BACKGROUND ==================== -->
+  <script>
+    (function () {
+      function initLandingCandlesticks() {
+        const landing = document.getElementById('tb-landing-page');
+        if (!landing || document.getElementById('tb-candle-bg-canvas')) return;
+
+        // Landing page ke saare sections ko candles ke upar rakhein taaki clicks aur text 100% clear rahein
+        if (getComputedStyle(landing).position === 'static') {
+          landing.style.position = 'relative';
+        }
+        Array.from(landing.children).forEach((child) => {
+          if (child.id === 'tb-candle-bg-canvas') return;
+          const pos = getComputedStyle(child).position;
+          if (pos === 'static') {
+            child.style.position = 'relative';
+          }
+          if (!child.style.zIndex) {
+            child.style.zIndex = '1';
+          }
+        });
+
+        // Full-screen background canvas create karein (Landing page hide hote hi yeh bhi hide ho jayega)
+        const canvas = document.createElement('canvas');
+        canvas.id = 'tb-candle-bg-canvas';
+        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+        landing.insertBefore(canvas, landing.firstChild);
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let candles = [];
+
+        function buildCandles() {
+          const isMobile = width < 768;
+          const cols = isMobile ? 5 : 9;
+          const rows = isMobile ? 5 : 6;
+          const list = [];
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              // Har grid cell mein random position taaki candles poore page mein evenly bikhri rahein
+              const xNorm = (c + 0.18 + Math.random() * 0.64) / cols;
+              const yNorm = (r + 0.18 + Math.random() * 0.64) / rows;
+              const isBull = Math.random() > 0.44;
+              const bodyW = isMobile ? (7 + Math.random() * 5) : (9 + Math.random() * 7);
+              const bodyH = isMobile ? (18 + Math.random() * 34) : (24 + Math.random() * 48);
+              const wickTop = 10 + Math.random() * 26;
+              const wickBottom = 10 + Math.random() * 26;
+
+              list.push({
+                xNorm,
+                yNorm,
+                isBull,
+                bodyW,
+                bodyH,
+                wickTop,
+                wickBottom,
+                alpha: 0.16 + Math.random() * 0.16,
+                speed: 0.25 + Math.random() * 0.45,
+                driftAmp: 8 + Math.random() * 14,
+                phase: Math.random() * Math.PI * 2
+              });
+            }
+          }
+          candles = list;
+        }
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (candles.length === 0) buildCandles();
+        }
+
+        function drawRoundedRect(x, y, w, h, r) {
+          const radius = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + radius, y);
+          ctx.lineTo(x + w - radius, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+          ctx.lineTo(x + w, y + h - radius);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+          ctx.lineTo(x + radius, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+          ctx.lineTo(x, y + radius);
+          ctx.quadraticCurveTo(x, y, x + radius, y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        let startTime = performance.now();
+
+        function renderFrame(now) {
+          requestAnimationFrame(renderFrame);
+
+          // Agar user login kar chuka hai (Landing page hidden hai) toh CPU bachane ke liye draw na karein
+          if (landing.classList.contains('hidden') || landing.offsetParent === null) return;
+
+          const elapsed = (now - startTime) / 1000;
+          const isDark = document.documentElement.classList.contains('dark');
+
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < candles.length; i++) {
+            const c = candles[i];
+            const cx = c.xNorm * width;
+            const floatY = Math.sin(elapsed * c.speed + c.phase) * c.driftAmp;
+            const cy = c.yNorm * height + floatY;
+
+            // Bullish (Emerald Green) aur Bearish (Rose Red) rang
+            const color = c.isBull ? '16, 185, 129' : '244, 63, 94';
+            const alpha = isDark ? c.alpha : c.alpha * 0.85;
+
+            const halfH = c.bodyH / 2;
+            const topY = cy - halfH;
+            const botY = cy + halfH;
+
+            // 1. Candle ki Wick (Upper & Lower Shadow)
+            ctx.strokeStyle = `rgba(${color}, ${Math.min(alpha + 0.12, 0.48)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx, topY - c.wickTop);
+            ctx.lineTo(cx, botY + c.wickBottom);
+            ctx.stroke();
+
+            // 2. Candle ki Body
+            ctx.fillStyle = `rgba(${color}, ${alpha})`;
+            drawRoundedRect(cx - c.bodyW / 2, topY, c.bodyW, c.bodyH, 2.5);
+          }
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+          const prevCols = width < 768 ? 5 : 9;
+          resizeCanvas();
+          const newCols = width < 768 ? 5 : 9;
+          if (prevCols !== newCols) buildCandles();
+        });
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLandingCandlesticks);
+      } else {
+        setTimeout(initLandingCandlesticks, 120);
+      }
+    })();
+  </script>
 </body>
 </html>
