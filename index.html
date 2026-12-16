@@ -4843,5 +4843,328 @@
       }
     })();
   </script>
+<!-- ==================== WEEKLY P&L CHART (CURRENT WEEK + PREV/NEXT SELECTOR) ==================== -->
+  <script>
+    (function () {
+      let selectedWeekOffset = 0; // 0 = Current Week, -1 = Last Week, -2 = 2 Weeks Ago
+      let isRenderingWeekly = false;
+
+      // Selected week ka Monday se Sunday nikalne ka helper
+      function getWeekBounds(offset) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const day = today.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+
+        const monday = new Date(today);
+        monday.setDate(today.getDate() + diffToMonday + (offset * 7));
+
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+
+        return { monday, sunday };
+      }
+
+      function toISODate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatShortDate(d, includeYear = false) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const base = `${d.getDate()} ${months[d.getMonth()]}`;
+        return includeYear ? `${base} ${d.getFullYear()}` : base;
+      }
+
+      // Card ke header mein Prev / Current Week / Next buttons lagayein
+      function setupWeeklyHeader() {
+        const chartContainer = document.getElementById('weekday-pnl-chart');
+        if (!chartContainer || !chartContainer.parentElement) return false;
+
+        const card = chartContainer.parentElement;
+        if (!document.getElementById('weekly-pnl-header')) {
+          const oldHeader = card.firstElementChild;
+          const headerHtml = `
+            <div id="weekly-pnl-header" class="mb-3 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white">Weekly P&amp;L</h3>
+                  <p id="weekly-range-label" class="text-xs text-slate-500 dark:text-slate-400">Current Week</p>
+                </div>
+                <span id="weekly-total-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">₹0.00</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 bg-slate-50 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
+                <button type="button" id="week-prev-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition cursor-pointer">
+                  &larr; Prev
+                </button>
+                <button type="button" id="week-current-btn" class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+                  Current Week
+                </button>
+                <button type="button" id="week-next-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+          `;
+
+          if (oldHeader && oldHeader.id !== 'weekday-pnl-chart') {
+            oldHeader.outerHTML = headerHtml;
+          } else {
+            chartContainer.insertAdjacentHTML('beforebegin', headerHtml);
+          }
+
+          document.getElementById('week-prev-btn').addEventListener('click', () => {
+            selectedWeekOffset -= 1;
+            renderSelectedWeekChart();
+          });
+
+          document.getElementById('week-current-btn').addEventListener('click', () => {
+            selectedWeekOffset = 0;
+            renderSelectedWeekChart();
+          });
+
+          document.getElementById('week-next-btn').addEventListener('click', () => {
+            if (selectedWeekOffset < 0) {
+              selectedWeekOffset += 1;
+              renderSelectedWeekChart();
+            }
+          });
+        }
+        return true;
+      }
+
+      // Selected week ka chart draw karein
+      function renderSelectedWeekChart() {
+        if (!setupWeeklyHeader()) return;
+        const container = document.getElementById('weekday-pnl-chart');
+        if (!container || typeof d3 === 'undefined') return;
+
+        isRenderingWeekly = true;
+        try {
+          const { monday, sunday } = getWeekBounds(selectedWeekOffset);
+          const rangeText = `${formatShortDate(monday)} – ${formatShortDate(sunday, true)}`;
+          const rangeLabel = document.getElementById('weekly-range-label');
+          if (rangeLabel) {
+            rangeLabel.textContent = selectedWeekOffset === 0
+              ? `${rangeText} (This Week)`
+              : rangeText;
+          }
+
+          // Current Week aur Next button styling update karein
+          const currentBtn = document.getElementById('week-current-btn');
+          const nextBtn = document.getElementById('week-next-btn');
+          if (currentBtn) {
+            if (selectedWeekOffset === 0) {
+              currentBtn.textContent = 'Current Week';
+              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+            } else {
+              currentBtn.textContent = 'Current Week';
+              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-700 hover:bg-indigo-50 transition cursor-pointer';
+            }
+          }
+          if (nextBtn) {
+            nextBtn.disabled = selectedWeekOffset >= 0;
+          }
+
+          // Is week ke 7 din (Mon se Sun) taiyaar karein
+          const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+          const daysData = [];
+          const dateMap = {};
+
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(monday);
+            d.setDate(monday.getDate() + i);
+            const iso = toISODate(d);
+            const item = {
+              label: dayLabels[i],
+              fullDate: formatShortDate(d, true),
+              iso: iso,
+              pnl: 0,
+              count: 0
+            };
+            daysData.push(item);
+            dateMap[iso] = item;
+          }
+
+          // Sirf is week ke trades jodein
+          const allTrades = (typeof state !== 'undefined' && Array.isArray(state.trades)) ? state.trades : [];
+          let weekTotalPnl = 0;
+          let weekTradeCount = 0;
+
+          allTrades.forEach((t) => {
+            if (t.date && dateMap[t.date]) {
+              const pnl = Number(t.pnl) || 0;
+              dateMap[t.date].pnl += pnl;
+              dateMap[t.date].count += 1;
+              weekTotalPnl += pnl;
+              weekTradeCount += 1;
+            }
+          });
+
+          // Weekly Total Badge update karein
+          const totalBadge = document.getElementById('weekly-total-badge');
+          if (totalBadge) {
+            const formattedTotal = typeof formatMoney === 'function'
+              ? formatMoney(weekTotalPnl, true)
+              : `₹${weekTotalPnl.toFixed(0)}`;
+            totalBadge.textContent = formattedTotal;
+            totalBadge.className = weekTotalPnl > 0
+              ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 shrink-0'
+              : weekTotalPnl < 0
+                ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 shrink-0'
+                : 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0';
+          }
+
+          container.innerHTML = '';
+
+          if (weekTradeCount === 0) {
+            container.innerHTML = `
+              <div data-weekly="true" class="w-full h-full flex flex-col items-center justify-center text-center p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Is week mein koi trade log nahi hua hai</p>
+                <p class="text-[11px] text-slate-400 mt-1">${rangeText}</p>
+              </div>`;
+            return;
+          }
+
+          // Mon-Fri dikhayein, aur agar Sat/Sun ko trade hua ho toh unhe bhi shamil karein
+          const chartData = daysData.filter((d, idx) => idx < 5 || d.count > 0);
+
+          const width = container.clientWidth || 300;
+          const height = container.clientHeight || 230;
+          const margin = { top: 14, right: 12, bottom: 28, left: 50 };
+          const innerW = Math.max(80, width - margin.left - margin.right);
+          const innerH = Math.max(80, height - margin.top - margin.bottom);
+
+          const isDark = typeof state !== 'undefined' && state.settings && state.settings.darkMode;
+          const textColor = isDark ? '#94a3b8' : '#64748b';
+          const gridColor = isDark ? '#1e293b' : '#f1f5f9';
+
+          const svg = d3.select(container)
+            .append('svg')
+            .attr('data-weekly', 'true')
+            .attr('width', width)
+            .attr('height', height);
+
+          const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+          const xScale = d3.scaleBand().domain(chartData.map(d => d.label)).range([0, innerW]).padding(0.32);
+
+          let minVal = Math.min(0, d3.min(chartData, d => d.pnl));
+          let maxVal = Math.max(0, d3.max(chartData, d => d.pnl));
+          if (minVal === maxVal) { minVal = -100; maxVal = 100; }
+          const pad = (maxVal - minVal) * 0.14;
+
+          const yScale = d3.scaleLinear()
+            .domain([minVal - (minVal < 0 ? pad : 0), maxVal + (maxVal > 0 ? pad : 0)])
+            .range([innerH, 0]);
+
+          g.append('g')
+            .call(d3.axisLeft(yScale).ticks(4).tickSize(-innerW).tickFormat(''))
+            .call(sel => sel.select('.domain').remove())
+            .call(sel => sel.selectAll('line').attr('stroke', gridColor));
+
+          g.append('g')
+            .call(d3.axisLeft(yScale).ticks(4).tickFormat(d => {
+              const sym = (typeof state !== 'undefined' && state.settings && state.settings.currency) || '₹';
+              if (Math.abs(d) >= 1000) return `${sym}${(d / 1000).toFixed(1)}k`;
+              return `${sym}${d.toFixed(0)}`;
+            }))
+            .call(sel => sel.select('.domain').remove())
+            .call(sel => sel.selectAll('line').remove())
+            .call(sel => sel.selectAll('text').attr('fill', textColor).attr('font-size', '10px'));
+
+          g.append('g')
+            .attr('transform', `translate(0,${innerH})`)
+            .call(d3.axisBottom(xScale))
+            .call(sel => sel.select('.domain').remove())
+            .call(sel => sel.selectAll('line').remove())
+            .call(sel => sel.selectAll('text').attr('fill', textColor).attr('font-size', '10px').attr('font-weight', '600'));
+
+          g.append('line')
+            .attr('x1', 0).attr('x2', innerW)
+            .attr('y1', yScale(0)).attr('y2', yScale(0))
+            .attr('stroke', textColor).attr('stroke-opacity', 0.4);
+
+          const tooltip = d3.select(container)
+            .append('div')
+            .attr('class', 'pointer-events-none hidden absolute z-20 px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs shadow-lg border border-slate-700');
+
+          g.selectAll('rect')
+            .data(chartData)
+            .enter()
+            .append('rect')
+            .attr('x', d => xScale(d.label))
+            .attr('width', xScale.bandwidth())
+            .attr('y', d => d.pnl >= 0 ? yScale(d.pnl) : yScale(0))
+            .attr('height', d => d.pnl === 0 ? 2 : Math.max(3, Math.abs(yScale(d.pnl) - yScale(0))))
+            .attr('rx', 5)
+            .attr('fill', d => d.pnl > 0 ? '#10b981' : d.pnl < 0 ? '#f43f5e' : '#94a3b8')
+            .style('cursor', 'pointer')
+            .on('mouseenter touchstart', function (event, d) {
+              d3.select(this).attr('opacity', 0.85);
+              const moneyStr = typeof formatMoney === 'function' ? formatMoney(d.pnl, true) : `₹${d.pnl}`;
+              tooltip
+                .html(`
+                  <div class="font-bold">${d.label}, ${d.fullDate} <span class="text-slate-400 font-normal">(${d.count} trade${d.count === 1 ? '' : 's'})</span></div>
+                  <div class="font-extrabold ${d.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${moneyStr}</div>
+                `)
+                .classed('hidden', false);
+
+              const leftPos = Math.min(Math.max(xScale(d.label) + margin.left - 35, 6), width - 150);
+              tooltip.style('left', `${leftPos}px`).style('top', '4px');
+            })
+            .on('mouseleave', function () {
+              d3.select(this).attr('opacity', 1);
+              tooltip.classed('hidden', true);
+            });
+        } finally {
+          setTimeout(() => { isRenderingWeekly = false; }, 50);
+        }
+      }
+
+      // Purane chart ko overwrite hone se bachane ke liye observer
+      const observer = new MutationObserver(() => {
+        if (isRenderingWeekly) return;
+        const container = document.getElementById('weekday-pnl-chart');
+        if (container && !container.querySelector('[data-weekly="true"]')) {
+          renderSelectedWeekChart();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      const origRenderDashboard = window.renderDashboard;
+      window.renderDashboard = function () {
+        if (typeof origRenderDashboard === 'function') origRenderDashboard();
+        renderSelectedWeekChart();
+      };
+
+      const origToggleTheme = window.toggleTheme;
+      window.toggleTheme = function () {
+        if (typeof origToggleTheme === 'function') origToggleTheme();
+        if (typeof state !== 'undefined' && state.activeTab === 'dashboard') {
+          renderSelectedWeekChart();
+        }
+      };
+
+      let weekResizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(weekResizeTimer);
+        weekResizeTimer = setTimeout(() => {
+          if (typeof state !== 'undefined' && state.activeTab === 'dashboard') {
+            renderSelectedWeekChart();
+          }
+        }, 160);
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderSelectedWeekChart);
+      } else {
+        setTimeout(renderSelectedWeekChart, 300);
+      }
+    })();
+  </script>
 </body>
 </html>
