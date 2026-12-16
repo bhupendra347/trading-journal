@@ -5661,5 +5661,149 @@
       }
     })();
   </script>
+<!-- ==================== TOP LANDING PAGE HEADER & HERO UPGRADE ==================== -->
+  <style>
+    .tb-hero-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(16, 185, 129, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+  </style>
+
+  <script>
+    (function () {
+      function enhanceTopLanding() {
+        const landing = document.getElementById('tb-landing-page');
+        if (!landing || document.getElementById('tb-top-hero-upgraded')) return;
+
+        const flag = document.createElement('div');
+        flag.id = 'tb-top-hero-upgraded';
+        flag.className = 'hidden';
+        landing.appendChild(flag);
+
+        // 1. Top Navbar mein Theme Toggle button add karein (agar pehle se na ho)
+        const topHeader = landing.querySelector('header, nav');
+        if (topHeader) {
+          const rightActionBox = topHeader.querySelector('div > div:last-child');
+          if (rightActionBox && !document.getElementById('tb-lp-theme-btn')) {
+            rightActionBox.insertAdjacentHTML('afterbegin', `
+              <button type="button" id="tb-lp-theme-btn" onclick="if(typeof toggleTheme==='function')toggleTheme();" title="Switch Light / Dark Mode"
+                class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </button>
+            `);
+          }
+
+          // 2. Navbar ke theek neeche Top Announcement & Trust Ribbon lagayein
+          if (!document.getElementById('tb-top-ribbon') && !document.getElementById('tb-lp-ticker')) {
+            topHeader.insertAdjacentHTML('afterend', `
+              <div id="tb-top-ribbon" class="w-full bg-gradient-to-r from-indigo-950/90 via-slate-900 to-emerald-950/80 border-b border-slate-800/90 text-slate-200 text-[11px] sm:text-xs">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 overflow-x-auto whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      NEW v2.0
+                    </span>
+                    <span class="font-medium text-slate-300">
+                      🇮🇳 Built for Indian &amp; Global Traders • <strong class="text-white">Nifty, BankNifty, Stocks, Options &amp; Crypto</strong>
+                    </span>
+                  </div>
+                  <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');"
+                    class="hidden sm:inline-flex items-center gap-1 font-extrabold text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
+                    Start 60 Free Trades &rarr;
+                  </button>
+                </div>
+              </div>
+            `);
+          }
+        }
+
+        // 3. Hero Section ko dhoondh kar Glow + Grid Background, Trust Strip, aur Left/Right Cards lagayein
+        const heroHeading = Array.from(landing.querySelectorAll('h1, h2')).find(el =>
+          (el.textContent || '').toUpperCase().includes('TRADEBOOK')
+        );
+
+        if (heroHeading) {
+          const heroInner = heroHeading.parentElement;
+          const heroOuter = heroInner ? heroInner.parentElement : null;
+
+          if (heroOuter) {
+            heroOuter.classList.add('tb-hero-grid-bg');
+          }
+
+          // "FIRST 60 TRADES" badge ke theek upar Trust & Rating Strip lagayein
+          if (heroInner && !document.getElementById('tb-hero-trust-strip')) {
+            heroInner.insertAdjacentHTML('afterbegin', `
+              <div id="tb-hero-trust-strip" class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3.5 py-1.5 mb-3 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm text-[11px] font-semibold text-slate-600 dark:text-slate-300 backdrop-blur-sm">
+                <span class="text-amber-500 font-extrabold">★★★★★ <span class="text-slate-700 dark:text-slate-200">4.9/5</span></span>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <span>⚡ <strong class="text-slate-800 dark:text-white">0.1s</strong> Cloud Sync</span>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <span>🔒 <strong class="text-emerald-600 dark:text-emerald-400">100%</strong> Private Data</span>
+              </div>
+            `);
+          }
+
+          // Agar Left/Right floating cards pehle se nahi lage hain, toh Desktop par dono side cards lagayein
+          if (heroInner && heroOuter && !document.getElementById('tb-lp-pro-upgraded') && !document.getElementById('tb-hero-side-row')) {
+            const sideRow = document.createElement('div');
+            sideRow.id = 'tb-hero-side-row';
+            sideRow.className = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 xl:gap-8';
+
+            const leftWidget = document.createElement('div');
+            leftWidget.className = 'hidden lg:flex flex-col w-60 xl:w-68 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-2.5 transform -rotate-1 hover:rotate-0 transition';
+            leftWidget.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">📈 Equity Growth</span>
+                <span class="text-[11px] font-extrabold text-emerald-500">+48.7%</span>
+              </div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">Win Rate: 68.4% (2.45 PF)</p>
+              <svg viewBox="0 0 220 65" class="w-full h-14 overflow-visible">
+                <path d="M0,55 C35,50 60,38 95,40 C130,42 160,20 220,8" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+                <circle cx="220" cy="8" r="4" fill="#10b981" />
+              </svg>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Har trade ke baad live equity curve update hota hai.</p>
+            `;
+
+            const rightWidget = document.createElement('div');
+            rightWidget.className = 'hidden lg:flex flex-col w-60 xl:w-68 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-2.5 transform rotate-1 hover:rotate-0 transition';
+            rightWidget.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">🧠 Mindset Guard</span>
+                <span class="text-[11px] font-extrabold text-indigo-400">1% Risk</span>
+              </div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">Stop FOMO &amp; Revenge Loss</p>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
+                  <span>✅ Disciplined</span><span>+₹44,200</span>
+                </div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 font-bold">
+                  <span>⚠️ FOMO Entry</span><span>-₹6,850</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Apni trading psychology ko data se sudharein.</p>
+            `;
+
+            heroInner.parentNode.insertBefore(sideRow, heroInner);
+            heroInner.classList.add('flex-1', 'max-w-2xl', 'mx-auto');
+            sideRow.appendChild(leftWidget);
+            sideRow.appendChild(heroInner);
+            sideRow.appendChild(rightWidget);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', enhanceTopLanding);
+      } else {
+        setTimeout(enhanceTopLanding, 120);
+      }
+    })();
+  </script>
 </body>
 </html>
