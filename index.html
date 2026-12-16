@@ -5805,162 +5805,47 @@
       }
     })();
   </script>
-<!-- ==================== LANDING PAGE SCATTERED CANDLESTICK BACKGROUND (FIXED) ==================== -->
+<!-- ==================== LANDING PAGE LEFT-SIDE INDIA'S NO. #1 HEADLINE ==================== -->
   <script>
     (function () {
-      function initLandingCandlesticks() {
+      function addIndiaNo1Headline() {
         const landing = document.getElementById('tb-landing-page');
-        if (!landing || document.getElementById('tb-candle-bg-canvas')) return;
+        if (!landing || document.getElementById('tb-india-no1-banner')) return;
 
-        // Landing page ke saare sections/buttons ko candles ke upar rakhein taaki clicks aur text clear rahein
-        if (getComputedStyle(landing).position === 'static') {
-          landing.style.position = 'relative';
+        const bannerHtml = `
+          <div id="tb-india-no1-banner" style="position:relative; z-index:2;" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2 text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-300 mb-2">
+              <span>🇮🇳</span>
+              <span>Built for Serious Traders</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-black uppercase tracking-tight leading-[1.12] text-slate-900 dark:text-white drop-shadow-sm">
+              INDIA'S <span class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent">NO. #1</span><br />
+              TRADING JOURNAL PLATFORM
+            </h2>
+
+            <div class="mt-2.5 h-1 w-24 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400"></div>
+          </div>
+        `;
+
+        // Top ticker/ribbon ya top header ke theek neeche (left side) insert karein
+        const topStrip = document.getElementById('tb-lp-ticker')
+          || document.getElementById('tb-top-ribbon')
+          || landing.querySelector('header, nav');
+
+        if (topStrip) {
+          topStrip.insertAdjacentHTML('afterend', bannerHtml);
+        } else {
+          landing.insertAdjacentHTML('afterbegin', bannerHtml);
         }
-        Array.from(landing.children).forEach((child) => {
-          if (child.id === 'tb-candle-bg-canvas' || child.tagName === 'SCRIPT' || child.tagName === 'STYLE') return;
-          const pos = getComputedStyle(child).position;
-          if (pos === 'static') {
-            child.style.position = 'relative';
-          }
-          if (!child.style.zIndex) {
-            child.style.zIndex = '1';
-          }
-        });
-
-        // Full-screen background canvas create karein
-        const canvas = document.createElement('canvas');
-        canvas.id = 'tb-candle-bg-canvas';
-        canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;display:block;';
-        landing.insertBefore(canvas, landing.firstChild);
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        let width = 0;
-        let height = 0;
-        let candles = [];
-
-        function buildCandles() {
-          const isMobile = width < 768;
-          const cols = isMobile ? 5 : 9;
-          const rows = isMobile ? 5 : 6;
-          const list = [];
-
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              // Poore screen par evenly bikhri hui positions
-              const xNorm = (c + 0.15 + Math.random() * 0.70) / cols;
-              const yNorm = (r + 0.15 + Math.random() * 0.70) / rows;
-              const isBull = Math.random() > 0.44;
-              const bodyW = isMobile ? (8 + Math.random() * 5) : (10 + Math.random() * 7);
-              const bodyH = isMobile ? (20 + Math.random() * 36) : (26 + Math.random() * 52);
-              const wickTop = 12 + Math.random() * 28;
-              const wickBottom = 12 + Math.random() * 28;
-
-              list.push({
-                xNorm,
-                yNorm,
-                isBull,
-                bodyW,
-                bodyH,
-                wickTop,
-                wickBottom,
-                alpha: 0.22 + Math.random() * 0.16,
-                speed: 0.30 + Math.random() * 0.45,
-                driftAmp: 8 + Math.random() * 14,
-                phase: Math.random() * Math.PI * 2
-              });
-            }
-          }
-          candles = list;
-        }
-
-        function resizeCanvas() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          if (candles.length === 0) buildCandles();
-        }
-
-        function drawRoundedRect(x, y, w, h, r) {
-          const radius = Math.min(r, w / 2, h / 2);
-          ctx.beginPath();
-          ctx.moveTo(x + radius, y);
-          ctx.lineTo(x + w - radius, y);
-          ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-          ctx.lineTo(x + w, y + h - radius);
-          ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-          ctx.lineTo(x + radius, y + h);
-          ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-          ctx.lineTo(x, y + radius);
-          ctx.quadraticCurveTo(x, y, x + radius, y);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        const startTime = performance.now();
-
-        function renderFrame(now) {
-          requestAnimationFrame(renderFrame);
-
-          // Jab user login kar le (landing hidden ho), tab draw na karein
-          if (landing.classList.contains('hidden') || getComputedStyle(landing).display === 'none') {
-            return;
-          }
-
-          const elapsed = (now - startTime) / 1000;
-          const isDark = document.documentElement.classList.contains('dark');
-
-          ctx.clearRect(0, 0, width, height);
-
-          for (let i = 0; i < candles.length; i++) {
-            const c = candles[i];
-            const cx = c.xNorm * width;
-            const floatY = Math.sin(elapsed * c.speed + c.phase) * c.driftAmp;
-            const cy = c.yNorm * height + floatY;
-
-            // Bullish (Emerald Green) aur Bearish (Rose Red)
-            const color = c.isBull ? '16, 185, 129' : '244, 63, 94';
-            const alpha = isDark ? c.alpha : c.alpha * 0.85;
-
-            const halfH = c.bodyH / 2;
-            const topY = cy - halfH;
-            const botY = cy + halfH;
-
-            // 1. Candle ki Wick (Upper & Lower Shadow)
-            ctx.strokeStyle = `rgba(${color}, ${Math.min(alpha + 0.16, 0.55)})`;
-            ctx.lineWidth = 1.8;
-            ctx.beginPath();
-            ctx.moveTo(cx, topY - c.wickTop);
-            ctx.lineTo(cx, botY + c.wickBottom);
-            ctx.stroke();
-
-            // 2. Candle ki Body
-            ctx.fillStyle = `rgba(${color}, ${alpha})`;
-            drawRoundedRect(cx - c.bodyW / 2, topY, c.bodyW, c.bodyH, 2.5);
-          }
-        }
-
-        resizeCanvas();
-        window.addEventListener('resize', () => {
-          const prevCols = width < 768 ? 5 : 9;
-          resizeCanvas();
-          const newCols = width < 768 ? 5 : 9;
-          if (prevCols !== newCols) buildCandles();
-        });
-
-        requestAnimationFrame(renderFrame);
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLandingCandlesticks);
+        document.addEventListener('DOMContentLoaded', addIndiaNo1Headline);
       } else {
-        initLandingCandlesticks();
+        addIndiaNo1Headline();
       }
-      setTimeout(initLandingCandlesticks, 300);
+      setTimeout(addIndiaNo1Headline, 250);
     })();
   </script>
 </body>
