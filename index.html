@@ -5461,5 +5461,205 @@
       }
     })();
   </script>
+<!-- ==================== LANDING PAGE AUTO-SLIDING TAB LINE ==================== -->
+  <style>
+    @keyframes tbMarqueeSlide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .tb-sliding-wrapper {
+      position: relative;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .tb-sliding-track {
+      display: flex;
+      width: max-content;
+      gap: 0.85rem;
+      animation: tbMarqueeSlide 24s linear infinite;
+      will-change: transform;
+    }
+
+    .tb-sliding-wrapper:hover .tb-sliding-track,
+    .tb-sliding-wrapper:active .tb-sliding-track {
+      animation-play-state: paused;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const SLIDING_TABS = [
+        {
+          id: 'free60',
+          icon: '🎁',
+          label: '60 Trades Free',
+          tag: '₹0 Start',
+          badgeClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+          desc: 'Pehle 60 trades 100% free log karein — koi credit card ya hidden charge nahi.'
+        },
+        {
+          id: 'm99',
+          icon: '⚡',
+          label: '₹99 / Month',
+          tag: '30 Days Pro',
+          badgeClass: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+          desc: 'Sirf ₹99/month mein unlimited trades, cloud backup aur saare analytics unlock karein.'
+        },
+        {
+          id: 'y798',
+          icon: '👑',
+          label: '₹798 / Year',
+          tag: 'Save ₹390',
+          badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+          desc: 'Annual Pro plan sirf ₹66.5/month padta hai — poore 365 din unlimited journaling.'
+        },
+        {
+          id: 'markets',
+          icon: '📈',
+          label: 'All Markets',
+          tag: 'Multi-Asset',
+          badgeClass: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+          desc: 'Nifty, BankNifty, Stocks, Options, Futures, Forex aur Crypto sab ek hi jagah track karein.'
+        },
+        {
+          id: 'privacy',
+          icon: '🔒',
+          label: '100% Privacy',
+          tag: 'Encrypted',
+          badgeClass: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+          desc: 'Aapka trading data sirf aapke private account mein locked rehta hai — koi aur nahi dekh sakta.'
+        }
+      ];
+
+      function handleSlidingTabAction(tabId) {
+        if (tabId === 'free60') {
+          if (typeof window.openAuthModal === 'function') window.openAuthModal('signup');
+        } else if (tabId === 'm99') {
+          if (typeof window.startPlanSignup === 'function') window.startPlanSignup('monthly');
+        } else if (tabId === 'y798') {
+          if (typeof window.startPlanSignup === 'function') window.startPlanSignup('annual');
+        } else if (tabId === 'markets') {
+          const showcase = document.getElementById('tb-app-showcase') || document.getElementById('lp-tabs-anchor');
+          showcase?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tabId === 'privacy') {
+          if (typeof window.switchLandingTab === 'function') {
+            window.switchLandingTab('about', true);
+          } else {
+            document.getElementById('lp-tabs-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      function buildPillHtml(item) {
+        return `
+          <button type="button" data-slide-tab="${item.id}"
+            class="tb-slide-pill group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0">
+            <span class="text-base leading-none">${item.icon}</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+              ${item.label}
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${item.badgeClass}">
+              ${item.tag}
+            </span>
+          </button>
+        `;
+      }
+
+      function mountAutoSlidingTabs() {
+        const landing = document.getElementById('tb-landing-page');
+        if (!landing || document.getElementById('tb-auto-sliding-section')) return;
+
+        // Repeat pills 2x so the horizontal marquee loops seamlessly without any gap
+        const singleSet = SLIDING_TABS.map(buildPillHtml).join('');
+        const doubleTrackHtml = singleSet + singleSet;
+
+        const sectionHtml = `
+          <section id="tb-auto-sliding-section" class="w-full py-5 sm:py-7 my-2 border-y border-slate-200/70 dark:border-slate-800/80 bg-slate-100/60 dark:bg-slate-900/40 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5">
+              <!-- Continuous Auto-Sliding Tab Line -->
+              <div class="tb-sliding-wrapper py-1">
+                <div class="tb-sliding-track">
+                  ${doubleTrackHtml}
+                </div>
+              </div>
+
+              <!-- Auto-Rotating Live Info Strip for Active Tab -->
+              <div class="max-w-2xl mx-auto px-4 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0 text-left">
+                  <span id="tb-slide-active-icon" class="text-base shrink-0">🎁</span>
+                  <div class="min-w-0">
+                    <span id="tb-slide-active-title" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mr-1.5">60 Trades Free:</span>
+                    <span id="tb-slide-active-desc" class="text-xs text-slate-600 dark:text-slate-300">Pehle 60 trades 100% free log karein — koi credit card ya hidden charge nahi.</span>
+                  </div>
+                </div>
+                <button type="button" id="tb-slide-active-cta" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shrink-0 transition cursor-pointer">
+                  Open &rarr;
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+
+        // Landing page ke beech mein (Simulator ya Showcase se theek pehle) insert karein
+        const target = document.getElementById('tb-lp-simulator')
+          || document.getElementById('tb-app-showcase')
+          || document.getElementById('lp-tabs-anchor');
+
+        if (target) {
+          target.insertAdjacentHTML('beforebegin', sectionHtml);
+        } else {
+          landing.insertAdjacentHTML('beforeend', sectionHtml);
+        }
+
+        let activeIndex = 0;
+        const iconEl = document.getElementById('tb-slide-active-icon');
+        const titleEl = document.getElementById('tb-slide-active-title');
+        const descEl = document.getElementById('tb-slide-active-desc');
+        const ctaEl = document.getElementById('tb-slide-active-cta');
+
+        function setSpotlight(idx) {
+          const item = SLIDING_TABS[idx % SLIDING_TABS.length];
+          if (!item) return;
+          activeIndex = idx % SLIDING_TABS.length;
+          if (iconEl) iconEl.textContent = item.icon;
+          if (titleEl) titleEl.textContent = `${item.label}:`;
+          if (descEl) descEl.textContent = item.desc;
+          if (ctaEl) ctaEl.onclick = () => handleSlidingTabAction(item.id);
+        }
+
+        setSpotlight(0);
+
+        // Har 3 second mein info strip bhi automatically agle tab par slide hogi
+        setInterval(() => {
+          const wrapper = document.querySelector('.tb-sliding-wrapper');
+          if (wrapper && wrapper.matches(':hover')) return;
+          setSpotlight(activeIndex + 1);
+        }, 3000);
+
+        // Kisi bhi sliding tab par click karne par turant action chale
+        document.querySelectorAll('.tb-slide-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-slide-tab');
+            const foundIdx = SLIDING_TABS.findIndex(t => t.id === tabId);
+            if (foundIdx !== -1) setSpotlight(foundIdx);
+            handleSlidingTabAction(tabId);
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountAutoSlidingTabs);
+      } else {
+        setTimeout(mountAutoSlidingTabs, 200);
+      }
+    })();
+  </script>
 </body>
 </html>
