@@ -7147,5 +7147,755 @@
       }, 300);
     }
   </script>
+<!-- ==================== RAZORPAY-READY 6 POLICIES + CLEAN FOOTER ==================== -->
+  <style>
+    #tb-policy-content h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-top: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+    #tb-policy-content p,
+    #tb-policy-content li {
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+    #tb-policy-content ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    #tb-policy-content .tb-pol-card {
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-width: 1px;
+    }
+    .tb-no-scrollbar::-webkit-scrollbar { display: none; }
+    .tb-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <script>
+    (function () {
+      if (window.__tbPoliciesFooterLoaded) return;
+      window.__tbPoliciesFooterLoaded = true;
+
+      // =========================================================================
+      // 👇 RAZORPAY SUBMIT KARNE SE PEHLE SIRF PHONE & ADDRESS UPDATE KAREIN 👇
+      // =========================================================================
+      window.TB_POLICY_CONFIG = {
+        BRAND_NAME: "TradeBook Pro",
+        LEGAL_NAME: "Bhupendra Singh", // PAN / Razorpay Statement Name (exact match)
+        WEBSITE_URL: "https://tradebookpro.in",
+        EMAIL: "singhbhupendra8236@gmail.com",
+        PHONE: "+91-XXXXXXXXXX",       // 👈 Apna working mobile number dalein
+        WHATSAPP: "",                  // 👈 Optional: "919876543210" (khali "" rehne par chhupa rahega)
+        ADDRESS: "Apna House/Flat No., Street/Area, New Delhi - 1100XX, India", // 👈 Poora Postal Address + PIN code
+        CITY_STATE: "New Delhi, Delhi, India",
+        JURISDICTION: "New Delhi, India",
+        SUPPORT_HOURS: "Monday – Saturday, 10:00 AM – 7:00 PM IST",
+        LAST_UPDATED: "17 December 2026"
+      };
+      // =========================================================================
+
+      const P = window.TB_POLICY_CONFIG;
+
+      if (String(P.PHONE).includes("XXXX") || String(P.ADDRESS).includes("Apna House")) {
+        console.warn("[TradeBook Pro] Razorpay approval se pehle TB_POLICY_CONFIG mein apna asli PHONE aur ADDRESS (PIN code ke saath) zaroor update karein.");
+      }
+
+      function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      // Live prices hamesha Master Price Controller (TB_PRICE_CONFIG) se sync rahenge
+      function getLivePricing() {
+        const cfg = window.TB_PRICE_CONFIG || {};
+        const M = Number(cfg.MONTHLY_PRICE) || 49;
+        const A = Number(cfg.ANNUAL_PRICE) || 499;
+        const MR = Number(cfg.MONTHLY_REGULAR) || 99;
+        const AR = Number(cfg.ANNUAL_REGULAR) || 798;
+        const FREE = Number(cfg.FREE_TRADE_LIMIT) || 60;
+        const rawPm = A / 12;
+        const perMo = Number.isInteger(rawPm) ? String(rawPm) : rawPm.toFixed(1).replace(/\.0$/, "");
+        const saving = Math.max(AR - A, (M * 12) - A, 0);
+        return { M, A, MR, AR, FREE, perMo, saving };
+      }
+
+      function waUrl(msg) {
+        const digits = String(P.WHATSAPP || "").replace(/[^0-9]/g, "");
+        if (digits.length < 10) return "";
+        return `https://wa.me/${digits}?text=${encodeURIComponent(msg || `Hi ${P.BRAND_NAME} Support, mujhe madad chahiye.`)}`;
+      }
+
+      const POLICY_TABS = [
+        { id: "about",    hash: "about-us",        label: "About Us",             title: "About Us" },
+        { id: "contact",  hash: "contact-us",      label: "Contact Us",           title: "Contact Us & Grievance Officer" },
+        { id: "pricing",  hash: "pricing",         label: "Pricing",              title: "Pricing & Plan Details (INR)" },
+        { id: "terms",    hash: "terms",           label: "Terms & Conditions",   title: "Terms & Conditions" },
+        { id: "privacy",  hash: "privacy-policy",  label: "Privacy Policy",       title: "Privacy Policy" },
+        { id: "refund",   hash: "refund-policy",   label: "Refund & Cancellation",title: "Refund & Cancellation Policy" },
+        { id: "shipping", hash: "shipping-policy", label: "Digital Delivery",     title: "Shipping & Digital Delivery Policy" }
+      ];
+
+      const HASH_MAP = {
+        "about": "about",
+        "about-us": "about",
+        "contact": "contact",
+        "contact-us": "contact",
+        "pricing": "pricing",
+        "pricing-policy": "pricing",
+        "terms": "terms",
+        "terms-and-conditions": "terms",
+        "terms-of-service": "terms",
+        "privacy": "privacy",
+        "privacy-policy": "privacy",
+        "refund": "refund",
+        "refunds": "refund",
+        "refund-policy": "refund",
+        "cancellation": "refund",
+        "cancellation-policy": "refund",
+        "shipping": "shipping",
+        "shipping-policy": "shipping",
+        "delivery": "shipping",
+        "delivery-policy": "shipping"
+      };
+
+      function buildPolicyHtml(tabId) {
+        const { M, A, MR, AR, FREE, perMo, saving } = getLivePricing();
+        const waLink = waUrl(`Hi ${P.BRAND_NAME} (${P.LEGAL_NAME}), mujhe support / billing ke baare mein poochhna hai.`);
+        const emailEsc = esc(P.EMAIL);
+        const phoneEsc = esc(P.PHONE);
+        const addrEsc = esc(P.ADDRESS);
+        const brandEsc = esc(P.BRAND_NAME);
+        const legalEsc = esc(P.LEGAL_NAME);
+        const siteEsc = esc(P.WEBSITE_URL);
+
+        if (tabId === "about") {
+          return `
+            <div class="space-y-3 text-slate-700 dark:text-slate-300">
+              <p><strong>${brandEsc}</strong> (<a href="${siteEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${siteEsc}</a>) is a modern web-based <strong>Trading Journal &amp; Personal Performance Analytics Software (SaaS)</strong> operated by <strong>${legalEsc}</strong> (Individual / Proprietor, based in ${esc(P.CITY_STATE)}).</p>
+
+              <div class="tb-pol-card bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200">
+                <p class="font-bold">Important Regulatory Disclosure (Non-Advisory Tool)</p>
+                <p class="mt-1">${brandEsc} is strictly a self-journaling and analytical productivity tool. We are <strong>NOT</strong> registered with SEBI and we do <strong>NOT</strong> provide stock tips, buy/sell calls, trading signals, portfolio management, copy-trading, or guaranteed profit services.</p>
+              </div>
+
+              <h4 class="text-slate-900 dark:text-white">What We Build</h4>
+              <ul>
+                <li><strong>Smart Trade Logger:</strong> Easily log Nifty, BankNifty, Stocks, Options, Futures, Forex, and Crypto trades with automatic P&amp;L calculation.</li>
+                <li><strong>Visual Analytics &amp; Equity Curve:</strong> Win Rate, Profit Factor, Market-wise &amp; Weekly P&amp;L breakdowns, and daily Green/Red P&amp;L Calendar.</li>
+                <li><strong>Trading Psychology Tracker:</strong> Measure the impact of emotions such as Discipline, FOMO, and Revenge Trading on your personal journal.</li>
+                <li><strong>Risk &amp; Position Size Calculator:</strong> Built-in calculator to help users plan fixed-percentage risk before logging trades.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">Our Mission</h4>
+              <p>Our goal is to help independent traders replace messy spreadsheets with a fast, affordable, and private digital journal so they can review their own habits and risk management with clarity.</p>
+
+              <h4 class="text-slate-900 dark:text-white">Operator &amp; Legal Details</h4>
+              <ul>
+                <li><strong>Brand Name:</strong> ${brandEsc}</li>
+                <li><strong>Legal Entity / Operated By:</strong> ${legalEsc}</li>
+                <li><strong>Website:</strong> ${siteEsc}</li>
+                <li><strong>Official Email:</strong> <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a></li>
+              </ul>
+            </div>
+          `;
+        }
+
+        if (tabId === "contact") {
+          return `
+            <div class="space-y-4 text-slate-700 dark:text-slate-300">
+              <p>Have a question about your account, Pro subscription, billing, or refund? Reach out to us directly through the official contact details below.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Business &amp; Legal Name</p>
+                  <p class="font-extrabold text-slate-900 dark:text-white mt-1">${brandEsc}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Operated by ${legalEsc}</p>
+                </div>
+
+                <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Customer Support Email</p>
+                  <p class="font-bold text-slate-900 dark:text-white mt-1 break-all">
+                    <a href="mailto:${emailEsc}" class="hover:underline">${emailEsc}</a>
+                  </p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Response within 24 business hours</p>
+                </div>
+
+                <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Phone Number</p>
+                  <p class="font-bold text-slate-900 dark:text-white mt-1">
+                    <a href="tel:${phoneEsc.replace(/[^+0-9]/g, "")}" class="hover:underline">${phoneEsc}</a>
+                  </p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${esc(P.SUPPORT_HOURS)}</p>
+                </div>
+
+                <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Website</p>
+                  <p class="font-bold text-slate-900 dark:text-white mt-1">
+                    <a href="${siteEsc}" class="text-indigo-600 dark:text-indigo-400 hover:underline">${siteEsc}</a>
+                  </p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">100% Online SaaS Platform</p>
+                </div>
+              </div>
+
+              <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Registered Physical Address</p>
+                <p class="font-semibold text-slate-900 dark:text-white mt-1">${legalEsc} (${brandEsc})<br/>${addrEsc}</p>
+              </div>
+
+              ${waLink ? `
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+                  💬 Chat on WhatsApp Support
+                </a>
+              ` : ""}
+
+              <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60">
+                <p class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">Grievance Officer (India Consumer &amp; Payment Compliance)</p>
+                <p class="text-xs mt-1">
+                  <strong>Name:</strong> ${legalEsc} &nbsp;|&nbsp;
+                  <strong>Email:</strong> <a href="mailto:${emailEsc}" class="underline">${emailEsc}</a><br/>
+                  Complaints are acknowledged within <strong>48 hours</strong> and resolved within <strong>30 days</strong> of receipt.
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (tabId === "pricing") {
+          const mOld = M < MR ? `<span class="text-sm text-slate-400 line-through mr-1.5">₹${MR}</span>` : "";
+          const aOld = A < AR ? `<span class="text-sm text-slate-400 line-through mr-1.5">₹${AR}</span>` : "";
+          return `
+            <div class="space-y-4 text-slate-700 dark:text-slate-300">
+              <p>All plans on <strong>${brandEsc}</strong> are transparently priced in <strong>Indian Rupees (INR ₹)</strong>. Every paid plan is a <strong>one-time prepaid purchase</strong> with <strong>no automatic recurring charges</strong> and no hidden fees.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-2">
+                  <div>
+                    <p class="text-xs font-extrabold uppercase text-slate-500 dark:text-slate-400">Free Starter</p>
+                    <p class="text-2xl font-black text-slate-900 dark:text-white mt-1">₹0</p>
+                    <ul class="text-xs mt-2 space-y-1">
+                      <li>Up to <strong>${FREE} trades</strong> free</li>
+                      <li>Equity Curve &amp; Charts</li>
+                      <li>P&amp;L Calendar &amp; Risk Tool</li>
+                      <li>No card required</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-300 dark:border-indigo-700 flex flex-col justify-between space-y-2">
+                  <div>
+                    <p class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">Monthly Pro</p>
+                    <p class="text-2xl font-black text-slate-900 dark:text-white mt-1">${mOld}₹${M} <span class="text-xs font-medium text-slate-400">/ 30 days</span></p>
+                    <ul class="text-xs mt-2 space-y-1">
+                      <li><strong>Unlimited</strong> trades</li>
+                      <li>Private cloud sync</li>
+                      <li>All analytics &amp; charts</li>
+                      <li>30 days full access</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tb-pol-card bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400 dark:border-emerald-700 flex flex-col justify-between space-y-2 relative">
+                  <div>
+                    <div class="flex items-center justify-between gap-1">
+                      <p class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-400">Annual Pro</p>
+                      ${saving > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white">SAVE ₹${saving}</span>` : ""}
+                    </div>
+                    <p class="text-2xl font-black text-slate-900 dark:text-white mt-1">${aOld}₹${A} <span class="text-xs font-medium text-slate-400">/ 365 days</span></p>
+                    <ul class="text-xs mt-2 space-y-1">
+                      <li><strong>Unlimited</strong> trades</li>
+                      <li>Effective cost: <strong>₹${perMo}/month</strong></li>
+                      <li>All analytics &amp; future updates</li>
+                      <li>365 days full access</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-xs space-y-1">
+                <p><strong>Payment Methods:</strong> UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, and NetBanking (via Razorpay once live, and verified UPI checkout).</p>
+                <p><strong>Taxes &amp; Final Price:</strong> The INR amount displayed at checkout is the exact final payable amount. ${brandEsc} is currently operated by ${legalEsc} as an unregistered individual digital service (below GST threshold); no separate hidden GST or surprise surcharge is added at checkout.</p>
+                <p><strong>Plan Extensions:</strong> If you upgrade or renew before expiry, new validity days are added on top of your remaining active days.</p>
+              </div>
+
+              <button type="button" data-tb-policy-cta="signup"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                Start Free (${FREE} Trades) or Upgrade Now &rarr;
+              </button>
+            </div>
+          `;
+        }
+
+        if (tabId === "terms") {
+          return `
+            <div class="space-y-2 text-slate-700 dark:text-slate-300">
+              <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
+              <p>Welcome to <strong>${brandEsc}</strong> (${siteEsc}), operated by <strong>${legalEsc}</strong>. By accessing or using our website, creating an account, or purchasing a Pro plan, you agree to these Terms &amp; Conditions.</p>
+
+              <h4 class="text-slate-900 dark:text-white">1. Description of Service</h4>
+              <p>${brandEsc} is an online Software-as-a-Service (SaaS) trading journal and analytics web application allowing users to manually log trades, review charts, track psychology notes, and calculate position sizes.</p>
+
+              <h4 class="text-slate-900 dark:text-white">2. No Investment Advice / SEBI Disclaimer</h4>
+              <p>${brandEsc} and ${legalEsc} are <strong>not SEBI-registered investment advisors, research analysts, or stockbrokers</strong>. All calculators, charts, and analytics are based strictly on data entered by the user and are provided solely for educational and record-keeping purposes. Trading in securities, options, futures, forex, and crypto involves substantial risk of loss. You are solely responsible for your trading decisions.</p>
+
+              <h4 class="text-slate-900 dark:text-white">3. Eligibility &amp; User Accounts</h4>
+              <ul>
+                <li>You must be at least 18 years old to register or make a purchase.</li>
+                <li>You are responsible for maintaining the confidentiality of your login credentials (Email/Password or Google Sign-In) and for all activities under your account.</li>
+                <li>Provide accurate account and payment reference details when purchasing any paid plan.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">4. Pricing, Payments &amp; Digital Access</h4>
+              <ul>
+                <li>All subscription prices are displayed in INR (₹) on the Pricing page and at checkout.</li>
+                <li>Paid Pro plans grant time-bound digital access (30 days for Monthly Pro; 365 days for Annual Pro) as one-time prepaid purchases without automatic renewal.</li>
+                <li>Account access is activated electronically upon verified payment (see our Digital Delivery and Refund policies).</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">5. Acceptable Use &amp; Prohibited Conduct</h4>
+              <ul>
+                <li>Do not attempt to bypass subscription controls, manipulate payment references, or submit duplicate/fraudulent UTR numbers.</li>
+                <li>Do not copy, resell, reverse engineer, scrape, or disrupt the platform or other users' data.</li>
+                <li>Violation of these terms may lead to immediate suspension of account access without refund.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">6. Intellectual Property &amp; Your Data</h4>
+              <p>The platform code, design, charts interface, and branding belong to ${legalEsc} (${brandEsc}). You retain full ownership of the personal trade logs and journal entries you enter into your account.</p>
+
+              <h4 class="text-slate-900 dark:text-white">7. Service Availability &amp; Limitation of Liability</h4>
+              <p>We strive to keep ${brandEsc} available 24/7 with cloud infrastructure, but do not guarantee uninterrupted service during maintenance or third-party outages. To the maximum extent permitted by law, ${legalEsc} shall not be liable for any trading losses, indirect damages, or lost profits resulting from use of this tool. Our total liability for any paid claim is limited to the amount paid by you for the active plan period.</p>
+
+              <h4 class="text-slate-900 dark:text-white">8. Governing Law &amp; Jurisdiction</h4>
+              <p>These Terms are governed by the laws of <strong>India</strong>. Any disputes shall be subject to the exclusive jurisdiction of the competent courts in <strong>${esc(P.JURISDICTION)}</strong>.</p>
+            </div>
+          `;
+        }
+
+        if (tabId === "privacy") {
+          return `
+            <div class="space-y-2 text-slate-700 dark:text-slate-300">
+              <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
+              <p>This Privacy Policy explains how <strong>${brandEsc}</strong> (operated by <strong>${legalEsc}</strong>) collects, uses, stores, and protects your information when you visit ${siteEsc}.</p>
+
+              <h4 class="text-slate-900 dark:text-white">1. Information We Collect</h4>
+              <ul>
+                <li><strong>Account Information:</strong> Your email address, display name (if provided via Google Sign-In), and unique user ID (UID) required for authentication.</li>
+                <li><strong>Trading Journal Data:</strong> Trades, strategies, P&amp;L numbers, emotions, notes, and user preferences (currency, initial capital, light/dark theme) that you voluntarily enter.</li>
+                <li><strong>Payment &amp; Billing Metadata:</strong> Selected plan, amount paid in INR, transaction/payment ID or 12-digit UTR reference, payer name/UPI handle (for verification), and subscription expiry dates.</li>
+                <li><strong>Technical Storage:</strong> Browser <code>localStorage</code> used strictly to cache your journal locally for fast loading and theme preference.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">2. Financial Data Safety</h4>
+              <p><strong>We do NOT collect or store your credit/debit card numbers, CVV, banking passwords, or UPI PINs.</strong> When payments are processed via Razorpay, all payment credentials are handled directly by Razorpay's PCI-DSS compliant checkout servers.</p>
+
+              <h4 class="text-slate-900 dark:text-white">3. How We Use Your Information</h4>
+              <ul>
+                <li>To create and secure your personal trading journal account.</li>
+                <li>To sync your trades and display your private analytics, equity curve, and P&amp;L calendar.</li>
+                <li>To verify payments, activate Pro subscriptions, issue receipts, and handle refund/support requests.</li>
+                <li>To prevent fraud, duplicate payment submissions, and unauthorized access.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">4. Data Sharing &amp; Third-Party Services</h4>
+              <p>We <strong>never sell or rent</strong> your personal data or trade journal entries to advertisers or third parties. Data is processed only by essential infrastructure providers:</p>
+              <ul>
+                <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Secure account login and isolated per-user cloud database protected by security rules.</li>
+                <li><strong>Razorpay (Payment Gateway):</strong> Payment processing, verification, receipts, and refunds when enabled.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">5. Data Security &amp; Retention</h4>
+              <p>All communication between your browser and our cloud services is encrypted via <strong>HTTPS/TLS</strong>. Firestore security rules restrict trade records strictly to your authenticated user ID. We retain your data for as long as your account remains active or as required by applicable Indian tax/payment recordkeeping rules.</p>
+
+              <h4 class="text-slate-900 dark:text-white">6. Your Rights &amp; Account Deletion</h4>
+              <p>You may request access to, correction of, or permanent deletion of your account and trading journal data at any time by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> from your registered email address. Deletion requests are processed within <strong>7 business days</strong> (except basic billing records required by law).</p>
+
+              <h4 class="text-slate-900 dark:text-white">7. Policy Updates &amp; Contact</h4>
+              <p>We may update this Privacy Policy from time to time; the latest date appears at the top of this policy. For privacy questions, contact <strong>${legalEsc}</strong> at <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a>.</p>
+            </div>
+          `;
+        }
+
+        if (tabId === "refund") {
+          return `
+            <div class="space-y-2 text-slate-700 dark:text-slate-300">
+              <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
+              <p>At <strong>${brandEsc}</strong> (operated by <strong>${legalEsc}</strong>), we aim to keep every billing and subscription experience fair, clear, and transparent.</p>
+
+              <h4 class="text-slate-900 dark:text-white">1. Free Trial Before You Pay</h4>
+              <p>Every new user receives <strong>${FREE} free trades</strong> to fully explore the Dashboard, Equity Curve, Charts, P&amp;L Calendar, Mindset Tracker, and Risk Calculator before purchasing any paid Pro plan.</p>
+
+              <h4 class="text-slate-900 dark:text-white">2. Cancellation Policy</h4>
+              <p>All paid plans on ${brandEsc} are <strong>one-time prepaid subscriptions</strong> (30 days Monthly or 365 days Annual). There is <strong>no auto-renewal or automatic bank/card debit</strong>. You may stop using your account or request account cancellation at any time by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a>, and you will never be charged again unless you choose to renew.</p>
+
+              <h4 class="text-slate-900 dark:text-white">3. Refund Eligibility</h4>
+              <p>You are eligible for a <strong>100% refund</strong> in the following cases:</p>
+              <ul>
+                <li><strong>Duplicate / Accidental Double Payment:</strong> You were charged more than once for the same subscription plan.</li>
+                <li><strong>Payment Captured, Plan Not Activated:</strong> Your payment succeeded but Pro access was not activated within <strong>24 hours</strong> of reporting valid payment proof.</li>
+                <li><strong>Unresolved Technical Issue:</strong> A verified defect on our platform prevents you from using core journaling features and is not resolved within <strong>72 hours</strong> of reporting.</li>
+                <li><strong>7-Day First-Time Purchase Guarantee:</strong> If you purchased a Pro plan for the first time and are unsatisfied, you may request a refund within <strong>7 calendar days</strong> of the purchase date (upon refund approval, Pro access reverts to the Free plan).</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">4. Non-Refundable Situations</h4>
+              <ul>
+                <li>Refund requests submitted after 7 calendar days for an active, functioning plan (excluding duplicate payments or unresolved outages).</li>
+                <li>Expired subscription periods or renewals already utilized beyond 7 days.</li>
+                <li>Accounts suspended for fraudulent payment references or violation of our Terms &amp; Conditions.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">5. Refund Processing Timeline</h4>
+              <div class="tb-pol-card bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200">
+                <p>Once a refund request is reviewed and approved (within 24–48 business hours), the refund amount is <strong>processed within 5–7 business days</strong> directly back to your <strong>original payment method</strong> (UPI / Bank Account / Card via Razorpay or UPI reversal).</p>
+              </div>
+
+              <h4 class="text-slate-900 dark:text-white">6. How to Request a Refund</h4>
+              <p>Send an email to <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> with subject <strong>"Refund Request — ${brandEsc}"</strong> including:</p>
+              <ul>
+                <li>Your registered account email ID</li>
+                <li>Date of payment &amp; plan purchased (Monthly ₹${M} / Annual ₹${A})</li>
+                <li>Razorpay Payment ID or 12-digit UPI UTR / Reference Number</li>
+                <li>Brief reason for the refund request</li>
+              </ul>
+            </div>
+          `;
+        }
+
+        // tabId === "shipping"
+        return `
+          <div class="space-y-2 text-slate-700 dark:text-slate-300">
+            <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
+            <p><strong>${brandEsc}</strong> (operated by <strong>${legalEsc}</strong>) provides a <strong>100% digital online software service (SaaS)</strong>. We do <strong>NOT</strong> sell or ship any physical goods.</p>
+
+            <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60">
+              <p class="font-bold text-indigo-800 dark:text-indigo-200">No Courier · No COD · Zero Shipping Charges (₹0)</p>
+              <p class="text-xs mt-1">All Pro plan upgrades and journaling features are delivered electronically directly inside your ${brandEsc} account on ${siteEsc}.</p>
+            </div>
+
+            <h4 class="text-slate-900 dark:text-white">1. Delivery Method</h4>
+            <p>Paid Pro access (30 days Monthly or 365 days Annual) is enabled directly on the registered user account associated with your email ID. Payment confirmations are available electronically.</p>
+
+            <h4 class="text-slate-900 dark:text-white">2. Delivery / Activation Timeline</h4>
+            <ul>
+              <li><strong>Razorpay Automated Checkout (once live):</strong> Instant activation (typically within a few seconds after payment is captured).</li>
+              <li><strong>UPI Reference Verification:</strong> Normally activated within <strong>15–30 minutes</strong> during support hours (${esc(P.SUPPORT_HOURS)}), and maximum within <strong>24 hours</strong>.</li>
+            </ul>
+
+            <h4 class="text-slate-900 dark:text-white">3. Service Area</h4>
+            <p>${brandEsc} is operated from India and accessible online from any supported desktop or mobile web browser.</p>
+
+            <h4 class="text-slate-900 dark:text-white">4. Delayed or Failed Activation</h4>
+            <p>If your payment was deducted and Pro access is not visible in your account within the stated timeline, please email <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> with your registered email and Payment ID / 12-digit UTR. We will activate your access promptly or issue a full refund per our Refund &amp; Cancellation Policy.</p>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 1. POLICY MODAL (Tabbed, Scrollable, Mobile-Friendly, Hash-Routable)
+      // -----------------------------------------------------------------------
+      function ensurePolicyModal() {
+        if (document.getElementById("tb-policy-modal")) return;
+
+        const tabsHtml = POLICY_TABS.map((t) => `
+          <button type="button" data-tb-pol-tab="${t.id}"
+            class="tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer shrink-0">
+            ${esc(t.label)}
+          </button>
+        `).join("");
+
+        document.body.insertAdjacentHTML("beforeend", `
+          <div id="tb-policy-modal" data-tb-skip="1" role="dialog" aria-modal="true" aria-labelledby="tb-policy-title"
+            class="fixed inset-0 z-[130] hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+              <!-- Modal Header -->
+              <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50/80 dark:bg-slate-900">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${esc(P.BRAND_NAME)} · Official Policy</p>
+                  <h3 id="tb-policy-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">About Us</h3>
+                </div>
+                <button type="button" id="tb-policy-close" aria-label="Close Policy"
+                  class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800 transition cursor-pointer shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Horizontal Policy Tabs -->
+              <div id="tb-policy-tabs" class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto tb-no-scrollbar shrink-0 bg-white dark:bg-slate-950/40">
+                ${tabsHtml}
+              </div>
+
+              <!-- Scrollable Policy Body -->
+              <div id="tb-policy-content" class="px-5 py-5 overflow-y-auto flex-1"></div>
+
+              <!-- Modal Footer -->
+              <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                <span>${esc(P.BRAND_NAME)} · Operated by ${esc(P.LEGAL_NAME)}</span>
+                <button type="button" id="tb-policy-close-bottom"
+                  class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        const modal = document.getElementById("tb-policy-modal");
+        document.getElementById("tb-policy-close")?.addEventListener("click", closePolicyModal);
+        document.getElementById("tb-policy-close-bottom")?.addEventListener("click", closePolicyModal);
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) closePolicyModal();
+        });
+        document.getElementById("tb-policy-tabs")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-tb-pol-tab]");
+          if (btn) openPolicyModal(btn.getAttribute("data-tb-pol-tab"), true);
+        });
+        document.getElementById("tb-policy-content")?.addEventListener("click", (e) => {
+          const cta = e.target.closest("[data-tb-policy-cta]");
+          if (cta) {
+            closePolicyModal();
+            if (typeof window.openAuthModal === "function") {
+              window.openAuthModal("signup");
+            }
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+            closePolicyModal();
+          }
+        });
+      }
+
+      function openPolicyModal(tabId, updateHash = true) {
+        ensurePolicyModal();
+        const tab = POLICY_TABS.find((t) => t.id === tabId) || POLICY_TABS[0];
+        const modal = document.getElementById("tb-policy-modal");
+        const titleEl = document.getElementById("tb-policy-title");
+        const contentEl = document.getElementById("tb-policy-content");
+
+        if (titleEl) titleEl.textContent = tab.title;
+        if (contentEl) {
+          contentEl.innerHTML = buildPolicyHtml(tab.id);
+          contentEl.scrollTop = 0;
+        }
+
+        document.querySelectorAll(".tb-pol-tab-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-tb-pol-tab") === tab.id;
+          btn.className = active
+            ? "tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm whitespace-nowrap transition cursor-pointer shrink-0"
+            : "tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition cursor-pointer shrink-0";
+        });
+
+        modal?.classList.remove("hidden");
+        modal?.classList.add("flex");
+
+        if (updateHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${tab.hash}`);
+        }
+      }
+
+      function closePolicyModal() {
+        const modal = document.getElementById("tb-policy-modal");
+        modal?.classList.add("hidden");
+        modal?.classList.remove("flex");
+        if (window.history && window.history.replaceState && window.location.hash) {
+          const raw = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+          if (HASH_MAP[raw]) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        }
+      }
+
+      window.openPolicyModal = openPolicyModal;
+      window.closePolicyModal = closePolicyModal;
+
+      // -----------------------------------------------------------------------
+      // 2. CLEAN PROFESSIONAL FOOTER (LANDING PAGE + MINI BAR FOR APP)
+      // -----------------------------------------------------------------------
+      function mountCleanFooter() {
+        const landing = document.getElementById("tb-landing-page");
+        const waLink = waUrl(`Hi ${P.BRAND_NAME} Support, mujhe madad chahiye.`);
+        const emailEsc = esc(P.EMAIL);
+        const phoneEsc = esc(P.PHONE);
+        const year = new Date().getFullYear();
+
+        if (landing && !document.getElementById("tb-site-footer")) {
+          const footerHtml = `
+            <footer id="tb-site-footer" data-tb-skip="1" style="position:relative; z-index:2;"
+              class="w-full mt-10 border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md text-slate-600 dark:text-slate-400">
+
+             <!-- Top Trust Highlights Strip -->
+              <div class="border-b border-slate-100 dark:border-slate-800/80">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-semibold">
+                  <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">🔒</span>
+                    <span>HTTPS / TLS Encrypted</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">🛡️</span>
+                    <span>100% Private Trade Logs</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">⚡</span>
+                    <span>Instant Digital Delivery</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">↩️</span>
+                    <span>Clear Refund Policy</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main 4-Column Footer -->
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+                <!-- Col 1: Brand & Legal Identity -->
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M16 7h5v5" />
+                      </svg>
+                    </span>
+                    <span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">${esc(P.BRAND_NAME)}</span>
+                  </div>
+                  <p class="leading-relaxed text-slate-500 dark:text-slate-400">
+                    Smart trading journal &amp; performance analytics SaaS tool for Stocks, Options, Futures, Forex &amp; Crypto traders.
+                  </p>
+                  <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    Operated by: <span class="text-indigo-600 dark:text-indigo-400">${esc(P.LEGAL_NAME)}</span>
+                  </p>
+                </div>
+
+                <!-- Col 2: Platform Links -->
+                <div class="space-y-2.5">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Platform</h4>
+                  <ul class="space-y-2">
+                    <li><a href="#about-us" data-tb-open-pol="about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About Us</a></li>
+                    <li><a href="#pricing" data-tb-open-pol="pricing" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Pricing Details (INR)</a></li>
+                    <li><a href="#shipping-policy" data-tb-open-pol="shipping" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Digital Delivery Policy</a></li>
+                    <li><button type="button" id="tb-footer-signup-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer">Create Free Account</button></li>
+                  </ul>
+                </div>
+
+                <!-- Col 3: Legal & Razorpay Compliance -->
+                <div class="space-y-2.5">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Legal &amp; Policies</h4>
+                  <ul class="space-y-2">
+                    <li><a href="#terms" data-tb-open-pol="terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Terms &amp; Conditions</a></li>
+                    <li><a href="#privacy-policy" data-tb-open-pol="privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Privacy Policy</a></li>
+                    <li><a href="#refund-policy" data-tb-open-pol="refund" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Refund &amp; Cancellation Policy</a></li>
+                    <li><a href="#contact-us" data-tb-open-pol="contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Grievance Officer</a></li>
+                  </ul>
+                </div>
+
+                <!-- Col 4: Contact & Support -->
+                <div class="space-y-2.5">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Contact Us</h4>
+                  <ul class="space-y-2">
+                    <li class="break-all">
+                      <a href="mailto:${emailEsc}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">✉️ ${emailEsc}</a>
+                    </li>
+                    <li>
+                      <a href="tel:${phoneEsc.replace(/[^+0-9]/g, "")}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">📞 ${phoneEsc}</a>
+                    </li>
+                    <li class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      ${esc(P.SUPPORT_HOURS)}<br/>
+                      ${esc(P.CITY_STATE)}
+                    </li>
+                    <li>
+                      <a href="#contact-us" data-tb-open-pol="contact" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        Full Address &amp; Support &rarr;
+                      </a>
+                    </li>
+                    ${waLink ? `
+                      <li class="pt-1">
+                        <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                          💬 WhatsApp Support
+                        </a>
+                      </li>
+                    ` : ""}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Bottom Disclaimer & Copyright Bar -->
+              <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p class="leading-relaxed">
+                    <strong class="text-slate-700 dark:text-slate-300">Disclaimer:</strong> ${esc(P.BRAND_NAME)} is a personal trading journal &amp; analytics software tool. We are not SEBI-registered advisors and do not provide stock tips, calls, or investment advice. Trading in financial markets carries risk.
+                  </p>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+                    <p>&copy; ${year} <strong class="text-slate-700 dark:text-slate-200">${esc(P.BRAND_NAME)}</strong> · Operated by ${esc(P.LEGAL_NAME)}. All rights reserved.</p>
+                    <p class="font-semibold text-slate-600 dark:text-slate-300">Secure INR Payments · Made in India</p>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          `;
+
+          landing.insertAdjacentHTML("beforeend", footerHtml);
+          document.getElementById("tb-footer-signup-btn")?.addEventListener("click", () => {
+            if (typeof window.openAuthModal === "function") window.openAuthModal("signup");
+          });
+        }
+
+        // Logged-in Dashboard ke bilkul neeche ek clean 1-line legal bar
+        const mainEl = document.querySelector("main");
+        if (mainEl && !mainEl.closest("#tb-landing-page") && !document.getElementById("tb-app-mini-footer")) {
+          mainEl.insertAdjacentHTML("beforeend", `
+            <div id="tb-app-mini-footer" data-tb-skip="1"
+              class="mt-8 pt-4 pb-6 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
+              <span>&copy; ${year} ${esc(P.BRAND_NAME)} · ${esc(P.LEGAL_NAME)}</span>
+              <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                <a href="#about-us" data-tb-open-pol="about" class="hover:text-indigo-500 transition">About</a>
+                <a href="#pricing" data-tb-open-pol="pricing" class="hover:text-indigo-500 transition">Pricing</a>
+                <a href="#terms" data-tb-open-pol="terms" class="hover:text-indigo-500 transition">Terms</a>
+                <a href="#privacy-policy" data-tb-open-pol="privacy" class="hover:text-indigo-500 transition">Privacy</a>
+                <a href="#refund-policy" data-tb-open-pol="refund" class="hover:text-indigo-500 transition">Refunds</a>
+                <a href="#contact-us" data-tb-open-pol="contact" class="hover:text-indigo-500 transition">Contact</a>
+              </div>
+            </div>
+          `);
+        }
+      }
+
+      // Global click delegate for all [data-tb-open-pol] links
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-tb-open-pol]");
+        if (!trigger) return;
+        e.preventDefault();
+        openPolicyModal(trigger.getAttribute("data-tb-open-pol"), true);
+      });
+
+      // Auto-open policy when visited directly via URL hash (e.g. tradebookpro.in/#privacy-policy)
+      function checkUrlHash() {
+        const raw = (window.location.hash || "").replace(/^#\/?/, "").toLowerCase().trim();
+        if (HASH_MAP[raw]) {
+          openPolicyModal(HASH_MAP[raw], false);
+        }
+      }
+
+      function init() {
+        ensurePolicyModal();
+        mountCleanFooter();
+        checkUrlHash();
+      }
+
+      window.addEventListener("hashchange", checkUrlHash);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        setTimeout(init, 100);
+      }
+      setTimeout(mountCleanFooter, 500);
+    })();
+  </script>
 </body>
 </html>
