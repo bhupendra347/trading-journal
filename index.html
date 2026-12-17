@@ -7876,5 +7876,269 @@
       setTimeout(mountCleanFooter, 500);
     })();
   </script>
+<!-- ==================== RAZORPAY CHECKOUT (AUTO 1-SECOND ACTIVATION) ==================== -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script type="module">
+    import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // =========================================================================
+    // 👇 SIRF APNA NAYA "KEY_ID" (rzp_live_...) YAHAN PASTE KAREIN 👇
+    // ⚠️ KEY_SECRET YAHAAN BILKUL MAT DALNA (WOH SIRF CLOUDFLARE MEIN RAHEGA)
+    // =========================================================================
+    const RZP_CONFIG = {
+      ENABLED: true,
+      KEY_ID: "rzp_live_UD7X9wybChvHQk", // 👈 Apna NAYA Live Key ID yahan dalein
+      WORKER_URL: "https://tradebook-razorpay.singhbhupendra8236.workers.dev",
+      BRAND_NAME: "TradeBook Pro",
+      LOGO_URL: "https://tradebookpro.in/favicon.png",
+      THEME_COLOR: "#4f46e5",
+
+      // Pehle false rakh kar 1 real payment check karein.
+      // Check pass hote hi true kar dein taaki purana QR chhup jaaye!
+      HIDE_MANUAL_UPI: false
+    };
+    // =========================================================================
+
+    if (RZP_CONFIG.ENABLED && !window.__tbRazorpayHooked) {
+      window.__tbRazorpayHooked = true;
+
+      function getCurrentPlanAndPrice() {
+        const cfg = window.TB_PRICE_CONFIG || {};
+        const isAnnual = window.__tbSelectedSubPlan !== "monthly";
+        const amount = isAnnual
+          ? (Number(cfg.ANNUAL_PRICE) || 499)
+          : (Number(cfg.MONTHLY_PRICE) || 59);
+        return {
+          plan: isAnnual ? "annual" : "monthly",
+          label: isAnnual ? "Annual Pro (365 Days)" : "Monthly Pro (30 Days)",
+          amount
+        };
+      }
+
+      function toast(msg, type = "info") {
+        if (typeof window.showToast === "function") window.showToast(msg, type);
+        else alert(msg);
+      }
+
+      function updateRzpButtonLabel() {
+        const btn = document.getElementById("tb-razorpay-btn");
+        if (!btn || btn.dataset.busy === "1") return;
+        const { amount, label } = getCurrentPlanAndPrice();
+        const nextHtml = `Pay ₹${amount} Instantly with Razorpay <span style="opacity:.85;font-weight:600;">(${label})</span>`;
+        if (btn.dataset.tbLabel !== nextHtml) {
+          btn.dataset.tbLabel = nextHtml;
+          btn.innerHTML = nextHtml;
+        }
+      }
+
+      function mountRazorpayBox() {
+        const modal = document.getElementById("sub-upgrade-modal");
+        if (!modal) return;
+        const body = modal.querySelector(".p-5");
+        if (!body) return;
+
+        // Live test pass hone ke baad HIDE_MANUAL_UPI: true karne par purana QR & UTR chhup jayega
+        const manualQrBox = document.getElementById("sub-qr-code")?.closest(".p-4");
+        const manualUtrForm = document.getElementById("sub-utr-form-master") || document.getElementById("sub-utr-form");
+        if (RZP_CONFIG.HIDE_MANUAL_UPI) {
+          if (manualQrBox && !manualQrBox.classList.contains("hidden")) manualQrBox.classList.add("hidden");
+          if (manualUtrForm && !manualUtrForm.classList.contains("hidden")) manualUtrForm.classList.add("hidden");
+        }
+
+        if (!document.getElementById("tb-razorpay-box")) {
+          const cardsGrid = body.firstElementChild;
+          const rzpHtml = `
+            <div id="tb-razorpay-box" data-tb-skip="1"
+              class="p-4 rounded-xl bg-gradient-to-br from-indigo-50 to-emerald-50 dark:from-indigo-950/50 dark:to-emerald-950/40 border border-indigo-200 dark:border-indigo-700/70 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span class="text-indigo-700 dark:text-indigo-300">⚡ Instant Automated Checkout</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">1-Sec Activation</span>
+              </div>
+              <button type="button" id="tb-razorpay-btn"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
+                Pay Instantly with Razorpay
+              </button>
+              <p class="text-[11px] text-center text-slate-600 dark:text-slate-300">
+                🔒 Secured by Razorpay · UPI (GPay / PhonePe / Paytm) · Cards · NetBanking
+              </p>
+              <p id="tb-razorpay-status" class="text-[11px] text-center font-semibold text-slate-500 dark:text-slate-400 hidden"></p>
+            </div>
+          `;
+          if (cardsGrid) cardsGrid.insertAdjacentHTML("afterend", rzpHtml);
+          else body.insertAdjacentHTML("afterbegin", rzpHtml);
+
+          document.getElementById("tb-razorpay-btn")?.addEventListener("click", startRazorpayCheckout);
+        }
+
+        // Safe hooks taaki Landing Offer Banner se bhi kholne par exact price sync rahe
+        if (typeof window.selectSubPlan === "function" && !window.selectSubPlan.__tbRzpWrapped) {
+          const origSelect = window.selectSubPlan;
+          const wrappedSelect = function (plan) {
+            origSelect(plan);
+            updateRzpButtonLabel();
+          };
+          wrappedSelect.__tbRzpWrapped = true;
+          window.selectSubPlan = wrappedSelect;
+        }
+        if (typeof window.openSubModal === "function" && !window.openSubModal.__tbRzpWrapped) {
+          const origOpen = window.openSubModal;
+          const wrappedOpen = function (reasonMsg) {
+            origOpen(reasonMsg);
+            mountRazorpayBox();
+            updateRzpButtonLabel();
+          };
+          wrappedOpen.__tbRzpWrapped = true;
+          window.openSubModal = wrappedOpen;
+        }
+
+        updateRzpButtonLabel();
+      }
+
+      async function startRazorpayCheckout() {
+        const btn = document.getElementById("tb-razorpay-btn");
+        const statusEl = document.getElementById("tb-razorpay-status");
+        const setStatus = (msg, cls) => {
+          if (!statusEl) return;
+          statusEl.textContent = msg;
+          statusEl.className = `text-[11px] text-center font-semibold ${cls}`;
+          statusEl.classList.remove("hidden");
+        };
+
+        if (getApps().length === 0) {
+          toast("App load ho raha hai, 2 second baad try karein.", "info");
+          return;
+        }
+        const user = getAuth(getApp()).currentUser;
+        if (!user) {
+          toast("Pehle login karein, phir payment karein.", "error");
+          return;
+        }
+        if (typeof window.Razorpay !== "function") {
+          toast("Razorpay load nahi ho paya. Internet ya Ad-Blocker check karein.", "error");
+          return;
+        }
+        if (!RZP_CONFIG.KEY_ID || RZP_CONFIG.KEY_ID.includes("XXXX")) {
+          setStatus("❌ Pehle RZP_CONFIG.KEY_ID mein apna asli Razorpay Key ID dalein.", "text-rose-600 dark:text-rose-400");
+          return;
+        }
+
+        const { plan, label } = getCurrentPlanAndPrice();
+        const cleanBaseUrl = RZP_CONFIG.WORKER_URL.replace(/\/+$/, "");
+
+        btn.disabled = true;
+        btn.dataset.busy = "1";
+        btn.textContent = "Opening secure checkout...";
+        setStatus("Creating secure Razorpay order...", "text-indigo-600 dark:text-indigo-400");
+
+        try {
+          const idToken = await user.getIdToken();
+          const orderRes = await fetch(`${cleanBaseUrl}/create-order`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${idToken}`
+            },
+            body: JSON.stringify({ plan })
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok || !orderData.orderId) {
+            throw new Error(orderData.error || "Order create nahi ho paya.");
+          }
+
+          const options = {
+            key: orderData.keyId || RZP_CONFIG.KEY_ID,
+            amount: orderData.amount,
+            currency: orderData.currency || "INR",
+            name: RZP_CONFIG.BRAND_NAME,
+            description: `${label} — Unlimited Trading Journal`,
+            image: RZP_CONFIG.LOGO_URL,
+            order_id: orderData.orderId,
+            prefill: {
+              email: user.email || "",
+              name: user.displayName || ""
+            },
+            theme: { color: RZP_CONFIG.THEME_COLOR },
+            modal: {
+              ondismiss: () => {
+                btn.disabled = false;
+                btn.dataset.busy = "0";
+                updateRzpButtonLabel();
+                setStatus("Payment cancel kiya gaya.", "text-slate-500 dark:text-slate-400");
+              }
+            },
+            handler: async function (response) {
+              btn.disabled = true;
+              btn.dataset.busy = "1";
+              btn.textContent = "Activating Pro Plan...";
+              setStatus("Verifying payment with Razorpay...", "text-indigo-600 dark:text-indigo-400");
+
+              try {
+                const freshToken = await user.getIdToken();
+                const verifyRes = await fetch(`${cleanBaseUrl}/verify-payment`, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${freshToken}`
+                  },
+                  body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+                const verifyData = await verifyRes.json();
+                if (!verifyRes.ok || !verifyData.ok) {
+                  throw new Error(verifyData.error || "Verification pending.");
+                }
+
+                setStatus("🎉 Payment verified! Pro Plan active ho gaya!", "text-emerald-600 dark:text-emerald-400");
+                toast("🎉 Pro Plan activated instantly!", "success");
+                setTimeout(() => window.location.reload(), 1400);
+              } catch (vErr) {
+                console.error("Verify error:", vErr);
+                setStatus(`⏳ Payment received! Agar 1 minute mein active na ho toh refresh karein. (${vErr.message})`, "text-amber-600 dark:text-amber-400");
+                btn.disabled = false;
+                btn.dataset.busy = "0";
+                updateRzpButtonLabel();
+              }
+            }
+          };
+
+          const rzp = new window.Razorpay(options);
+          rzp.on("payment.failed", (resp) => {
+            const errMsg = resp?.error?.description || "Payment failed. Dobara try karein.";
+            setStatus(`❌ ${errMsg}`, "text-rose-600 dark:text-rose-400");
+            toast(errMsg, "error");
+            btn.disabled = false;
+            btn.dataset.busy = "0";
+            updateRzpButtonLabel();
+          });
+
+          rzp.open();
+          btn.disabled = false;
+          btn.dataset.busy = "0";
+          updateRzpButtonLabel();
+        } catch (err) {
+          console.error("Razorpay checkout error:", err);
+          setStatus(`❌ ${err.message || "Checkout start nahi hua."}`, "text-rose-600 dark:text-rose-400");
+          toast(err.message || "Payment error", "error");
+          btn.disabled = false;
+          btn.dataset.busy = "0";
+          updateRzpButtonLabel();
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("#plan-card-monthly, #plan-card-annual")) {
+          setTimeout(updateRzpButtonLabel, 60);
+        }
+      });
+
+      const obs = new MutationObserver(() => mountRazorpayBox());
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(mountRazorpayBox, 300);
+    }
+  </script>
 </body>
 </html>
