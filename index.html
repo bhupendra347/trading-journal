@@ -5848,543 +5848,1304 @@
       setTimeout(addIndiaNo1Headline, 250);
     })();
   </script>
-<!-- ==================== MASTER 1-PLACE PRICE CONTROLLER ==================== -->
+<!-- ==================== MASTER 1-PLACE PRICE CONTROLLER + BIG OFFER + OWNER/PRO ==================== -->
+  <style>
+    @keyframes tbOfferGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.25), 0 18px 40px rgba(15, 23, 42, 0.55); }
+      50% { box-shadow: 0 0 38px rgba(251, 191, 36, 0.45), 0 18px 44px rgba(16, 185, 129, 0.25); }
+    }
+    @keyframes tbPulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    #tb-newyear-hero-banner {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1120px;
+      margin: 18px auto 6px auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+    .tb-offer-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 52%, #064e3b 100%);
+      padding: 26px 22px;
+      text-align: center;
+      color: #ffffff;
+      animation: tbOfferGlow 3.2s ease-in-out infinite;
+    }
+    .tb-offer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: tbPulseBadge 2s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+    .tb-offer-title {
+      margin: 4px 0 8px 0;
+      font-size: clamp(26px, 4.6vw, 48px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fde68a 0%, #fbbf24 45%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tb-offer-sub {
+      margin: 0 auto 18px auto;
+      max-width: 680px;
+      font-size: clamp(13px, 1.8vw, 16px);
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .tb-offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .tb-offer-plan {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .tb-offer-plan.tb-best {
+      border-color: #34d399;
+      background: rgba(6, 78, 59, 0.42);
+    }
+    .tb-offer-tag {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      background: #10b981;
+      color: #052e16;
+      letter-spacing: 0.04em;
+    }
+    .tb-offer-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px 0;
+    }
+    .tb-offer-old {
+      font-size: 17px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .tb-offer-new {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .tb-offer-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .tb-offer-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .tb-offer-btn-monthly { background: #6366f1; color: #ffffff; }
+    .tb-offer-btn-annual { background: linear-gradient(90deg, #10b981, #fbbf24); color: #0f172a; }
+    @media (max-width: 640px) {
+      .tb-offer-hero-card { padding: 20px 14px; border-radius: 18px; }
+      .tb-offer-new { font-size: 28px; }
+    }
+  </style>
+
   <script type="module">
     import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc,
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
       collection, query, where, getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 👇 SIRF YAHAN PRICE BADLEIN — POORI WEBSITE AUTOMATIC UPDATE HO JAYEGI 👇
-    // =========================================================================
-    window.TB_PRICE_CONFIG = {
-      MONTHLY_PRICE: 79,        // 👈 Naya Monthly price dalein (jaise offer mein 49)
-      ANNUAL_PRICE: 699,        // 👈 Naya Annual price dalein (jaise offer mein 499)
+    if (!window.__tbMasterPriceControllerLoaded) {
+      window.__tbMasterPriceControllerLoaded = true;
 
-      // Regular (original) prices — jab offer price kam hoga to purane par line (strike) dikhegi!
-      MONTHLY_REGULAR: 99,      // Normal Monthly price (ise 99 hi rehne dein)
-      ANNUAL_REGULAR: 798,      // Normal Annual price (ise 798 hi rehne dein)
+      // =========================================================================
+      // 👇 SIRF YAHAN PRICE & OFFER BADLEIN — POORI WEBSITE UPDATE HO JAYEGI 👇
+      // =========================================================================
+      window.TB_PRICE_CONFIG = {
+        MONTHLY_PRICE: 49,        // 👈 Offer Monthly price (Normal dino mein 99 karein)
+        ANNUAL_PRICE: 499,        // 👈 Offer Annual price (Normal dino mein 798 karein)
 
-      // Offer Badge Text (Normal dino mein khali "" rakhein, offer mein jaise "🎉 New Year Special Offer!")
-      OFFER_TEXT: "Holi offer price ",
+        MONTHLY_REGULAR: 99,      // Original Monthly price (line kati hui dikhane ke liye)
+        ANNUAL_REGULAR: 798,      // Original Annual price (line kati hui dikhane ke liye)
 
-      // Payment & Owner Settings
-      UPI_ID: "singhbhupendra8236-1@okhdfcbank",
-      PAYEE_NAME: "TradeBook Pro",
-      ADMIN_EMAIL: "singhbhupendra8236@gmail.com",
-      MONTHLY_PAY_LINK: "",     // Optional Razorpay Monthly link
-      ANNUAL_PAY_LINK: ""       // Optional Razorpay Annual link
-    };
-    // =========================================================================
+        // Bada Offer Banner (Band karne ke liye "" khali chhod dein!)
+        OFFER_TEXT: "🎉 NEW YEAR SPECIAL OFFER! 🎉",
+        OFFER_BADGE: "🔥 LIMITED TIME OFFER",
+        OFFER_SUBTITLE: "Unlimited Trades, All Charts, P&L Calendar & Private Cloud Sync — Ab Sabse Kam Price Par!",
 
-    const CFG = window.TB_PRICE_CONFIG;
-    const M = Number(CFG.MONTHLY_PRICE) || 99;
-    const A = Number(CFG.ANNUAL_PRICE) || 798;
-    const MR = Number(CFG.MONTHLY_REGULAR) || 99;
-    const AR = Number(CFG.ANNUAL_REGULAR) || 798;
+        FREE_TRADE_LIMIT: 60,
+        ADMIN_EMAIL: "singhbhupendra8236@gmail.com",
+        UPI_ID: "singhbhupendra8236-1@okhdfcbank",
+        PAYEE_NAME: "TradeBook Pro",
+        MONTHLY_PAY_LINK: "",     // Optional Razorpay Monthly link
+        ANNUAL_PAY_LINK: ""       // Optional Razorpay Annual link
+      };
+      // =========================================================================
 
-    const saveVsMonthly = (M * 12) - A;
-    const annualSaving = saveVsMonthly > 0 ? saveVsMonthly : Math.max(0, AR - A);
-    const perMonthRaw = A / 12;
-    const perMonthStr = Number.isInteger(perMonthRaw)
-      ? String(perMonthRaw)
-      : perMonthRaw.toFixed(1).replace(/\.0$/, '');
+      const CFG = window.TB_PRICE_CONFIG;
+      const M = Number(CFG.MONTHLY_PRICE) || 99;
+      const A = Number(CFG.ANNUAL_PRICE) || 798;
+      const MR = Number(CFG.MONTHLY_REGULAR) || 99;
+      const AR = Number(CFG.ANNUAL_REGULAR) || 798;
 
-    window.__tbSelectedSubPlan = window.__tbSelectedSubPlan || 'annual';
+      const saveVsMonthly = (M * 12) - A;
+      const saveVsRegAnnual = AR - A;
+      const annualSaving = A < AR
+        ? Math.max(saveVsRegAnnual, saveVsMonthly)
+        : Math.max(0, saveVsMonthly);
+      const annualOffPct = AR > A ? Math.round(((AR - A) / AR) * 100) : 0;
+      const monthlyOffPct = MR > M ? Math.round(((MR - M) / MR) * 100) : 0;
+      const perMonthRaw = A / 12;
+      const perMonthStr = Number.isInteger(perMonthRaw)
+        ? String(perMonthRaw)
+        : perMonthRaw.toFixed(1).replace(/\.0$/, '');
 
-    // Atomic text replacer: 499 kabhi 449 nahi banega!
-    function replacePriceText(text) {
-      if (!text) return text;
-      return text.replace(
-        /(save[\s\u00a0]*₹[\s\u00a0]*390\b)|(₹[\s\u00a0]*390\b)|(₹[\s\u00a0]*66\.5(?:[\s\u00a0]*\/[\s\u00a0]*(?:month|mo))?)|(₹[\s\u00a0]*798\b)|(₹[\s\u00a0]*99\b)/gi,
-        (match, saveTok, tok390, perMoTok, annualTok, monthlyTok) => {
-          if (saveTok) {
-            if (annualSaving <= 0) return '';
-            const isUpper = saveTok.startsWith('SAVE');
-            return `${isUpper ? 'SAVE' : 'Save'} ₹${annualSaving}`;
-          }
-          if (tok390) return `₹${annualSaving}`;
-          if (perMoTok) {
-            const hasMonth = /\/\s*month$/i.test(perMoTok);
-            const hasMo = /\/\s*mo$/i.test(perMoTok);
-            return `₹${perMonthStr}${hasMonth ? '/month' : hasMo ? '/mo' : ''}`;
-          }
-          if (annualTok) return `₹${A}`;
-          if (monthlyTok) return `₹${M}`;
-          return match;
+      window.__tbMasterSubState = window.__tbMasterSubState || {
+        user: null,
+        isOwner: false,
+        isPro: false,
+        plan: 'free',
+        expiresAt: null,
+        selectedPlan: 'annual'
+      };
+      const subState = window.__tbMasterSubState;
+      window.__tbSelectedSubPlan = window.__tbSelectedSubPlan || 'annual';
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function getTradeCount() {
+        return (typeof state !== 'undefined' && Array.isArray(state.trades)) ? state.trades.length : 0;
+      }
+
+      function isOwnerUser(user) {
+        return Boolean(user && (user.email || '').toLowerCase() === CFG.ADMIN_EMAIL.toLowerCase());
+      }
+
+      function canAddNewTrade() {
+        if (subState.isOwner || subState.isPro) return true;
+        return getTradeCount() < CFG.FREE_TRADE_LIMIT;
+      }
+
+      // QR Library auto-loader (agar index.html mein na ho toh khud load karega)
+      function ensureQRCodeLib(onReady) {
+        if (typeof window.QRCode !== 'undefined') {
+          if (onReady) onReady();
+          return;
         }
-      );
-    }
-
-    // Sirf text nodes aur title attributes ko safely update karein
-    function applyPricesToNode(root, onlyButtons = false) {
-      if (!root) return;
-      const targets = onlyButtons ? Array.from(root.querySelectorAll('button')) : [root];
-
-      targets.forEach((container) => {
-        if (container.title) {
-          const nextTitle = replacePriceText(container.title);
-          if (nextTitle !== container.title) container.title = nextTitle;
+        let s = document.getElementById('tb-qrcode-cdn');
+        if (!s) {
+          s = document.createElement('script');
+          s.id = 'tb-qrcode-cdn';
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+          document.head.appendChild(s);
         }
-        container.querySelectorAll('[title]').forEach((el) => {
-          if (el.closest('[data-tb-skip="1"]')) return;
-          const nextTitle = replacePriceText(el.title);
-          if (nextTitle !== el.title) el.title = nextTitle;
-        });
+        s.addEventListener('load', () => { if (onReady) onReady(); }, { once: true });
+      }
+     // -----------------------------------------------------------------------
+      // 1. SELF-HEALING MODALS (Owner Admin Panel + Pro QR Payment Popup)
+      // -----------------------------------------------------------------------
+      function ensureCoreModals() {
+        if (!document.getElementById('sub-upgrade-modal')) {
+          document.body.insertAdjacentHTML('beforeend', `
+            <div id="sub-upgrade-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+              <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-auto overflow-hidden">
+                <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-emerald-600 text-white flex items-center justify-between">
+                  <div>
+                    <h3 class="text-lg font-extrabold">Upgrade to Pro Journal</h3>
+                    <p id="sub-modal-reason" class="text-xs text-indigo-100 mt-0.5">Unlimited trades aur saare Pro features unlock karein.</p>
+                  </div>
+                  <button type="button" id="tb-close-sub-modal-btn" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition cursor-pointer" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                </div>
 
-        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
-        let node;
-        while ((node = walker.nextNode())) {
-          const parent = node.parentElement;
-          if (!parent) continue;
-          const tag = parent.tagName;
-          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'TEXTAREA') continue;
-          if (parent.closest('[data-tb-skip="1"]')) continue;
+                <div class="p-5 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div id="plan-card-monthly" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative">
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Pro</p>
+                      <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹${M} <span class="text-xs font-medium text-slate-400">/ month</span></p>
+                      <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
+                        <li>✓ Unlimited Trades Save</li>
+                        <li>✓ Cloud Sync &amp; All Charts</li>
+                        <li>✓ 30 Days Validity</li>
+                      </ul>
+                    </div>
 
-          const orig = node.nodeValue;
-          if (!orig) continue;
-          const updated = replacePriceText(orig);
-          if (updated !== orig) {
-            node.nodeValue = updated;
-          }
+                    <div id="plan-card-annual" class="cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative">
+                      <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-sm">SAVE ₹${annualSaving}</span>
+                      <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Annual Pro</p>
+                      <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹${A} <span class="text-xs font-medium text-slate-400">/ year</span></p>
+                      <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
+                        <li>✓ Unlimited Trades Save</li>
+                        <li>✓ Sirf ₹${perMonthStr}/month padega</li>
+                        <li>✓ 365 Days Full Access</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                      Step 1: Scan QR ya UPI se Pay Karein (<span id="sub-selected-price" class="text-indigo-600 dark:text-indigo-400">₹${A} — Annual</span>)
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                      <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 flex flex-col items-center">
+                        <div id="sub-qr-code" class="w-[136px] h-[136px] flex items-center justify-center"></div>
+                        <span class="text-[10px] font-bold text-slate-500 mt-1">GPay · PhonePe · Paytm</span>
+                      </div>
+                      <div class="flex-1 w-full space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                          <div class="text-xs min-w-0">
+                            <span class="text-slate-400 block text-[11px]">UPI ID:</span>
+                            <strong id="sub-upi-text" class="font-mono text-slate-900 dark:text-white select-all break-all">${escapeHtml(CFG.UPI_ID)}</strong>
+                          </div>
+                          <button type="button" id="sub-copy-upi-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold shrink-0 transition cursor-pointer">Copy</button>
+                        </div>
+                        <a id="sub-pay-btn" href="#" class="block w-full text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                          Scan QR with Phone to Pay ₹${A}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form id="sub-utr-form-master" novalidate class="space-y-2">
+                    <label for="sub-utr-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                      Step 2: Payment ke baad UPI Name &amp; 12-digit UTR dalein
+                    </label>
+                    <input type="text" id="sub-payer-name" maxlength="50"
+                      placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
+                      class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                    <div class="flex gap-2">
+                      <input type="text" id="sub-utr-input" maxlength="12" inputmode="numeric"
+                        placeholder="12-Digit UTR / Ref No. (e.g. 412345678901)"
+                        class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                      <button type="submit" id="sub-utr-submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                        Submit ID
+                      </button>
+                    </div>
+                    <p id="sub-utr-status" class="text-[11px] text-slate-500 dark:text-slate-400">
+                      Submit karne ke baad verify hote hi aapka Pro plan active ho jayega.
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `);
+
+          const subModal = document.getElementById('sub-upgrade-modal');
+          document.getElementById('tb-close-sub-modal-btn')?.addEventListener('click', () => window.closeSubModal());
+          subModal?.addEventListener('click', (e) => { if (e.target === subModal) window.closeSubModal(); });
+          document.getElementById('plan-card-monthly')?.addEventListener('click', () => window.selectSubPlan('monthly'));
+          document.getElementById('plan-card-annual')?.addEventListener('click', () => window.selectSubPlan('annual'));
         }
-      });
-    }
 
-    // Modal ke Plan Cards & Offer Banners update karein
-    function syncPriceCardsAndBanners() {
-      // 1. Monthly Card in QR Popup
-      const mCard = document.getElementById('plan-card-monthly');
-      if (mCard) {
-        const mPriceEl = mCard.querySelector('p.text-2xl');
-        const sig = `m:${M}:${MR}`;
-        if (mPriceEl && mPriceEl.dataset.tbPriceSig !== sig) {
-          mPriceEl.dataset.tbPriceSig = sig;
-          mPriceEl.dataset.tbSkip = '1';
-          const delHtml = M < MR
-            ? `<del class="text-sm font-semibold text-slate-400 mr-1.5">₹${MR}</del>`
-            : '';
-          mPriceEl.innerHTML = `${delHtml}₹${M} <span class="text-xs font-medium text-slate-400">/ month</span>`;
+        if (!document.getElementById('sub-admin-modal')) {
+          document.body.insertAdjacentHTML('beforeend', `
+            <div id="sub-admin-modal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+              <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-auto max-h-[90vh] flex flex-col overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Owner Admin Panel — Pro Subscriptions</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Aapka apna account hamesha FREE &amp; Unlimited hai</p>
+                  </div>
+                  <button type="button" id="tb-close-admin-modal-btn" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                </div>
+                <div class="p-5 overflow-y-auto space-y-4">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Payment Requests</h4>
+                    <button type="button" id="tb-refresh-admin-btn" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Refresh</button>
+                  </div>
+                  <div id="sub-admin-list" class="space-y-3">
+                    <p class="text-xs text-slate-400">Loading requests...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `);
+
+          const adminModal = document.getElementById('sub-admin-modal');
+          document.getElementById('tb-close-admin-modal-btn')?.addEventListener('click', () => window.closeAdminModal());
+          document.getElementById('tb-refresh-admin-btn')?.addEventListener('click', () => window.loadAdminRequests());
+          adminModal?.addEventListener('click', (e) => { if (e.target === adminModal) window.closeAdminModal(); });
         }
       }
 
-      // 2. Annual Card in QR Popup
-      const aCard = document.getElementById('plan-card-annual');
-      if (aCard) {
-        const aPriceEl = aCard.querySelector('p.text-2xl');
-        const sig = `a:${A}:${AR}`;
-        if (aPriceEl && aPriceEl.dataset.tbPriceSig !== sig) {
-          aPriceEl.dataset.tbPriceSig = sig;
-          aPriceEl.dataset.tbSkip = '1';
-          const delHtml = A < AR
-            ? `<del class="text-sm font-semibold text-slate-400 mr-1.5">₹${AR}</del>`
-            : '';
-          aPriceEl.innerHTML = `${delHtml}₹${A} <span class="text-xs font-medium text-slate-400">/ year</span>`;
+      // -----------------------------------------------------------------------
+      // 2. BADA, GLOWING NEW YEAR OFFER BANNER ON LANDING PAGE (TOP-MOST!)
+      // -----------------------------------------------------------------------
+      function syncBigHeroOfferBanner() {
+        const landing = document.getElementById('tb-landing-page');
+        const existing = document.getElementById('tb-newyear-hero-banner');
+
+        if (!CFG.OFFER_TEXT) {
+          if (existing) existing.remove();
+          return;
         }
+        if (!landing) return;
 
-        const saveBadge = aCard.querySelector('span.rounded-full');
-        if (saveBadge) {
-          saveBadge.dataset.tbSkip = '1';
-          if (annualSaving > 0) {
-            saveBadge.textContent = `SAVE ₹${annualSaving}`;
-            saveBadge.classList.remove('hidden');
-          } else {
-            saveBadge.classList.add('hidden');
-          }
-        }
-      }
+        const sig = `${CFG.OFFER_TEXT}|${CFG.OFFER_BADGE}|${CFG.OFFER_SUBTITLE}|${M}|${A}|${MR}|${AR}`;
+        if (existing && existing.dataset.tbSig === sig) return;
 
-      // 3. Optional Offer Banner on QR Modal Header
-      const modal = document.getElementById('sub-upgrade-modal');
-      if (modal) {
-        const headerTitle = modal.querySelector('h3');
-        let modalOffer = document.getElementById('tb-modal-offer-pill');
-        if (CFG.OFFER_TEXT && headerTitle) {
-          if (!modalOffer) {
-            headerTitle.insertAdjacentHTML('beforebegin',
-              `<span id="tb-modal-offer-pill" data-tb-skip="1" class="inline-block mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-slate-900 shadow-sm"></span>`
-            );
-            modalOffer = document.getElementById('tb-modal-offer-pill');
-          }
-          if (modalOffer.textContent !== CFG.OFFER_TEXT) {
-            modalOffer.textContent = CFG.OFFER_TEXT;
-          }
-        } else if (modalOffer) {
-          modalOffer.remove();
-        }
-      }
+        const mOldHtml = M < MR ? `<span class="tb-offer-old">₹${MR}</span>` : '';
+        const aOldHtml = A < AR ? `<span class="tb-offer-old">₹${AR}</span>` : '';
+        const mTagHtml = monthlyOffPct > 0 ? `<span class="tb-offer-tag">${monthlyOffPct}% OFF</span>` : '';
+        const aTagText = annualOffPct > 0
+          ? `${annualOffPct}% OFF · SAVE ₹${annualSaving}`
+          : (annualSaving > 0 ? `SAVE ₹${annualSaving}` : 'BEST VALUE');
 
-      // 4. Optional Offer Banner on Landing Page Subscription Tab
-      const subPanel = document.getElementById('lp-panel-subscription');
-      if (subPanel) {
-        let lpOffer = document.getElementById('tb-lp-offer-banner');
-        if (CFG.OFFER_TEXT) {
-          if (!lpOffer) {
-            subPanel.insertAdjacentHTML('afterbegin',
-              `<div id="tb-lp-offer-banner" data-tb-skip="1" class="mb-4 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-indigo-500/20 border border-amber-400/50 text-center text-xs sm:text-sm font-extrabold text-amber-300"></div>`
-            );
-            lpOffer = document.getElementById('tb-lp-offer-banner');
-          }
-          if (lpOffer.textContent !== CFG.OFFER_TEXT) {
-            lpOffer.textContent = CFG.OFFER_TEXT;
-          }
-        } else if (lpOffer) {
-          lpOffer.remove();
-        }
-      }
-    }
+        const bannerHtml = `
+          <section id="tb-newyear-hero-banner" data-tb-skip="1" data-tb-sig="${escapeHtml(sig)}">
+            <div class="tb-offer-hero-card">
+              <div class="tb-offer-pill">${escapeHtml(CFG.OFFER_BADGE || '🔥 LIMITED TIME DEAL')}</div>
+              <h2 class="tb-offer-title">${escapeHtml(CFG.OFFER_TEXT)}</h2>
+              <p class="tb-offer-sub">${escapeHtml(CFG.OFFER_SUBTITLE || '')}</p>
 
-    // Har targeted area ke prices sync karein
-    function syncAllPricesOnPage() {
-      syncPriceCardsAndBanners();
-      applyPricesToNode(document.getElementById('lp-panel-subscription'));
-      applyPricesToNode(document.getElementById('tb-auto-sliding-section'));
-      applyPricesToNode(document.getElementById('sub-upgrade-modal'));
-      applyPricesToNode(document.getElementById('sub-plan-badge'));
-      applyPricesToNode(document.getElementById('sub-settings-box'));
-      // Admin Panel mein sirf Approve buttons badlein taaki purani pending payment ka asli paid amount safe rahe
-      applyPricesToNode(document.getElementById('sub-admin-list'), true);
-    }
+              <div class="tb-offer-grid">
+                <div class="tb-offer-plan">
+                  ${mTagHtml}
+                  <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;text-transform:uppercase;">Monthly Pro (30 Days)</div>
+                  <div class="tb-offer-price-row">
+                    ${mOldHtml}
+                    <span class="tb-offer-new">₹${M}</span>
+                    <span style="font-size:12px;color:#cbd5e1;font-weight:600;">/ month</span>
+                  </div>
+                  <button type="button" data-offer-plan="monthly" class="tb-offer-btn tb-offer-btn-monthly">
+                    Claim ₹${M} Monthly Plan &rarr;
+                  </button>
+                </div>
 
-    // Dynamic UPI QR Code & Plan Selection Override
-    function renderMasterQR(upiUrl) {
-      const qrContainer = document.getElementById('sub-qr-code');
-      if (!qrContainer) return;
-      qrContainer.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrContainer, {
-          text: upiUrl,
-          width: 136,
-          height: 136,
-          colorDark: '#0f172a',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } else {
-        qrContainer.innerHTML = '<span class="text-[11px] text-slate-400 text-center px-2">UPI ID copy karke pay karein</span>';
-      }
-    }
+                <div class="tb-offer-plan tb-best">
+                  <span class="tb-offer-tag">${escapeHtml(aTagText)}</span>
+                  <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#a7f3d0;text-transform:uppercase;">Annual Pro (365 Days)</div>
+                  <div class="tb-offer-price-row">
+                    ${aOldHtml}
+                    <span class="tb-offer-new">₹${A}</span>
+                    <span style="font-size:12px;color:#a7f3d0;font-weight:600;">/ year</span>
+                  </div>
+                  <div style="font-size:11px;color:#fde68a;font-weight:700;">Sirf ₹${perMonthStr} / month padega!</div>
+                  <button type="button" data-offer-plan="annual" class="tb-offer-btn tb-offer-btn-annual">
+                    Claim ₹${A} Annual Offer &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
 
-    function applyMasterSelectSubPlan(plan) {
-      const isAnnual = plan !== 'monthly';
-      window.__tbSelectedSubPlan = isAnnual ? 'annual' : 'monthly';
-
-      const mCard = document.getElementById('plan-card-monthly');
-      const aCard = document.getElementById('plan-card-annual');
-      const priceLabel = document.getElementById('sub-selected-price');
-      const payBtn = document.getElementById('sub-pay-btn');
-      const upiText = document.getElementById('sub-upi-text');
-
-      if (upiText) upiText.textContent = CFG.UPI_ID;
-
-      const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
-      const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
-
-      const amount = isAnnual ? A : M;
-      const note = isAnnual ? 'AnnualPro' : 'MonthlyPro';
-      const customLink = isAnnual ? CFG.ANNUAL_PAY_LINK : CFG.MONTHLY_PAY_LINK;
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(CFG.UPI_ID)}&pn=${encodeURIComponent(CFG.PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
-
-      if (mCard) mCard.className = isAnnual ? idleCls : activeCls;
-      if (aCard) aCard.className = isAnnual ? activeCls : idleCls;
-      if (priceLabel) {
-        priceLabel.dataset.tbSkip = '1';
-        priceLabel.textContent = `₹${amount} — ${isAnnual ? 'Annual' : 'Monthly'}`;
-      }
-
-      syncPriceCardsAndBanners();
-      renderMasterQR(upiUrl);
-
-      if (payBtn) {
-        payBtn.dataset.tbSkip = '1';
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (customLink) {
-          payBtn.href = customLink;
-          payBtn.target = '_blank';
-          payBtn.rel = 'noopener noreferrer';
-          payBtn.onclick = null;
-          payBtn.textContent = `Pay ₹${amount} Now (${isAnnual ? 'Annual' : 'Monthly'})`;
-        } else if (isMobile) {
-          payBtn.href = upiUrl;
-          payBtn.removeAttribute('target');
-          payBtn.removeAttribute('rel');
-          payBtn.onclick = null;
-          payBtn.textContent = `Open UPI App — Pay ₹${amount}`;
+        if (existing) {
+          existing.outerHTML = bannerHtml;
         } else {
-          payBtn.href = 'javascript:void(0)';
-          payBtn.removeAttribute('target');
-          payBtn.removeAttribute('rel');
-          payBtn.onclick = (e) => {
-            e.preventDefault();
-            navigator.clipboard?.writeText(CFG.UPI_ID);
-            if (typeof showToast === 'function') {
-              showToast('Phone se left wala QR Code scan karein (UPI ID bhi copy ho gaya)!', 'info');
+          // Exact placement: Top navbar / ribbon ke theek neeche (direct child of #tb-landing-page)
+          const topCandidates = [
+            document.getElementById('tb-top-ribbon'),
+            document.getElementById('tb-lp-ticker'),
+            landing.querySelector(':scope > header'),
+            landing.querySelector(':scope > nav')
+          ].filter((el) => el && el.parentElement === landing);
+
+          if (topCandidates.length > 0) {
+            topCandidates[0].insertAdjacentHTML('afterend', bannerHtml);
+          } else {
+            const canvas = document.getElementById('tb-candle-bg-canvas');
+            if (canvas && canvas.parentElement === landing) {
+              canvas.insertAdjacentHTML('afterend', bannerHtml);
+            } else {
+              landing.insertAdjacentHTML('afterbegin', bannerHtml);
             }
+          }
+        }
+
+        document.querySelectorAll('#tb-newyear-hero-banner [data-offer-plan]').forEach((btn) => {
+          btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            triggerSafePlanSignup(btn.getAttribute('data-offer-plan'));
           };
-          payBtn.textContent = `Scan QR with Phone to Pay ₹${amount}`;
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. ATOMIC PRICE TEXT SYNC (LP Subscription Tab + Sliding Tabs + Modal)
+      // -----------------------------------------------------------------------
+      function replacePriceText(text) {
+        if (!text) return text;
+        return text.replace(
+          /(save[\s\u00a0]*₹[\s\u00a0]*390\b)|(₹[\s\u00a0]*390\b)|(₹[\s\u00a0]*66\.5(?:[\s\u00a0]*\/[\s\u00a0]*(?:month|mo))?)|(₹[\s\u00a0]*798\b)|(₹[\s\u00a0]*99\b)/gi,
+          (match, saveTok, tok390, perMoTok, annualTok, monthlyTok) => {
+            if (saveTok) {
+              if (annualSaving <= 0) return '';
+              return `${saveTok.startsWith('SAVE') ? 'SAVE' : 'Save'} ₹${annualSaving}`;
+            }
+            if (tok390) return `₹${annualSaving}`;
+            if (perMoTok) {
+              const hasMonth = /\/\s*month$/i.test(perMoTok);
+              const hasMo = /\/\s*mo$/i.test(perMoTok);
+              return `₹${perMonthStr}${hasMonth ? '/month' : hasMo ? '/mo' : ''}`;
+            }
+            if (annualTok) return `₹${A}`;
+            if (monthlyTok) return `₹${M}`;
+            return match;
+          }
+        );
+      }
+
+      function applyPricesToNode(root, onlyButtons = false) {
+        if (!root) return;
+        const targets = onlyButtons ? Array.from(root.querySelectorAll('button')) : [root];
+
+        targets.forEach((container) => {
+          if (container.title) {
+            const nextTitle = replacePriceText(container.title);
+            if (nextTitle !== container.title) container.title = nextTitle;
+          }
+          container.querySelectorAll('[title]').forEach((el) => {
+            if (el.closest('[data-tb-skip="1"]')) return;
+            const nextTitle = replacePriceText(el.title);
+            if (nextTitle !== el.title) el.title = nextTitle;
+          });
+
+          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent) continue;
+            const tag = parent.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'TEXTAREA') continue;
+            if (parent.closest('[data-tb-skip="1"]')) continue;
+
+            const orig = node.nodeValue;
+            if (!orig) continue;
+            const updated = replacePriceText(orig);
+            if (updated !== orig) node.nodeValue = updated;
+          }
+        });
+      }
+
+      function syncPriceCardsAndBanners() {
+        const mCard = document.getElementById('plan-card-monthly');
+        if (mCard) {
+          const mPriceEl = mCard.querySelector('p.text-2xl');
+          const sig = `m:${M}:${MR}`;
+          if (mPriceEl && mPriceEl.dataset.tbPriceSig !== sig) {
+            mPriceEl.dataset.tbPriceSig = sig;
+            mPriceEl.dataset.tbSkip = '1';
+            const delHtml = M < MR ? `<del class="text-sm font-semibold text-slate-400 mr-1.5">₹${MR}</del>` : '';
+            mPriceEl.innerHTML = `${delHtml}₹${M} <span class="text-xs font-medium text-slate-400">/ month</span>`;
+          }
+        }
+
+        const aCard = document.getElementById('plan-card-annual');
+        if (aCard) {
+          const aPriceEl = aCard.querySelector('p.text-2xl');
+          const sig = `a:${A}:${AR}`;
+          if (aPriceEl && aPriceEl.dataset.tbPriceSig !== sig) {
+            aPriceEl.dataset.tbPriceSig = sig;
+            aPriceEl.dataset.tbSkip = '1';
+            const delHtml = A < AR ? `<del class="text-sm font-semibold text-slate-400 mr-1.5">₹${AR}</del>` : '';
+            aPriceEl.innerHTML = `${delHtml}₹${A} <span class="text-xs font-medium text-slate-400">/ year</span>`;
+          }
+
+          const saveBadge = aCard.querySelector('span.rounded-full');
+          if (saveBadge) {
+            saveBadge.dataset.tbSkip = '1';
+            const badgeText = annualOffPct > 0
+              ? `${annualOffPct}% OFF · SAVE ₹${annualSaving}`
+              : (annualSaving > 0 ? `SAVE ₹${annualSaving}` : '');
+            if (badgeText) {
+              saveBadge.textContent = badgeText;
+              saveBadge.classList.remove('hidden');
+            } else {
+              saveBadge.classList.add('hidden');
+            }
+          }
+        }
+
+        const modal = document.getElementById('sub-upgrade-modal');
+        if (modal) {
+          const headerTitle = modal.querySelector('h3');
+          let modalOffer = document.getElementById('tb-modal-offer-pill');
+          if (CFG.OFFER_TEXT && headerTitle) {
+            if (!modalOffer) {
+              headerTitle.insertAdjacentHTML('beforebegin',
+                `<span id="tb-modal-offer-pill" data-tb-skip="1" class="inline-block mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-slate-900 shadow-sm"></span>`
+              );
+              modalOffer = document.getElementById('tb-modal-offer-pill');
+            }
+            if (modalOffer.textContent !== CFG.OFFER_TEXT) modalOffer.textContent = CFG.OFFER_TEXT;
+          } else if (modalOffer) {
+            modalOffer.remove();}
+        }
+
+        const subPanel = document.getElementById('lp-panel-subscription');
+        if (subPanel) {
+          let lpOffer = document.getElementById('tb-lp-offer-banner');
+          if (CFG.OFFER_TEXT) {
+            if (!lpOffer) {
+              subPanel.insertAdjacentHTML('afterbegin',
+                `<div id="tb-lp-offer-banner" data-tb-skip="1" class="mb-4 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-indigo-500/20 border-2 border-amber-400/70 text-center text-sm sm:text-base font-black text-amber-300 shadow-md"></div>`
+              );
+              lpOffer = document.getElementById('tb-lp-offer-banner');
+            }
+            if (lpOffer.textContent !== CFG.OFFER_TEXT) lpOffer.textContent = CFG.OFFER_TEXT;
+          } else if (lpOffer) {
+            lpOffer.remove();
+          }
         }
       }
-    }
 
-    function wrapGlobalSubFunctions() {
-      if (typeof window.selectSubPlan !== 'function' || !window.selectSubPlan.__tbMaster) {
-        const wrappedSelect = function (plan) {
+      // -----------------------------------------------------------------------
+      // 4. OWNER BADGE, PRO BADGE, FREE X/60 & SETTINGS BOX (MOBILE + DESKTOP!)
+      // -----------------------------------------------------------------------
+      function renderMasterPlanUI() {
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (!subState.user) {
+          const oldBadge = document.getElementById('sub-plan-badge');
+          if (oldBadge) oldBadge.remove();
+          return;
+        }
+
+        const count = getTradeCount();
+
+        if (themeBtn) {
+          let badge = document.getElementById('sub-plan-badge');
+          if (!badge) {
+            themeBtn.insertAdjacentHTML('beforebegin',
+              `<button type="button" id="sub-plan-badge" data-tb-skip="1" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0"></button>`
+            );
+            badge = document.getElementById('sub-plan-badge');
+          }
+
+          const sig = `${subState.user.uid}|${subState.isOwner}|${subState.isPro}|${subState.expiresAt || ''}|${count}|${M}|${A}`;
+          if (badge.dataset.tbMasterSig !== sig) {
+            badge.dataset.tbMasterSig = sig;
+            badge.dataset.tbSkip = '1';
+
+            if (subState.isOwner) {
+              badge.textContent = '★ Owner';
+              badge.title = 'Owner Account — Lifetime Free & Unlimited (Click for Admin Panel)';
+              badge.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/60 transition cursor-pointer shrink-0';
+              badge.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.openAdminModal();
+              };
+            } else if (subState.isPro) {
+              const expDate = subState.expiresAt
+                ? new Date(subState.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                : '';
+              badge.innerHTML = `<span>⚡ Pro</span><span class="opacity-75 text-[10px] underline ml-0.5">Plans</span>`;
+              badge.title = `Pro Active${expDate ? ` (Till ${expDate})` : ''} — Click to Extend/Upgrade`;
+              badge.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/50 transition cursor-pointer shrink-0';
+              badge.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.openSubModal(`Aapka Pro plan active hai${expDate ? ` (Valid till ${expDate})` : ''} — neeche se extend ya Annual (₹${A}) mein upgrade karein!`);
+              };
+            } else {
+              const limitReached = count >= CFG.FREE_TRADE_LIMIT;
+              badge.textContent = `Free: ${count}/${CFG.FREE_TRADE_LIMIT}`;
+              badge.title = `Upgrade to Unlimited Pro (₹${M}/mo or ₹${A}/yr)`;
+              badge.className = limitReached
+                ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 transition cursor-pointer shrink-0'
+                : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition cursor-pointer shrink-0';
+              badge.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.openSubModal('Unlimited trades save karne ke liye Pro plan choose karein.');
+              };
+            }
+          }
+        }
+
+        const settingsBody = document.querySelector('#settings-modal .p-5');
+        if (settingsBody) {
+          let box = document.getElementById('sub-settings-box');
+          if (!box) {
+            settingsBody.insertAdjacentHTML('afterbegin', `<div id="sub-settings-box" data-tb-skip="1"></div>`);
+            box = document.getElementById('sub-settings-box');
+          }
+          const sSig = `${subState.user.uid}|${subState.isOwner}|${subState.isPro}|${subState.expiresAt || ''}|${count}|${M}|${A}`;
+          if (box.dataset.tbMasterSig !== sSig) {
+            box.dataset.tbMasterSig = sSig;
+            box.dataset.tbSkip = '1';
+
+            if (subState.isOwner) {
+              box.innerHTML = `
+                <button type="button" id="tb-settings-admin-btn" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                  ★ Open Owner Admin Panel (Approve Pro Users)
+                </button>`;
+              document.getElementById('tb-settings-admin-btn').onclick = () => {
+                if (typeof closeSettingsModal === 'function') closeSettingsModal();
+                window.openAdminModal();
+              };
+            } else if (subState.isPro) {
+              const expDate = subState.expiresAt
+                ? new Date(subState.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                : '';
+              box.innerHTML = `
+                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2.5">
+                  <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
+                    ⚡ Pro Plan Active ${expDate ? `(Valid till ${expDate})` : ''}
+                  </div>
+                  <button type="button" id="tb-settings-extend-btn" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                    Extend / Upgrade Plan (₹${M} / ₹${A})
+                  </button>
+                </div>`;
+              document.getElementById('tb-settings-extend-btn').onclick = () => {
+                if (typeof closeSettingsModal === 'function') closeSettingsModal();
+                window.openSubModal(`Apna Pro plan extend ya Annual (₹${A}) mein upgrade karein!`);
+              };
+            } else {
+              box.innerHTML = `
+                <button type="button" id="tb-settings-upgrade-btn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                  Free Plan (${count}/${CFG.FREE_TRADE_LIMIT} Trades) — Upgrade to Pro (₹${M}/mo)
+                </button>`;
+              document.getElementById('tb-settings-upgrade-btn').onclick = () => {
+                if (typeof closeSettingsModal === 'function') closeSettingsModal();
+                window.openSubModal('Upgrade karke unlimited trades save karein!');
+              };
+            }
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. QR CODE, PLAN SELECTION & GLOBAL SUB FUNCTIONS
+      // -----------------------------------------------------------------------
+      function renderMasterQR(upiUrl) {
+        const qrContainer = document.getElementById('sub-qr-code');
+        if (!qrContainer) return;
+        qrContainer.innerHTML = '';
+        ensureQRCodeLib(() => {
+          qrContainer.innerHTML = '';
+          if (typeof window.QRCode !== 'undefined') {
+            new window.QRCode(qrContainer, {
+              text: upiUrl,
+              width: 136,
+              height: 136,
+              colorDark: '#0f172a',
+              colorLight: '#ffffff',
+              correctLevel: window.QRCode.CorrectLevel.M
+            });
+          } else {
+            qrContainer.innerHTML = '<span class="text-[11px] text-slate-400 text-center px-2">UPI ID copy karke pay karein</span>';
+          }
+        });
+      }
+
+      function applyMasterSelectSubPlan(plan) {
+        const isAnnual = plan !== 'monthly';
+        subState.selectedPlan = isAnnual ? 'annual' : 'monthly';
+        window.__tbSelectedSubPlan = subState.selectedPlan;
+
+        const mCard = document.getElementById('plan-card-monthly');
+        const aCard = document.getElementById('plan-card-annual');
+        const priceLabel = document.getElementById('sub-selected-price');
+        const payBtn = document.getElementById('sub-pay-btn');
+        const upiText = document.getElementById('sub-upi-text');
+        if (upiText) upiText.textContent = CFG.UPI_ID;
+
+        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
+        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
+
+        const amount = isAnnual ? A : M;
+        const note = isAnnual ? 'AnnualPro' : 'MonthlyPro';
+        const customLink = isAnnual ? CFG.ANNUAL_PAY_LINK : CFG.MONTHLY_PAY_LINK;
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(CFG.UPI_ID)}&pn=${encodeURIComponent(CFG.PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
+
+        if (mCard) mCard.className = isAnnual ? idleCls : activeCls;
+        if (aCard) aCard.className = isAnnual ? activeCls : idleCls;
+        if (priceLabel) {
+          priceLabel.dataset.tbSkip = '1';
+          priceLabel.textContent = `₹${amount} — ${isAnnual ? 'Annual' : 'Monthly'}`;
+        }
+
+        syncPriceCardsAndBanners();
+        renderMasterQR(upiUrl);
+
+        if (payBtn) {
+          payBtn.dataset.tbSkip = '1';
+          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          if (customLink) {
+            payBtn.href = customLink;
+            payBtn.target = '_blank';
+            payBtn.rel = 'noopener noreferrer';
+            payBtn.onclick = null;
+            payBtn.textContent = `Pay ₹${amount} Now (${isAnnual ? 'Annual' : 'Monthly'})`;
+          } else if (isMobile) {
+            payBtn.href = upiUrl;
+            payBtn.removeAttribute('target');
+            payBtn.removeAttribute('rel');
+            payBtn.onclick = null;
+            payBtn.textContent = `Open UPI App — Pay ₹${amount}`;
+          } else {
+            payBtn.href = 'javascript:void(0)';
+            payBtn.removeAttribute('target');
+            payBtn.removeAttribute('rel');
+            payBtn.onclick = (e) => {
+              e.preventDefault();
+              navigator.clipboard?.writeText(CFG.UPI_ID);
+              if (typeof showToast === 'function') {
+                showToast('Phone se left wala QR Code scan karein (UPI ID bhi copy ho gaya)!', 'info');
+              }
+            };
+            payBtn.textContent = `Scan QR with Phone to Pay ₹${amount}`;
+          }
+        }
+      }
+
+      function installGlobalSubFunctions() {
+        const masterSelect = function (plan) {
+          ensureCoreModals();
           applyMasterSelectSubPlan(plan);
         };
-        wrappedSelect.__tbMaster = true;
-        window.selectSubPlan = wrappedSelect;
-      }
+        masterSelect.__tbMaster = true;
+        window.selectSubPlan = masterSelect;
 
-      if (typeof window.openSubModal === 'function' && !window.openSubModal.__tbMaster) {
-        const origOpen = window.openSubModal;
-        const wrappedOpen = function (reasonMsg) {
-          origOpen(reasonMsg);
+        const masterOpen = function (reasonMsg) {
+          ensureCoreModals();
+          const upiText = document.getElementById('sub-upi-text');
+          const reasonEl = document.getElementById('sub-modal-reason');
+          if (upiText) upiText.textContent = CFG.UPI_ID;
+          if (reasonMsg && reasonEl) reasonEl.textContent = reasonMsg;
           applyMasterSelectSubPlan(window.__tbSelectedSubPlan || 'annual');
+          const modal = document.getElementById('sub-upgrade-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
           syncAllPricesOnPage();
         };
-        wrappedOpen.__tbMaster = true;
-        window.openSubModal = wrappedOpen;
-      }
-    }
+        masterOpen.__tbMaster = true;
+        window.openSubModal = masterOpen;
 
-    // Bug Fix: ₹499/₹599 mein "99" aane ki wajah se Annual button galat plan na khole!
-    function triggerSafePlanSignup(plan) {
-      window.__tbPendingPlan = plan;
-      window.__tbSelectedSubPlan = plan;
-      const logoutBtn = document.getElementById('fb-logout-btn');
-      const isLoggedIn = Boolean(logoutBtn && !logoutBtn.classList.contains('hidden'));
-
-      if (isLoggedIn && typeof window.openSubModal === 'function') {
-        window.selectSubPlan(plan);
-        window.openSubModal('Apna selected Pro plan activate karne ke liye payment karein!');
-        return;
-      }
-
-      const authOverlay = document.getElementById('fb-auth-overlay');
-      const titleEl = document.getElementById('fb-auth-title');
-      const toggleBtn = document.getElementById('fb-toggle-mode');
-
-      if (titleEl && toggleBtn && !titleEl.textContent.toLowerCase().includes('create')) {
-        toggleBtn.click();
-      }
-      window.__tbForceShowAuth = true;
-      if (authOverlay) {
-        authOverlay.classList.remove('hidden');
-        authOverlay.style.zIndex = '120';
-      }
-      if (typeof showToast === 'function') {
-        showToast('Pehle free account banayein ya login karein, phir Pro plan activate karein!', 'info');
-      }
-    }
-
-    // Capture phase clicks: Plan buttons & Copy UPI button
-    document.addEventListener('click', (e) => {
-      const copyBtn = e.target.closest('#sub-copy-upi-btn');
-      if (copyBtn) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        navigator.clipboard?.writeText(CFG.UPI_ID);
-        if (typeof showToast === 'function') showToast('UPI ID copied!', 'success');
-        return;
-      }
-
-      const lpBtn = e.target.closest('#lp-panel-subscription button');
-      if (lpBtn) {
-        const txt = (lpBtn.textContent || '').toLowerCase();
-        if (txt.includes('annual')) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          triggerSafePlanSignup('annual');
-        } else if (txt.includes('monthly')) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          triggerSafePlanSignup('monthly');
-        }
-      }
-    }, true);
-
-    // Master UTR Form Setup (purani hardcoded 798/99 script ko cleanly bypass karta hai)
-    function enhanceMasterUTRForm() {
-      const form = document.getElementById('sub-utr-form') || document.getElementById('sub-utr-form-master');
-      if (!form) return;
-
-      if (form.id === 'sub-utr-form') {
-        form.id = 'sub-utr-form-master';
-      }
-      form.setAttribute('novalidate', 'true');
-
-      const utrInput = document.getElementById('sub-utr-input');
-      if (utrInput) {
-        utrInput.setAttribute('maxlength', '12');
-        utrInput.setAttribute('inputmode', 'numeric');
-        utrInput.placeholder = '12-Digit UTR / Ref No. (e.g. 412345678901)';
-        utrInput.oninput = function () {
-          this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);
+        window.closeSubModal = function () {
+          const modal = document.getElementById('sub-upgrade-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
         };
 
-        if (!document.getElementById('sub-payer-name')) {
-          const targetNode = (utrInput.parentElement && utrInput.parentElement !== form)
-            ? utrInput.parentElement
-            : utrInput;
-          targetNode.insertAdjacentHTML('beforebegin', `
-            <input type="text" id="sub-payer-name" maxlength="50"
-              placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
-              class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-          `);
+        window.openAdminModal = function () {
+          ensureCoreModals();
+          if (!subState.isOwner) return;
+          const modal = document.getElementById('sub-admin-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+          if (typeof window.loadAdminRequests === 'function') window.loadAdminRequests();
+        };
+
+        window.closeAdminModal = function () {
+          const modal = document.getElementById('sub-admin-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        };
+
+        window.startPlanSignup = triggerSafePlanSignup;
+      }
+
+      function triggerSafePlanSignup(plan) {
+        const chosen = plan === 'monthly' ? 'monthly' : 'annual';
+        window.__tbPendingPlan = chosen;
+        window.__tbSelectedSubPlan = chosen;
+
+        const logoutBtn = document.getElementById('fb-logout-btn');
+        const isLoggedIn = Boolean(subState.user || (logoutBtn && !logoutBtn.classList.contains('hidden')));
+
+        if (isLoggedIn) {
+          window.__tbPendingPlan = null;
+          window.selectSubPlan(chosen);
+          window.openSubModal('Apna selected Pro plan activate karne ke liye payment karein!');
+          return;
+        }
+
+        const authOverlay = document.getElementById('fb-auth-overlay');
+        const titleEl = document.getElementById('fb-auth-title');
+        const toggleBtn = document.getElementById('fb-toggle-mode');
+
+        if (titleEl && toggleBtn && !titleEl.textContent.toLowerCase().includes('create')) {
+          toggleBtn.click();
+        }
+        window.__tbForceShowAuth = true;
+        if (authOverlay) {
+          authOverlay.classList.remove('hidden');
+          authOverlay.style.zIndex = '120';
+        }
+        if (typeof showToast === 'function') {
+          showToast('Pehle free account banayein ya login karein, phir offer price par Pro lein!', 'info');
         }
       }
-    }
 
-    // Master Anti-Fraud UTR Submit (Dynamic amount directly from TB_PRICE_CONFIG)
-    document.addEventListener('submit', async (e) => {
-      const form = e.target;
-      if (!form || form.id !== 'sub-utr-form-master') return;
+      function enhanceMasterUTRForm() {
+        const form = document.getElementById('sub-utr-form') || document.getElementById('sub-utr-form-master');
+        if (!form) return;
+        if (form.id === 'sub-utr-form') form.id = 'sub-utr-form-master';
+        form.setAttribute('novalidate', 'true');
 
-      e.preventDefault();
-      e.stopImmediatePropagation();
+        const utrInput = document.getElementById('sub-utr-input');
+        if (utrInput) {
+          utrInput.setAttribute('maxlength', '12');
+          utrInput.setAttribute('inputmode', 'numeric');
+          utrInput.placeholder = '12-Digit UTR / Ref No. (e.g. 412345678901)';
+          utrInput.oninput = function () {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);
+          };
 
-      if (getApps().length === 0) return;
-      const app = getApp();
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const user = auth.currentUser;
-      if (!user) return;
-
-      const utrInput = document.getElementById('sub-utr-input');
-      const payerInput = document.getElementById('sub-payer-name');
-      const submitBtn = document.getElementById('sub-utr-submit');
-      const statusEl = document.getElementById('sub-utr-status');
-
-      const utr = (utrInput?.value || '').trim();
-      const payerName = (payerInput?.value || '').trim();
-
-      if (!payerInput || payerName.length < 3) {
-        statusEl.textContent = '❌ Pehle wale box mein apna UPI ID (jaise name@okicici) ya poora naam dalein.';
-        statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-        payerInput?.focus();
-        return;
-      }if (!/^\d{12}$/.test(utr)) {
-        statusEl.textContent = '❌ Dusre box mein payment receipt ka 12-digit numeric UTR / Ref No. dalein.';
-        statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-        utrInput?.focus();
-        return;
-      }
-
-      const localUsed = JSON.parse(localStorage.getItem('tb_used_utrs_local') || '[]');
-      if (localUsed.includes(utr)) {
-        statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi submit ho chuka hai! Naya UTR dalein.';
-        statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-        return;
-      }
-
-      if (submitBtn.disabled) return;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Checking...';
-
-      try {
-        const userReqSnap = await getDocs(
-          query(collection(db, 'payment_requests'), where('uid', '==', user.uid))
-        );
-        let hasPending = false;
-        let alreadyUsedByUser = false;
-
-        userReqSnap.forEach((docSnap) => {
-          const d = docSnap.data();
-          if (d.status === 'pending') hasPending = true;
-          if (String(d.utr || '').trim() === utr || docSnap.id === utr) {
-            alreadyUsedByUser = true;
+          if (!document.getElementById('sub-payer-name')) {
+            const targetNode = (utrInput.parentElement && utrInput.parentElement !== form)
+              ? utrInput.parentElement
+              : utrInput;
+            targetNode.insertAdjacentHTML('beforebegin', `
+              <input type="text" id="sub-payer-name" maxlength="50"
+                placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
+                class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            `);
           }
-        });
+        }
+      }
 
-        if (alreadyUsedByUser) {
-          statusEl.textContent = '❌ Yeh UTR number aap pehle hi use kar chuke hain! Dubara submit nahi hoga.';
+      function hookTradeLimits() {
+        if (typeof window.openTradeModal === 'function' && !window.openTradeModal.__tbMasterHooked) {
+          const origOpenTrade = window.openTradeModal;
+          const wrappedOpen = function (tradeId = null) {
+            if (!tradeId && !canAddNewTrade()) {
+              window.openSubModal(`Aapne apne ${CFG.FREE_TRADE_LIMIT} free trades poore kar liye hain. Unlimited trades ke liye Pro lein!`);
+              return;
+            }
+            origOpenTrade(tradeId);
+          };
+          wrappedOpen.__tbMasterHooked = true;
+          window.openTradeModal = wrappedOpen;
+        }
+
+        if (typeof window.handleTradeSubmit === 'function' && !window.handleTradeSubmit.__tbMasterHooked) {
+          const origSubmit = window.handleTradeSubmit;
+          const wrappedSubmit = function (e) {
+            const editingId = document.getElementById('trade-id')?.value;
+            if (!editingId && !canAddNewTrade()) {
+              e.preventDefault();
+              if (typeof closeTradeModal === 'function') closeTradeModal();
+              window.openSubModal(`Aapne apne ${CFG.FREE_TRADE_LIMIT} free trades poore kar liye hain!`);
+              return;
+            }
+            origSubmit(e);
+            setTimeout(renderMasterPlanUI, 150);
+          };
+          wrappedSubmit.__tbMasterHooked = true;
+          window.handleTradeSubmit = wrappedSubmit;
+        }
+
+        if (typeof window.refreshCurrentView === 'function' && !window.refreshCurrentView.__tbMasterHooked) {
+          const origRefresh = window.refreshCurrentView;
+          const wrappedRefresh = function () {
+            origRefresh();
+            renderMasterPlanUI();
+          };
+          wrappedRefresh.__tbMasterHooked = true;
+          window.refreshCurrentView = wrappedRefresh;
+        }
+      }
+
+      function syncAllPricesOnPage() {
+        ensureCoreModals();
+        syncBigHeroOfferBanner();
+        syncPriceCardsAndBanners();
+        applyPricesToNode(document.getElementById('lp-panel-subscription'));
+        applyPricesToNode(document.getElementById('tb-auto-sliding-section'));
+        applyPricesToNode(document.getElementById('sub-upgrade-modal'));
+        applyPricesToNode(document.getElementById('sub-admin-list'), true);
+        renderMasterPlanUI();
+      }
+
+      // Capture-phase click listeners (annual vs monthly safe + copy UPI)
+      document.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('#sub-copy-upi-btn');
+        if (copyBtn) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          navigator.clipboard?.writeText(CFG.UPI_ID);
+          if (typeof showToast === 'function') showToast('UPI ID copied!', 'success');
+          return;
+        }
+
+        const lpBtn = e.target.closest('#lp-panel-subscription button');
+        if (lpBtn) {
+          const txt = (lpBtn.textContent || '').toLowerCase();
+          if (txt.includes('annual')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            triggerSafePlanSignup('annual');
+          } else if (txt.includes('monthly')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            triggerSafePlanSignup('monthly');
+          }
+        }
+      }, true);
+
+      // Capture-phase Anti-Fraud 12-Digit UTR Submit (Dynamic amount)
+      document.addEventListener('submit', async (e) => {
+        const form = e.target;if (!form || form.id !== 'sub-utr-form-master') return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (getApps().length === 0) return;
+        const app = getApp();
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const utrInput = document.getElementById('sub-utr-input');
+        const payerInput = document.getElementById('sub-payer-name');
+        const submitBtn = document.getElementById('sub-utr-submit');
+        const statusEl = document.getElementById('sub-utr-status');
+
+        const utr = (utrInput?.value || '').trim();
+        const payerName = (payerInput?.value || '').trim();
+
+        if (!payerInput || payerName.length < 3) {
+          statusEl.textContent = '❌ Pehle box mein apna UPI ID (jaise name@okicici) ya poora naam dalein.';
+          statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+          payerInput?.focus();
+          return;
+        }
+
+        if (!/^\d{12}$/.test(utr)) {
+          statusEl.textContent = '❌ Dusre box mein payment receipt ka 12-digit numeric UTR / Ref No. dalein.';
+          statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+          utrInput?.focus();
+          return;
+        }
+
+        const localUsed = JSON.parse(localStorage.getItem('tb_used_utrs_local') || '[]');
+        if (localUsed.includes(utr)) {
+          statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi submit ho chuka hai! Naya UTR dalein.';
           statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
           return;
         }
 
-        if (hasPending) {
-          statusEl.textContent = '⏳ Aapki ek payment request pehle se pending hai. Verify hone ka intezaar karein.';
-          statusEl.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
-          return;
-        }
+        if (submitBtn.disabled) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Checking...';
 
-        const reqRef = doc(db, 'payment_requests', utr);
-        const isOwner = (user.email || '').toLowerCase() === CFG.ADMIN_EMAIL.toLowerCase();
-        if (isOwner) {
-          const existingDoc = await getDoc(reqRef);
-          if (existingDoc.exists()) {
-            statusEl.textContent = '❌ Yeh 12-digit UTR number pehle se database mein maujood hai!';
+        try {
+          const userReqSnap = await getDocs(
+            query(collection(db, 'payment_requests'), where('uid', '==', user.uid))
+          );
+          let hasPending = false;
+          let alreadyUsedByUser = false;
+
+          userReqSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.status === 'pending') hasPending = true;
+            if (String(d.utr || '').trim() === utr || docSnap.id === utr) alreadyUsedByUser = true;
+          });
+
+          if (alreadyUsedByUser) {
+            statusEl.textContent = '❌ Yeh UTR number aap pehle hi use kar chuke hain!';
             statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
             return;
           }
-        }
+          if (hasPending) {
+            statusEl.textContent = '⏳ Aapki ek payment request pehle se pending hai. Verify hone ka intezaar karein.';
+            statusEl.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
+            return;
+          }
 
-        const priceText = (document.getElementById('sub-selected-price')?.textContent || '').toLowerCase();
-        const isAnnual = window.__tbSelectedSubPlan === 'annual' || priceText.includes('annual');
-        const plan = isAnnual ? 'annual' : 'monthly';
-        const amount = isAnnual ? A : M;
+          const reqRef = doc(db, 'payment_requests', utr);
+          if (isOwnerUser(user)) {
+            const existingDoc = await getDoc(reqRef);
+            if (existingDoc.exists()) {
+              statusEl.textContent = '❌ Yeh 12-digit UTR number pehle se database mein hai!';
+              statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+              return;
+            }
+          }
 
-        await setDoc(reqRef, {
-          uid: user.uid,
-          email: user.email || '',
-          payerName: payerName,
-          plan: plan,
-          amount: amount,
-          utr: utr,
-          status: 'pending',
-          createdAt: new Date().toISOString()
-        });
+          const priceText = (document.getElementById('sub-selected-price')?.textContent || '').toLowerCase();
+          const isAnnual = window.__tbSelectedSubPlan === 'annual' || priceText.includes('annual');
+          const plan = isAnnual ? 'annual' : 'monthly';
+          const amount = isAnnual ? A : M;
 
-        localUsed.push(utr);
-        localStorage.setItem('tb_used_utrs_local', JSON.stringify(localUsed));
+          await setDoc(reqRef, {
+            uid: user.uid,
+            email: user.email || '',
+            payerName,
+            plan,
+            amount,
+            utr,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          });
 
-        form.reset();
-        statusEl.textContent = `✓ UPI ID & 12-digit UTR (₹${amount}) submit ho gaya! Verify hote hi Pro active ho jayega.`;
-        statusEl.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
-        if (typeof showToast === 'function') showToast('Secure payment request sent!', 'success');
-      } catch (err) {
-        console.error('Master UTR error:', err);
-        if (err && err.code === 'permission-denied') {
           localUsed.push(utr);
           localStorage.setItem('tb_used_utrs_local', JSON.stringify(localUsed));
-          statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi use ho chuka hai! Naya valid UTR dalein.';
-        } else {
-          statusEl.textContent = '❌ Submit nahi ho paya. Internet check karke dubara try karein.';
+
+          form.reset();
+          statusEl.textContent = `✓ UPI ID & 12-digit UTR (₹${amount}) submit ho gaya! Verify hote hi Pro active ho jayega.`;
+          statusEl.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+          if (typeof showToast === 'function') showToast('Secure payment request sent!', 'success');
+        } catch (err) {
+          console.error('Master UTR error:', err);
+          if (err && err.code === 'permission-denied') {
+            localUsed.push(utr);
+            localStorage.setItem('tb_used_utrs_local', JSON.stringify(localUsed));
+            statusEl.textContent = '❌ Yeh 12-digit UTR number pehle hi use ho chuka hai!';
+          } else {
+            statusEl.textContent = '❌ Submit nahi ho paya. Internet check karke dubara try karein.';
+          }
+          statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit ID';
         }
-        statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit ID';
+      }, true);
+
+      // -----------------------------------------------------------------------
+      // 6. FIREBASE AUTH, OWNER ADMIN PANEL & SUBSCRIPTION STATUS LOADER
+      // -----------------------------------------------------------------------
+      let fbTries = 0;
+      const waitFb = setInterval(() => {
+        fbTries++;
+        if (getApps().length === 0) {
+          if (fbTries > 100) clearInterval(waitFb);
+          return;
+        }
+        clearInterval(waitFb);
+
+        const app = getApp();
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.loadAdminRequests = async function () {
+          if (!isOwnerUser(auth.currentUser)) return;
+          const listEl = document.getElementById('sub-admin-list');
+          if (!listEl) return;
+          listEl.innerHTML = '<p class="text-xs text-slate-400">Loading pending requests...</p>';
+
+          try {
+            const snap = await getDocs(
+              query(collection(db, 'payment_requests'), where('status', '==', 'pending'))
+            );
+            if (snap.empty) {
+              listEl.innerHTML = '<div class="p-6 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs text-slate-400">Abhi koi pending payment request nahi hai.</div>';
+              return;
+            }
+
+            let html = '';
+            snap.forEach((d) => {
+              const r = d.data();
+              const isAnnual = String(r.plan || '').toLowerCase() === 'annual';
+              const shownAmt = Number(r.amount) || (isAnnual ? A : M);
+              const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
+              const btnLabel = isAnnual ? `✓ Approve 365d (₹${shownAmt})` : `✓ Approve 30d (₹${shownAmt})`;
+              const btnCls = isAnnual
+                ? 'bg-indigo-600 hover:bg-indigo-700'
+                : 'bg-emerald-600 hover:bg-emerald-700';
+
+              html += `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-xs space-y-0.5">
+                    <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.email)}</p>
+                    <p class="text-emerald-600 dark:text-emerald-400 font-semibold">Sender UPI / Name: ${escapeHtml(r.payerName || 'Not provided')}</p>
+                    <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${escapeHtml(r.plan)} (₹${shownAmt})</strong> · UTR: <strong class="font-mono select-all">${escapeHtml(r.utr || d.id)}</strong></p>
+                    <p class="text-[11px] text-slate-400">${escapeHtml(dateStr)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" class="tb-admin-approve-btn px-3 py-1.5 rounded-lg ${btnCls} text-white text-[11px] font-bold cursor-pointer"
+                      data-req-id="${escapeHtml(d.id)}"
+                      data-uid="${escapeHtml(r.uid)}"
+                      data-email="${escapeHtml(r.email || '')}"
+                      data-plan="${isAnnual ? 'annual' : 'monthly'}">${btnLabel}</button>
+                    <button type="button" class="tb-admin-reject-btn px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold cursor-pointer"
+                      data-req-id="${escapeHtml(d.id)}">Reject</button>
+                  </div>
+                </div>`;
+            });
+            listEl.innerHTML = html;
+
+            listEl.querySelectorAll('.tb-admin-approve-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                window.approveSubRequest(btn.dataset.reqId, btn.dataset.uid, btn.dataset.email, btn.dataset.plan);
+              });
+            });
+            listEl.querySelectorAll('.tb-admin-reject-btn').forEach((btn) => {
+              btn.addEventListener('click', () => window.rejectSubRequest(btn.dataset.reqId));
+            });
+          } catch (err) {
+            console.error('Admin load error:', err);
+            listEl.innerHTML = '<p class="text-xs text-rose-500">Requests load nahi ho paayi. Firestore Rules check karein.</p>';
+          }
+        };
+
+        window.approveSubRequest = async function (reqId, uid, email, planType) {
+          if (!isOwnerUser(auth.currentUser)) return;
+          const days = planType === 'annual' ? 365 : 30;
+          let baseTime = Date.now();
+
+          try {
+            const existingSnap = await getDoc(doc(db, 'subscriptions', uid));
+            if (existingSnap.exists()) {
+              const oldData = existingSnap.data();
+              if (oldData.active && oldData.expiresAt) {
+                const oldExpiry = new Date(oldData.expiresAt).getTime();
+                if (oldExpiry > baseTime) baseTime = oldExpiry;
+              }
+            }
+            const expiresAt = new Date(baseTime + days * 24 * 60 * 60 * 1000).toISOString();
+
+            await setDoc(doc(db, 'subscriptions', uid), {
+              email,
+              plan: planType,
+              active: true,
+              activatedAt: new Date().toISOString(),
+              expiresAt
+            });
+            await updateDoc(doc(db, 'payment_requests', reqId), { status: 'approved' });
+            if (typeof showToast === 'function') showToast(`${email} ke plan mein +${days} din add ho gaye!`, 'success');
+            window.loadAdminRequests();
+          } catch (err) {
+            console.error('Approve error:', err);
+            if (typeof showToast === 'function') showToast('Activation failed. Check Firestore rules.', 'error');
+          }
+        };
+
+        window.rejectSubRequest = async function (reqId) {
+          if (!isOwnerUser(auth.currentUser)) return;
+          try {
+            await deleteDoc(doc(db, 'payment_requests', reqId));
+            if (typeof showToast === 'function') showToast('Request rejected!', 'info');
+            window.loadAdminRequests();
+          } catch (err) {
+            console.error('Reject error:', err);
+          }
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+          subState.user = user;
+          subState.isOwner = false;
+          subState.isPro = false;
+          subState.plan = 'free';
+          subState.expiresAt = null;
+
+          if (!user) {
+            renderMasterPlanUI();
+            return;
+          }
+
+          if (isOwnerUser(user)) {
+            subState.isOwner = true;
+            subState.isPro = true;
+            subState.plan = 'owner';
+          } else {
+            try {
+              const subSnap = await getDoc(doc(db, 'subscriptions', user.uid));
+              if (subSnap.exists()) {
+                const s = subSnap.data();
+                if (s.active && s.expiresAt && new Date(s.expiresAt) > new Date()) {
+                  subState.isPro = true;
+                  subState.plan = s.plan || 'pro';
+                  subState.expiresAt = s.expiresAt;
+                }
+              }
+            } catch (err) {
+              console.error('Subscription check error:', err);
+            }
+          }
+
+          renderMasterPlanUI();
+          setTimeout(renderMasterPlanUI, 450);
+          setTimeout(renderMasterPlanUI, 1200);
+
+          if (window.__tbPendingPlan) {
+            const chosen = window.__tbPendingPlan;
+            window.__tbPendingPlan = null;
+            setTimeout(() => {
+              window.selectSubPlan(chosen);
+              window.openSubModal('Apna selected Offer plan activate karne ke liye payment karein!');
+            }, 600);
+          }
+        });
+      }, 200);
+
+      // -----------------------------------------------------------------------
+      // 7. THROTTLED OBSERVER & SAFE BOOTSTRAP
+      // -----------------------------------------------------------------------
+      let syncScheduled = false;
+      function scheduleSync() {
+        if (syncScheduled) return;
+        syncScheduled = true;
+        requestAnimationFrame(() => {
+          syncScheduled = false;
+          installGlobalSubFunctions();
+          enhanceMasterUTRForm();
+          hookTradeLimits();
+          syncAllPricesOnPage();
+        });
       }
-    }, true);
 
-    // Throttled Observer (0% lag on charts / candlestick background)
-    let syncScheduled = false;
-    function scheduleSync() {
-      if (syncScheduled) return;
-      syncScheduled = true;
-      requestAnimationFrame(() => {
-        syncScheduled = false;
-        wrapGlobalSubFunctions();
-        enhanceMasterUTRForm();
-        syncAllPricesOnPage();
-      });
-    }
+      const observer = new MutationObserver(scheduleSync);
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
-    const observer = new MutationObserver(scheduleSync);
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-
-    // Initial startup poll (module load order safe)
-    scheduleSync();
-    let ticks = 0;
-    const bootTimer = setInterval(() => {
-      ticks++;
       scheduleSync();
-      if (ticks >= 30) clearInterval(bootTimer);
-    }, 300);
+      let bootTicks = 0;
+      const bootTimer = setInterval(() => {
+        bootTicks++;
+        scheduleSync();
+        if (bootTicks >= 30) clearInterval(bootTimer);
+      }, 300);
+    }
   </script>
 </body>
 </html>
