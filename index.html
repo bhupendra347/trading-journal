@@ -7534,37 +7534,52 @@
             </div>
           `;
         }
-
-        if (tabId === "refund") {
+if (tabId === "refund") {
           return `
-            <div class="space-y-2 text-slate-700 dark:text-slate-300">
+            <div class="space-y-3 text-slate-700 dark:text-slate-300">
               <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
-              <p>At <strong>${brandEsc}</strong>, we aim to keep every billing and subscription experience fair, clear, and transparent.</p>
 
-              <h4 class="text-slate-900 dark:text-white">1. Free Trial Before You Pay</h4>
-              <p>Every new user receives <strong>${FREE} free trades</strong> to fully explore the platform before purchasing any paid Pro plan.</p>
-
-              <h4 class="text-slate-900 dark:text-white">2. Cancellation Policy</h4>
-              <p>All paid plans are <strong>one-time prepaid subscriptions</strong> (30 days Monthly or 365 days Annual) with <strong>no auto-renewal or automatic debit</strong>. You may request account cancellation at any time by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a>.</p>
-
-              <h4 class="text-slate-900 dark:text-white">3. Refund Eligibility</h4>
-              <ul>
-                <li><strong>Duplicate / Accidental Double Payment:</strong> Charged more than once for the same plan.</li>
-                <li><strong>Payment Captured, Plan Not Activated:</strong> Not activated within <strong>24 hours</strong> of reporting valid payment proof.</li>
-                <li><strong>Unresolved Technical Issue:</strong> Core journaling features unavailable and unresolved within <strong>72 hours</strong> of reporting.</li>
-                <li><strong>7-Day First-Time Purchase Guarantee:</strong> First-time Pro buyers may request a refund within <strong>7 calendar days</strong> of purchase.</li>
-              </ul>
-
-              <h4 class="text-slate-900 dark:text-white">4. Refund Processing Timeline</h4>
-              <div class="tb-pol-card bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200">
-                <p>Approved refunds are <strong>processed within 5–7 business days</strong> directly back to your <strong>original payment method</strong> (UPI / Bank Account / Card).</p>
+              <div class="tb-pol-card bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200">
+                <p class="font-extrabold">Strict No Refund Policy — All Payments Are Final</p>
+                <p class="mt-1">As <strong>${brandEsc}</strong> provides instant access to digital software tools, analytics, and personal journaling features, <strong>all subscription payments (Monthly ₹${M} / Annual ₹${A}) are final and non-refundable</strong>. Once purchased, a plan cannot be refunded or transferred to another account.</p>
               </div>
 
-              <h4 class="text-slate-900 dark:text-white">5. How to Request a Refund</h4>
-              <p>Email <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> with subject <strong>"Refund Request — ${brandEsc}"</strong> including your registered email, plan (Monthly ₹${M} / Annual ₹${A}), Payment ID or 12-digit UTR, and reason.</p>
+              <h4 class="text-slate-900 dark:text-white">1. Try Before You Pay (${FREE} Free Trades)</h4>
+              <p>Every new user receives <strong>${FREE} free trades</strong> to fully test the Dashboard, Charts, P&amp;L Calendar, Mindset Tracker, and Risk Calculator before buying any paid Pro plan. Please evaluate the platform carefully before making a payment.</p>
+
+              <h4 class="text-slate-900 dark:text-white">2. Cancellation Policy (No Auto-Renewal)</h4>
+              <ul>
+                <li>All paid plans on <strong>${brandEsc}</strong> are <strong>one-time prepaid subscriptions</strong> (30 days Monthly or 365 days Annual) with <strong>no auto-renewal or automatic debit</strong>.</li>
+                <li>Once activated, your Pro access continues automatically until the end of your current validity period, after which your account returns to the Free plan (no further charges will be deducted).</li>
+                <li>You may request early account cancellation or deletion at any time by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a>; however, <strong>no partial or prorated refund</strong> will be issued for remaining unused days.</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">3. Non-Refundable Situations</h4>
+              <p>No refunds will be issued for:</p>
+              <ul>
+                <li>Change of mind, lack of usage, or decision to stop trading / using the platform.</li>
+                <li>Accidental plan purchase after Pro access has been activated.</li>
+                <li>Unused remaining days when cancelling early, switching plans, or deleting your account.</li>
+                <li>Issues caused by the user's own device, browser, ad-blocker, or internet connection.</li>
+                <li>Trading losses (remember: ${brandEsc} is only a personal journal tool, not advisory).</li>
+              </ul>
+
+              <h4 class="text-slate-900 dark:text-white">4. Only Limited Technical Exceptions</h4>
+              <p>A refund is considered <strong>only</strong> in these two verifiable payment-gateway errors:</p>
+              <ul>
+                <li><strong>Duplicate / Double Debit:</strong> You were charged more than once for the same plan period due to a Razorpay/bank processing error (only the extra duplicate charge is refunded).</li>
+                <li><strong>Payment Captured, Access Not Activated:</strong> Your payment succeeded on Razorpay, but Pro access was not activated within <strong>24 hours</strong> of contacting support.</li>
+              </ul>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Any approved technical-error refund is processed within <strong>5–7 business days</strong> back to your original payment method. Nothing in this policy limits mandatory rights under applicable Indian law.</p>
+
+              <h4 class="text-slate-900 dark:text-white">5. Support &amp; Dispute Prevention</h4>
+              <p>If you face a double charge or activation delay, please email <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> within <strong>7 days</strong> with your registered email and <strong>Razorpay Payment ID (<code>pay_...</code>)</strong> before raising a bank chargeback so we can resolve it promptly.</p>
             </div>
           `;
         }
+        
+         
+        
 
         return `
           <div class="space-y-2 text-slate-700 dark:text-slate-300">
