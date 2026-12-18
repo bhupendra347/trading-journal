@@ -7318,7 +7318,7 @@
         if (tabId === "contact") {
           return `
             <div class="space-y-4 text-slate-700 dark:text-slate-300">
-              <p>Have a question about your account, Pro plan, billing, or payment issue? Send us a message using the form below or reach our official support desk.</p>
+              <p>Have a question about your account, Pro plan, billing, or payment issue? reach our official support desk using the email below.</p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
@@ -7365,24 +7365,7 @@
                 </a>
               ` : ""}
 
-              <!-- Built-in Contact Message Form -->
-              <form id="tb-contact-form" class="tb-pol-card bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 space-y-2.5">
-                <p class="text-xs font-extrabold text-slate-900 dark:text-white">Send a Quick Support Message</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input type="text" id="tb-cf-subject" required placeholder="Subject (e.g. Plan / upgrade / Help)"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-                  <input type="email" id="tb-cf-email" required placeholder="Your Registered Account Email"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-                </div>
-                <textarea id="tb-cf-msg" rows="3" required placeholder="Write your message or payment reference ID here..."
-                  class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"></textarea>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span id="tb-cf-status" class="text-[11px] text-slate-500 dark:text-slate-400">Opens your email app addressed to ${emailEsc}.</span>
-                  <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition">
-                    Send Message &rarr;
-                  </button>
-                </div>
-              </form>
+             
 
               <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60">
                 <p class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">Grievance &amp; Billing Support Desk</p>
@@ -7665,19 +7648,7 @@ if (tabId === "refund") {
             if (typeof window.openAuthModal === "function") window.openAuthModal("signup");
           }
         });
-        contentEl?.addEventListener("submit", (e) => {
-          if (e.target && e.target.id === "tb-contact-form") {
-            e.preventDefault();
-            const subj = document.getElementById("tb-cf-subject")?.value.trim() || "Support Query";
-            const fromEmail = document.getElementById("tb-cf-email")?.value.trim() || "";
-            const msg = document.getElementById("tb-cf-msg")?.value.trim() || "";
-            const body = `Account Email: ${fromEmail}\n\n${msg}`;
-            const mailUrl = `mailto:${P.EMAIL}?subject=${encodeURIComponent(`[${P.BRAND_NAME}] ${subj}`)}&body=${encodeURIComponent(body)}`;
-            window.location.href = mailUrl;
-            const status = document.getElementById("tb-cf-status");
-            if (status) status.textContent = "Email draft ready! Apne email app se Send daba dein.";
-          }
-        });
+        
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) closePolicyModal();
