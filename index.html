@@ -8126,5 +8126,349 @@ if (tabId === "refund") {
       setTimeout(mountRazorpayBox, 300);
     }
   </script>
+<!-- ==================== OWNER ADMIN PANEL: FREE GIFT PRO & CANCEL ONLY ==================== -->
+  <script type="module">
+    import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    if (!window.__tbOwnerGiftPanelLoaded) {
+      window.__tbOwnerGiftPanelLoaded = true;
+
+      const GIFT_WORKER_URL = "https://tradebook-razorpay.singhbhupendra8236.workers.dev";
+      const OWNER_EMAIL = "singhbhupendra8236@gmail.com";
+      let selectedDuration = "30d";
+      let pendingCancelUid = null;
+
+      function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      function toast(msg, type = "info") {
+        if (typeof window.showToast === "function") window.showToast(msg, type);
+      }
+
+      function getVerifiedOwner() {
+        if (getApps().length === 0) return null;
+        const user = getAuth(getApp()).currentUser;
+        if (!user || (user.email || "").toLowerCase() !== OWNER_EMAIL) return null;
+        return user;
+      }
+
+      function setGiftStatus(msg, tone = "muted") {
+        const el = document.getElementById("tb-gift-status");
+        if (!el) return;
+        const cls = {
+          ok: "text-emerald-600 dark:text-emerald-400",
+          err: "text-rose-600 dark:text-rose-400",
+          info: "text-indigo-600 dark:text-indigo-400",
+          muted: "text-slate-500 dark:text-slate-400"
+        }[tone] || "text-slate-500 dark:text-slate-400";
+        el.textContent = msg;
+        el.className = `text-[11px] font-semibold ${cls}`;
+        el.classList.toggle("hidden", !msg);
+      }
+
+      function updateDurationButtons() {
+        document.querySelectorAll("[data-tb-gift-dur]").forEach((btn) => {
+          const isAct = btn.getAttribute("data-tb-gift-dur") === selectedDuration;
+          btn.className = isAct
+            ? "py-2 px-2 rounded-xl text-[11px] font-extrabold bg-indigo-600 text-white border border-indigo-600 shadow-sm cursor-pointer transition"
+            : "py-2 px-2 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer transition";
+        });
+      }
+
+      function formatExpiry(plan, iso) {
+        if (plan === "lifetime" || String(iso).startsWith("2099")) return "Lifetime (2099)";
+        if (!iso) return "—";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function planLabel(plan) {
+        if (plan === "lifetime") return "Lifetime";
+        if (plan === "annual") return "365 Days";
+        return "30 Days";
+      }
+
+      async function callGiftApi(path, options = {}) {
+        const owner = getVerifiedOwner();
+        if (!owner) throw new Error("Pehle apne Owner account se login karein.");
+        const idToken = await owner.getIdToken();
+        const res = await fetch(`${GIFT_WORKER_URL}${path}`, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`,
+            ...(options.headers || {})
+          }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data?.error || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      function renderGiftRows(gifts) {
+        const listEl = document.getElementById("tb-gift-list");
+        const countEl = document.getElementById("tb-gift-count");
+        if (!listEl) return;
+
+        const list = Array.isArray(gifts) ? gifts : [];
+        const activeCount = list.filter((g) => g.status === "active").length;
+        if (countEl) countEl.textContent = activeCount > 0 ? `${activeCount} Active` : "0 Active";
+
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="p-5 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs text-slate-400">Abhi kisi dost ko Gift Pro nahi diya gaya hai.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = list.map((g) => {
+          const isConfirming = pendingCancelUid === g.uid;
+          const badge = g.status === "active"
+            ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Active</span>`
+            : g.status === "expired"
+              ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">Expired</span>`
+              : `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300">Cancelled</span>`;
+
+          let actionHtml = "";
+          if (g.status === "active") {
+            actionHtml = isConfirming
+              ? `<div class="flex items-center gap-1.5 shrink-0">
+                   <button type="button" data-tb-cancel-confirm="${esc(g.uid)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer transition">Yes, Cancel</button>
+                   <button type="button" data-tb-cancel-abort="1" class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer transition">No</button>
+                 </div>`
+              : `<button type="button" data-tb-cancel-ask="${esc(g.uid)}" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold shrink-0 cursor-pointer transition">Cancel Pro</button>`;
+          } else {
+            actionHtml = `<button type="button" data-tb-refill-email="${esc(g.email)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold shrink-0 cursor-pointer transition">Re-Gift</button>`;
+          }
+
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <p class="text-xs font-extrabold text-slate-900 dark:text-white break-all">${esc(g.email)}</p>
+                  ${badge}
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                  Plan: <strong class="text-slate-700 dark:text-slate-200">${esc(planLabel(g.plan))}</strong> · Valid till: <strong>${esc(formatExpiry(g.plan, g.expiresAt))}</strong>
+                </p>
+              </div>
+              ${actionHtml}
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-tb-cancel-ask]").forEach((btn) => {
+          btn.onclick = () => {
+            pendingCancelUid = btn.getAttribute("data-tb-cancel-ask");
+            renderGiftRows(list);
+          };
+        });
+        listEl.querySelectorAll("[data-tb-cancel-abort]").forEach((btn) => {
+          btn.onclick = () => {
+            pendingCancelUid = null;
+            renderGiftRows(list);
+          };
+        });
+        listEl.querySelectorAll("[data-tb-cancel-confirm]").forEach((btn) => {
+          btn.onclick = async () => {
+            const uid = btn.getAttribute("data-tb-cancel-confirm");
+            btn.disabled = true;
+            btn.textContent = "Cancelling...";
+            try {
+              const out = await callGiftApi("/admin/gift-cancel", {
+                method: "POST",
+                body: JSON.stringify({ uid })
+              });
+              pendingCancelUid = null;
+              setGiftStatus(`✓ ${out.email} ka Gift Pro band ho gaya (refresh par Free plan dikhega).`, "ok");
+              toast("Dost ka Pro cancel ho gaya!", "info");
+              await loadGiftedFriends();
+            } catch (err) {
+              setGiftStatus(`❌ ${err.message}`, "err");
+              toast(err.message, "error");
+              btn.disabled = false;
+              btn.textContent = "Yes, Cancel";
+            }
+          };
+        });
+        listEl.querySelectorAll("[data-tb-refill-email]").forEach((btn) => {
+          btn.onclick = () => {
+            const emailInput = document.getElementById("tb-gift-email");
+            if (emailInput) {
+              emailInput.value = btn.getAttribute("data-tb-refill-email") || "";
+              emailInput.focus();
+            }
+          };
+        });
+      }
+
+      async function loadGiftedFriends() {
+        const listEl = document.getElementById("tb-gift-list");
+        if (!listEl || !getVerifiedOwner()) return;
+        listEl.innerHTML = `<p class="text-xs text-slate-400">Loading gifted friends...</p>`;
+        try {
+          const data = await callGiftApi("/admin/gift-list", { method: "GET" });
+          renderGiftRows(data.gifts);
+        } catch (err) {
+          listEl.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-700 dark:text-rose-300">Load nahi hua: ${esc(err.message)}</div>`;
+        }
+      }
+
+      function mountGiftAdminPanel() {
+        const modal = document.getElementById("sub-admin-modal");
+        if (!modal) return;
+
+        // Heading aur subtitle update karein
+        const titleEl = modal.querySelector("h3");
+        const subEl = modal.querySelector("h3 + p");
+        if (titleEl && titleEl.textContent !== "Owner Admin Panel — Gift Pro") {
+          titleEl.textContent = "Owner Admin Panel — Gift Pro";
+        }
+        if (subEl && subEl.textContent !== "Dost ko free Pro dein ya kabhi bhi cancel karein") {
+          subEl.textContent = "Dost ko free Pro dein ya kabhi bhi cancel karein";
+        }
+
+        // Settings button ka label bhi clean kar dein
+        const settingsBtn = document.getElementById("tb-settings-admin-btn");
+        if (settingsBtn && settingsBtn.textContent.includes("Approve")) {
+          settingsBtn.textContent = "★ Open Owner Admin Panel (Gift Pro)";
+        }
+
+        const body = modal.querySelector(".overflow-y-auto");
+        if (!body || document.getElementById("tb-gift-panel")) return;
+
+        body.setAttribute("data-tb-skip", "1");
+        body.innerHTML = `
+          <div id="tb-gift-panel" data-tb-skip="1" class="space-y-5">
+            <!-- Gift Free Pro Form -->
+            <form id="tb-gift-form" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🎁 Gift Free Pro Plan</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dost ka registered Email dalein (₹0 charge — bina payment ke activate hoga).</p>
+              </div>
+
+              <input type="email" id="tb-gift-email" required autocomplete="off"
+                placeholder="dostkaemail@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-tb-gift-dur="30d">30 Days</button>
+                <button type="button" data-tb-gift-dur="365d">365 Days</button>
+                <button type="button" data-tb-gift-dur="lifetime">Lifetime</button>
+              </div>
+
+              <button type="submit" id="tb-gift-submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition">
+                🎁 Give Free Pro Gift
+              </button>
+
+              <p id="tb-gift-status" class="hidden text-[11px] font-semibold"></p>
+            </form>
+
+            <!-- Active Gifted Friends List (Zero Sales) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Gifted Friends</h4>
+                  <span id="tb-gift-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">0 Active</span>
+                </div>
+                <button type="button" id="tb-gift-refresh-btn" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Refresh</button>
+              </div>
+
+              <div id="tb-gift-list" class="space-y-2.5">
+                <p class="text-xs text-slate-400">Loading gifted friends...</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        updateDurationButtons();
+
+        document.querySelectorAll("[data-tb-gift-dur]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedDuration = btn.getAttribute("data-tb-gift-dur") || "30d";
+            updateDurationButtons();
+          });
+        });
+
+        document.getElementById("tb-gift-refresh-btn")?.addEventListener("click", () => {
+          pendingCancelUid = null;
+          loadGiftedFriends();
+        });
+
+        document.getElementById("tb-gift-form")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById("tb-gift-email");
+          const submitBtn = document.getElementById("tb-gift-submit");
+          const email = (emailInput?.value || "").trim().toLowerCase();
+          if (!email) return;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Activating Free Pro...";
+          setGiftStatus("Account check ho raha hai...", "info");
+
+          try {
+            const out = await callGiftApi("/admin/gift-grant", {
+              method: "POST",
+              body: JSON.stringify({ email, duration: selectedDuration })
+            });
+            emailInput.value = "";
+            setGiftStatus(
+              `✓ ${out.email} ko ${planLabel(out.plan)} Pro gift mil gaya! (Valid till: ${formatExpiry(out.plan, out.expiresAt)}) — Dost ko refresh karne bolein.`,
+              "ok"
+            );
+            toast("Free Pro Gift activated!", "success");
+            await loadGiftedFriends();
+          } catch (err) {
+            setGiftStatus(`❌ ${err.message}`, "err");
+            toast(err.message, "error");
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "🎁 Give Free Pro Gift";
+          }
+        });
+      }
+
+      // Purane Pending Requests loader ko override karein taaki Gift UI overwrite na ho
+      function hookOwnerModal() {
+        if (typeof window.loadAdminRequests === "function" && !window.loadAdminRequests.__tbGiftOverride) {
+          const overrideLoad = async function () {
+            mountGiftAdminPanel();
+            await loadGiftedFriends();
+          };
+          overrideLoad.__tbGiftOverride = true;
+          window.loadAdminRequests = overrideLoad;
+        }
+
+        if (typeof window.openAdminModal === "function" && !window.openAdminModal.__tbGiftWrapped) {
+          const origOpen = window.openAdminModal;
+          const wrappedOpen = function () {
+            origOpen();
+            mountGiftAdminPanel();
+            setGiftStatus("");
+            pendingCancelUid = null;
+            loadGiftedFriends();
+          };
+          wrappedOpen.__tbGiftWrapped = true;
+          window.openAdminModal = wrappedOpen;
+        }
+      }
+
+      const obs = new MutationObserver(() => {
+        hookOwnerModal();
+        mountGiftAdminPanel();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => {
+        hookOwnerModal();
+        mountGiftAdminPanel();
+      }, 300);
+    }
+  </script>
 </body>
 </html>
