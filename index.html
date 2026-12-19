@@ -8222,7 +8222,7 @@ if (tabId === "refund") {
         if (countEl) countEl.textContent = activeCount > 0 ? `${activeCount} Active` : "0 Active";
 
         if (list.length === 0) {
-          listEl.innerHTML = `<div class="p-5 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs text-slate-400">Abhi kisi dost ko Gift Pro nahi diya gaya hai.</div>`;
+          listEl.innerHTML = `<div class="p-5 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs text-slate-400">Abhi kisi ko Gift Pro nahi diya gaya hai.</div>`;
           return;
         }
 
@@ -8286,7 +8286,7 @@ if (tabId === "refund") {
               });
               pendingCancelUid = null;
               setGiftStatus(`✓ ${out.email} ka Gift Pro band ho gaya (refresh par Free plan dikhega).`, "ok");
-              toast("Dost ka Pro cancel ho gaya!", "info");
+              toast("Pro cancel ho gaya!", "info");
               await loadGiftedFriends();
             } catch (err) {
               setGiftStatus(`❌ ${err.message}`, "err");
@@ -8329,8 +8329,8 @@ if (tabId === "refund") {
         if (titleEl && titleEl.textContent !== "Owner Admin Panel — Gift Pro") {
           titleEl.textContent = "Owner Admin Panel — Gift Pro";
         }
-        if (subEl && subEl.textContent !== "Dost ko free Pro dein ya kabhi bhi cancel karein") {
-          subEl.textContent = "Dost ko free Pro dein ya kabhi bhi cancel karein";
+        if (subEl && subEl.textContent !== "Free Pro plan cancel at anytime") {
+          subEl.textContent = "Free Pro plan cancel at anytime";
         }
 
         // Settings button ka label bhi clean kar dein
@@ -8349,11 +8349,11 @@ if (tabId === "refund") {
             <form id="tb-gift-form" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
               <div>
                 <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🎁 Gift Free Pro Plan</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dost ka registered Email dalein (₹0 charge — bina payment ke activate hoga).</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Enter email here if you want to give a pro plan to anyone.</p>
               </div>
 
               <input type="email" id="tb-gift-email" required autocomplete="off"
-                placeholder="dostkaemail@gmail.com"
+                placeholder="xyz123@gmail.com"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
 
               <div class="grid grid-cols-3 gap-2">
@@ -8419,7 +8419,7 @@ if (tabId === "refund") {
             });
             emailInput.value = "";
             setGiftStatus(
-              `✓ ${out.email} ko ${planLabel(out.plan)} Pro gift mil gaya! (Valid till: ${formatExpiry(out.plan, out.expiresAt)}) — Dost ko refresh karne bolein.`,
+              `✓ ${out.email} ko ${planLabel(out.plan)} Pro gift mil gaya! (Valid till: ${formatExpiry(out.plan, out.expiresAt)}) — refresh karne bolein.`,
               "ok"
             );
             toast("Free Pro Gift activated!", "success");
