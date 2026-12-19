@@ -7851,7 +7851,7 @@ if (tabId === "refund") {
         const btn = document.getElementById("tb-razorpay-btn");
         if (!btn || btn.dataset.busy === "1") return;
         const { amount, label } = getCurrentPlanAndPrice();
-        const nextHtml = `Pay ₹${amount} Instantly with Razorpay <span style="opacity:.85;font-weight:600;">(${label})</span>`;
+        const nextHtml = `Pay ₹${amount} Instantly with Razorpay <span style="opacity:.85;font-weight:600;">${label}</span>`;
         if (btn.dataset.tbLabel !== nextHtml) {
           btn.dataset.tbLabel = nextHtml;
           btn.innerHTML = nextHtml;
