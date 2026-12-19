@@ -3978,7 +3978,7 @@
             e.preventDefault();
             e.stopPropagation();
             if (typeof window.openSubModal === 'function') {
-              window.openSubModal('Aapka Pro plan active hai — neeche se extend ya Annual (₹798) mein upgrade karein!');
+              window.openSubModal('Your Pro plan is active. Extend your validity or upgrade to the Annual plan (₹798) click below');
             }
           };
         }
@@ -6537,7 +6537,7 @@
                 </div>`;
               document.getElementById('tb-settings-extend-btn').onclick = () => {
                 if (typeof closeSettingsModal === 'function') closeSettingsModal();
-                window.openSubModal(`Apna Pro plan extend ya Annual (₹${A}) mein upgrade karein!`);
+                window.openSubModal(`Apna Pro plan extend ya Annual (₹${A}) per upgrade karein.`);
               };
             } else {
               box.innerHTML = `
