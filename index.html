@@ -6,6 +6,7 @@
   <link rel="icon" type="image/png" sizes="144x144" href="https://tradebookpro.in/favicon.png" />
   <link rel="shortcut icon" type="image/png" href="https://tradebookpro.in/favicon.png" />
   <link rel="apple-touch-icon" sizes="144x144" href="https://tradebookpro.in/favicon.png" />
+ <meta property="og:site_name" content="TradeBook Pro" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -96,7 +97,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">TradeBook</h1>
+            <h1 class="text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">TradeBook Pro</h1>
             <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Smart Trading Journal</p>
           </div>
         </div>
@@ -3079,51 +3080,6 @@
           </div>
         </div>
 
-        <!-- Step 1: QR Code + UPI Payment Box -->
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-          <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
-            Step 1: Scan QR ya UPI se Pay Karein (<span id="sub-selected-price" class="text-indigo-600 dark:text-indigo-400">₹798 — Annual</span>)
-          </p>
-
-          <div class="flex flex-col sm:flex-row items-center gap-3.5">
-            <!-- White-padded QR Box (works cleanly in Dark Mode too) -->
-            <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 flex flex-col items-center">
-              <div id="sub-qr-code" class="w-[136px] h-[136px] flex items-center justify-center"></div>
-              <span class="text-[10px] font-bold text-slate-500 mt-1">GPay · PhonePe · Paytm</span>
-            </div>
-
-            <!-- UPI ID + Action Button -->
-            <div class="flex-1 w-full space-y-2.5">
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                <div class="text-xs min-w-0">
-                  <span class="text-slate-400 block text-[11px]">UPI ID:</span>
-                  <strong id="sub-upi-text" class="font-mono text-slate-900 dark:text-white select-all break-all">singhbhupendra8236-1@okhdfcbank</strong>
-                </div>
-                <button type="button" id="sub-copy-upi-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold shrink-0 transition">Copy</button>
-              </div>
-
-              <a id="sub-pay-btn" href="#" class="block w-full text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                Scan QR with Phone to Pay ₹798
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Submit UTR / Transaction ID -->
-        <form id="sub-utr-form" class="space-y-2">
-          <label for="sub-utr-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-            Step 2: Payment ke baad UTR / Transaction ID dalein
-          </label>
-          <div class="flex gap-2">
-            <input type="text" id="sub-utr-input" required minlength="6" placeholder="e.g. 412345678901" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-            <button type="submit" id="sub-utr-submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">
-              Submit ID
-            </button>
-          </div>
-          <p id="sub-utr-status" class="text-[11px] text-slate-500 dark:text-slate-400">
-            Submit karne ke baad aapka Pro plan verify hote hi activate ho jayega.
-          </p>
-        </form>
       </div>
     </div>
   </div>
@@ -3169,7 +3125,7 @@
       FREE_TRADE_LIMIT: 60,
       MONTHLY_PRICE: 99,
       ANNUAL_PRICE: 798,
-      UPI_ID: "singhbhupendra8236-1@okhdfcbank",
+      UPI_ID: "",
       PAYEE_NAME: "TradeBook Pro",
       MONTHLY_PAY_LINK: "",
       ANNUAL_PAY_LINK: ""
@@ -3563,7 +3519,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
             </svg>
           </div>
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">TradeBook <span class="text-indigo-600 dark:text-indigo-400">Pro</span></span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">TradeBook Pro<span class="text-indigo-600 dark:text-indigo-400">Pro</span></span>
         </a>
 
         <!-- Desktop 3 Tabs in Header -->
@@ -3604,7 +3560,7 @@
 
         <!-- Website Name in Big Bold Letters -->
         <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
-          TRADEBOOK <span class="bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">PRO</span>
+          TRADEBOOK Pro<span class="bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">PRO</span>
         </h1>
 
         <p class="text-lg sm:text-xl font-bold text-slate-700 dark:text-slate-200">
@@ -5725,7 +5681,7 @@
 
         // 3. Hero Section ko dhoondh kar Glow + Grid Background, Trust Strip, aur Left/Right Cards lagayein
         const heroHeading = Array.from(landing.querySelectorAll('h1, h2')).find(el =>
-          (el.textContent || '').toUpperCase().includes('TRADEBOOK')
+          (el.textContent || '').toUpperCase().includes('TRADEBOOK PRO')
         );
 
         if (heroHeading) {
@@ -6014,7 +5970,7 @@
 
         FREE_TRADE_LIMIT: 60,
         ADMIN_EMAIL: "singhbhupendra8236@gmail.com",
-        UPI_ID: "singhbhupendra8236-1@okhdfcbank",
+        UPI_ID: "",
         PAYEE_NAME: "TradeBook Pro",
         MONTHLY_PAY_LINK: "",     // Optional Razorpay Monthly link
         ANNUAL_PAY_LINK: ""       // Optional Razorpay Annual link
