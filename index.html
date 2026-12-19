@@ -7815,23 +7815,7 @@ if (tabId === "refund") {
           });
         }
 
-        const mainEl = document.querySelector("main");
-        if (mainEl && !mainEl.closest("#tb-landing-page") && !document.getElementById("tb-app-mini-footer")) {
-          mainEl.insertAdjacentHTML("beforeend", `
-            <div id="tb-app-mini-footer" data-tb-skip="1"
-              class="mt-8 pt-4 pb-6 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
-              <span>&copy; ${year} ${esc(P.BRAND_NAME)}</span>
-              <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-                <a href="#about-us" data-tb-open-pol="about" class="hover:text-indigo-500 transition">About</a>
-                <a href="#pricing" data-tb-open-pol="pricing" class="hover:text-indigo-500 transition">Pricing</a>
-                <a href="#terms" data-tb-open-pol="terms" class="hover:text-indigo-500 transition">Terms</a>
-                <a href="#privacy-policy" data-tb-open-pol="privacy" class="hover:text-indigo-500 transition">Privacy</a>
-                <a href="#refund-policy" data-tb-open-pol="refund" class="hover:text-indigo-500 transition">Refunds</a>
-                <a href="#contact-us" data-tb-open-pol="contact" class="hover:text-indigo-500 transition">Contact</a>
-              </div>
-            </div>
-          `);
-        }
+        
       }
 
       document.addEventListener("click", (e) => {
