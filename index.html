@@ -8410,5 +8410,535 @@ if (tabId === "refund") {
       }, 300);
     }
   </script>
+ <!-- ==================== PRO FINTECH UI POLISH (5 FIXES) ==================== -->
+  <style>
+    /* 1. Clean tabular alignment for all rupee / metric numbers */
+    .tbp-tabular,
+    .tbp-card,
+    .tbp-card table,
+    .tbp-header {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Calm midnight-navy dark theme (Light mode stays completely untouched) */
+    html.dark body,
+    body.dark,
+    [data-theme="dark"] body {
+      background-color: #090e1a !important;
+    }
+
+    html.dark .tbp-card,
+    body.dark .tbp-card,
+    [data-theme="dark"] .tbp-card {
+      background-color: rgba(15, 23, 42, 0.88) !important;
+      background-image: none !important;
+      border: 1px solid rgba(148, 163, 184, 0.12) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    html.dark .tbp-header,
+    body.dark .tbp-header,
+    [data-theme="dark"] .tbp-header {
+      background-color: rgba(9, 14, 26, 0.88) !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+      backdrop-filter: blur(12px);
+    }
+
+    /* 3. Single-line Desktop / Laptop Top Navbar (Zero 2-line wrapping) */
+    .tbp-nowrap {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
+    @media (min-width: 768px) {
+      .tbp-header .tbp-nav-group {
+        display: inline-flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 3px !important;
+        flex-shrink: 1 !important;
+      }
+
+      .tbp-header .tbp-nav-group button,
+      .tbp-header .tbp-nav-group a {
+        white-space: nowrap !important;
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+      }
+
+      .tbp-header .tbp-primary-cta {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 7px 13px !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        background-image: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28) !important;
+      }
+
+      .tbp-header .tbp-pro-pill {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+        font-size: 12px !important;
+      }
+
+      /* Compact email chip so navbar breathes cleanly */
+      .tbp-header .tbp-email-pill {
+        max-width: 126px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1279px) {
+      .tbp-header .tbp-nav-group button,
+      .tbp-header .tbp-nav-group a {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 12px !important;
+      }
+
+      .tbp-header .tbp-primary-cta {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+
+      .tbp-header .tbp-email-pill {
+        max-width: 88px !important;
+      }
+    }
+
+    /* 4. Quiet down the competing "Current Week" button inside Weekly P&L */
+    .tbp-quiet-btn {
+      background-image: none !important;
+      background-color: #f1f5f9 !important;
+      color: #1e293b !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      white-space: nowrap !important;
+    }
+
+    .tbp-quiet-btn:hover {
+      background-color: #e2e8f0 !important;
+    }
+
+    html.dark .tbp-quiet-btn,
+    body.dark .tbp-quiet-btn,
+    [data-theme="dark"] .tbp-quiet-btn {
+      background-image: none !important;
+      background-color: rgba(30, 41, 59, 0.86) !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(148, 163, 184, 0.24) !important;
+      box-shadow: none !important;
+    }
+
+    html.dark .tbp-quiet-btn:hover,
+    body.dark .tbp-quiet-btn:hover,
+    [data-theme="dark"] .tbp-quiet-btn:hover {
+      background-color: rgba(51, 65, 85, 0.92) !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.__tbDesignPolishLoaded) return;
+      window.__tbDesignPolishLoaded = true;
+
+      let refreshTimer = null;
+
+      function isDarkMode() {
+        return (
+          document.documentElement.classList.contains("dark") ||
+          document.body.classList.contains("dark") ||
+          document.documentElement.getAttribute("data-theme") === "dark" ||
+          document.body.getAttribute("data-theme") === "dark"
+        );
+      }
+
+      // Convert bright neon green/red/pink Chart.js colors to calm emerald/rose
+      function calmColor(val, alpha) {
+        if (typeof val !== "string") return val;
+        const s = val.trim().toLowerCase();
+        let r, g, b;
+
+        if (s.startsWith("#")) {
+          const hex = s.slice(1);
+          if (hex.length === 3) {
+            r = parseInt(hex[0] + hex[0], 16);
+            g = parseInt(hex[1] + hex[1], 16);
+            b = parseInt(hex[2] + hex[2], 16);
+          } else if (hex.length >= 6) {
+            r = parseInt(hex.slice(0, 2), 16);
+            g = parseInt(hex.slice(2, 4), 16);
+            b = parseInt(hex.slice(4, 6), 16);
+          } else {
+            return val;
+          }
+        } else {
+          const m = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/);
+          if (!m) return val;
+          r = Number(m[1]);
+          g = Number(m[2]);
+          b = Number(m[3]);
+        }
+
+        if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) return val;
+
+        // Bright green family -> refined emerald
+        if (g > r + 40 && g > b + 20) {
+          return "rgba(16, 185, 129, " + alpha + ")";
+        }
+        // Bright red/pink family -> softer coral-rose
+        if (r > g + 45 && r > 175) {
+          return "rgba(244, 63, 94, " + alpha + ")";
+        }
+        return val;
+      }
+
+      function calmColorProp(prop, alpha) {
+        if (typeof prop === "string") return calmColor(prop, alpha);
+        if (Array.isArray(prop)) {
+          return prop.map(function (item) { return calmColor(item, alpha); });
+        }
+        if (typeof prop === "function" && !prop.__tbCalmed) {
+          const wrapped = function () {
+            return calmColor(prop.apply(this, arguments), alpha);
+          };
+          wrapped.__tbCalmed = true;
+          return wrapped;
+        }
+        return prop;
+      }
+
+      // Detect which dashboard card a <canvas> belongs to
+      function getChartCardKind(canvas) {
+        if (!canvas || typeof canvas.closest !== "function") return "other";
+        let cur = canvas.parentElement;
+        for (let i = 0; i < 4 && cur && cur !== document.body; i++) {
+          const txt = (cur.textContent || "").toLowerCase();
+          if (txt.includes("p&l by market")) return "market";
+          if (txt.includes("weekly p&l")) return "weekly";
+          if (txt.includes("p&l by weekday")) return "weekday";
+          cur = cur.parentElement;
+        }
+        return "other";
+      }
+
+      // Apply sleek bar widths, rounded caps, calm colors & subtle dark gridlines
+      function polishChartInstance(chart) {
+        if (!chart || !chart.config || !chart.data || !Array.isArray(chart.data.datasets)) return;
+
+        const kind = getChartCardKind(chart.canvas);
+        const type = chart.config.type;
+
+        chart.data.datasets.forEach(function (ds) {
+          if (!ds || typeof ds !== "object") return;
+          const dsType = ds.type || type;
+
+          if (dsType === "bar") {
+            if (kind === "market") {
+              ds.maxBarThickness = 50;
+              ds.barPercentage = 0.62;
+              ds.categoryPercentage = 0.72;
+            } else if (kind === "weekly") {
+              ds.maxBarThickness = 34;
+              ds.barPercentage = 0.68;
+              ds.categoryPercentage = 0.76;
+            } else {
+              ds.maxBarThickness = 42;
+            }
+            ds.borderRadius = 6;
+            ds.borderWidth = 0;
+            if (ds.backgroundColor !== undefined) {
+              ds.backgroundColor = calmColorProp(ds.backgroundColor, 0.86);
+            }
+            if (ds.hoverBackgroundColor !== undefined) {
+              ds.hoverBackgroundColor = calmColorProp(ds.hoverBackgroundColor, 0.96);
+            }
+          } else if (dsType === "doughnut" || dsType === "pie") {
+            if (ds.backgroundColor !== undefined) {
+              ds.backgroundColor = calmColorProp(ds.backgroundColor, 0.86);
+            }
+            if (ds.hoverBackgroundColor !== undefined) {
+              ds.hoverBackgroundColor = calmColorProp(ds.hoverBackgroundColor, 0.96);
+            }
+          }
+        });
+
+        // Soften y-axis gridlines in dark mode for cleaner TradingView feel
+        const scales = chart.options && chart.options.scales;
+        if (scales && typeof scales === "object" && isDarkMode()) {
+          Object.keys(scales).forEach(function (axisKey) {
+            const axis = scales[axisKey];
+            if (axis && axis.grid && typeof axis.grid === "object") {
+              axis.grid.color = "rgba(148, 163, 184, 0.08)";
+            }
+          });
+        }
+      }
+
+      function hookAndSweepCharts() {
+        const C = window.Chart;
+        if (!C) return;
+
+        // Global defaults for future bar charts
+        try {
+          if (C.defaults && C.defaults.datasets && C.defaults.datasets.bar) {
+            C.defaults.datasets.bar.maxBarThickness = 48;
+          }
+          if (C.defaults && C.defaults.elements && C.defaults.elements.bar) {
+            C.defaults.elements.bar.borderRadius = 6;
+          }
+        } catch (err) {
+          // Ignore version-specific defaults
+        }
+
+        // Wrap Chart.prototype.update once so live updates/week switches stay polished
+        try {
+          if (C.prototype && typeof C.prototype.update === "function" && !C.prototype.update.__tbPolishWrapped) {
+            const origUpdate = C.prototype.update;
+            const wrappedUpdate = function (mode) {
+              if (!this.__tbPolishing) {
+                this.__tbPolishing = true;
+                try {
+                  polishChartInstance(this);
+                } catch (err) {
+                  // Never block original chart rendering
+                }
+                this.__tbPolishing = false;
+              }
+              return origUpdate.call(this, mode);
+            };
+            wrappedUpdate.__tbPolishWrapped = true;
+            C.prototype.update = wrappedUpdate;
+          }
+        } catch (err) {
+          console.warn("Chart update hook skipped:", err);
+        }
+
+        // Polish all already-rendered chart instances immediately
+        try {
+          const seen = new Set();
+          if (C.instances && typeof C.instances === "object") {
+            Object.values(C.instances).forEach(function (inst) {
+              if (inst && !seen.has(inst)) {
+                seen.add(inst);
+                polishChartInstance(inst);
+                if (typeof inst.update === "function") inst.update("none");
+              }
+            });
+          }
+          if (typeof C.getChart === "function") {
+            document.querySelectorAll("canvas").forEach(function (cv) {
+              if (cv.closest("#tb-landing-page")) return;
+              const inst = C.getChart(cv);
+              if (inst && !seen.has(inst)) {
+                seen.add(inst);
+                polishChartInstance(inst);
+                if (typeof inst.update === "function") inst.update("none");
+              }
+            });
+          }
+        } catch (err) {
+          // Ignore chart sweep errors
+        }
+      }
+
+      // Fix 1: Clean single-line header navbar & compact controls
+      function polishNavbar() {
+        const headers = document.querySelectorAll("header");
+        let appHeader = null;
+
+        for (let i = 0; i < headers.length; i++) {
+          const h = headers[i];
+          if (h.closest("#tb-landing-page") || h.closest("[data-tb-skip='1']")) continue;
+          const t = (h.textContent || "").toLowerCase();
+          if (t.includes("dashboard") && (t.includes("trade log") || t.includes("calendar"))) {
+            appHeader = h;
+            break;
+          }
+        }
+        if (!appHeader) return;
+
+        appHeader.classList.add("tbp-header");
+
+        const buttons = appHeader.querySelectorAll("button, a");
+        let dashBtn = null;
+        let calBtn = null;
+
+        buttons.forEach(function (btn) {
+          const txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+          const lower = txt.toLowerCase();
+
+          // Tag main navigation links & keep single-line
+          if (lower === "dashboard") {
+            dashBtn = btn;
+            btn.classList.add("tbp-nowrap");
+          } else if (lower === "trade log" || lower === "p&l calendar" || lower === "calendar" || lower === "tools") {
+            if (lower.includes("calendar")) calBtn = btn;
+            btn.classList.add("tbp-nowrap");
+          } else if (lower === "beginner tools") {
+            // Shorten visible text node safely without touching icons or onclick
+            btn.title = "Beginner Tools";
+            btn.classList.add("tbp-nowrap");
+            const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, null);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (/beginner\s+tools/i.test(node.nodeValue || "")) {
+                node.nodeValue = node.nodeValue.replace(/beginner\s+tools/i, "Tools");
+              }
+            }
+          }
+
+          // Tag primary + Add Trade button
+          if ((btn.getAttribute("onclick") || "").includes("openTradeModal") || /^\+?\s*(add|log)\s+trade$/i.test(txt)) {
+            btn.classList.add("tbp-primary-cta", "tbp-nowrap");
+          }
+
+          // Tag Pro badge button so it stays on one line
+          if (/\bpro\b/i.test(lower) && (lower.includes("plan") || lower.includes("⚡"))) {
+            btn.classList.add("tbp-pro-pill", "tbp-nowrap");
+          }
+        });
+
+        // Tag the container holding Dashboard / Trade Log / P&L Calendar / Tools
+        if (dashBtn && calBtn) {
+          let p = dashBtn.parentElement;
+          for (let depth = 0; depth < 3 && p && p !== appHeader; depth++) {
+            if (p.contains(calBtn)) {
+              p.classList.add("tbp-nav-group");
+              break;
+            }
+            p = p.parentElement;
+          }
+        }
+
+        // Make email pill compact with full address on hover
+        const leaves = appHeader.querySelectorAll("span, div");
+        for (let i = 0; i < leaves.length; i++) {
+          const el = leaves[i];
+          if (el.children.length > 0) continue;
+          const t = (el.textContent || "").trim();
+          if (t.includes("@") && t.length <= 64 && !/support/i.test(t)) {
+            el.classList.add("tbp-email-pill");
+            if (!el.title) el.title = t;
+          }
+        }
+      }
+
+      // Fix 2 & 3: Quiet "Current Week" button + refine generic chart subtitle
+      function polishWeeklyAndMarketCards() {
+        const buttons = document.querySelectorAll("button");
+        for (let i = 0; i < buttons.length; i++) {
+          const btn = buttons[i];
+          if (btn.closest("#tb-landing-page") || btn.closest("[data-tb-skip='1']")) continue;
+          const txt = (btn.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+          if (txt === "current week") {
+            btn.classList.add("tbp-quiet-btn");
+          }
+        }
+
+        // Replace generic subtitle inside P&L by Market card
+        const nodes = document.querySelectorAll("p, span, div");
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          if (el.children.length > 0) continue;
+          if (el.closest("#tb-landing-page") || el.closest("[data-tb-skip='1']")) continue;
+          const txt = (el.textContent || "").trim();
+          if (/^compare stocks,\s*options,\s*crypto\s*&\s*forex$/i.test(txt)) {
+            el.textContent = "Breakdown by instrument";
+          }
+        }
+      }
+
+      // Tag main dashboard cards safely for subtle border & calm background polish
+      function tagDashboardCards() {
+        const knownTitles = new Set([
+          "equity curve",
+          "top strategies",
+          "mindset impact",
+          "win / loss ratio",
+          "p&l by market",
+          "p&l by weekday",
+          "weekly p&l",
+          "recent trades",
+          "net p&l",
+          "win rate",
+          "profit factor",
+          "plan adherence",
+          "total brokerage"
+        ]);
+
+        const headings = document.querySelectorAll("h2, h3, h4, span, div, p");
+        headings.forEach(function (el) {
+          if (el.children.length > 0) return;
+          if (el.closest("#tb-landing-page") || el.closest("#sub-upgrade-modal") || el.closest("#sub-admin-modal")) return;
+          const txt = (el.textContent || "").trim().toLowerCase();
+          if (!knownTitles.has(txt)) return;
+
+          // Walk up max 4 levels to find the outer rounded card box
+          let cur = el.parentElement;
+          for (let depth = 0; depth < 4 && cur && cur !== document.body; depth++) {
+            const cls = typeof cur.className === "string" ? cur.className : "";
+            if (/\brounded-(xl|2xl|3xl)\b/.test(cls) && /\bborder\b/.test(cls) && !cur.classList.contains("tbp-card")) {
+              cur.classList.add("tbp-card");
+              break;
+            }
+            cur = cur.parentElement;
+          }
+        });
+      }
+
+      function applyAllPolishes() {
+        try {
+          polishNavbar();
+          polishWeeklyAndMarketCards();
+          tagDashboardCards();
+          hookAndSweepCharts();
+        } catch (err) {
+          console.error("UI polish error:", err);
+        }
+      }
+
+      function schedulePolish(delayMs) {
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(applyAllPolishes, delayMs);
+      }
+
+      function init() {
+        applyAllPolishes();
+        setTimeout(applyAllPolishes, 350);
+        setTimeout(applyAllPolishes, 1100);
+        setTimeout(applyAllPolishes, 2500);
+
+        document.addEventListener("click", function () {
+          schedulePolish(160);
+        }, true);
+        document.addEventListener("submit", function () {
+          schedulePolish(240);
+        }, true);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </body>
 </html>
