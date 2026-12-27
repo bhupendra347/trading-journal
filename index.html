@@ -84,14 +84,14 @@
   <!-- D3.js v7 for Interactive Responsive Analytics Charts -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-blue-500 selection:text-white">
  <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <!-- Brand Logo -->
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dashboard')">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
             </svg>
@@ -145,22 +145,22 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10">
 
     <!-- Optional Demo Data Notice Banner -->
-    <div id="demo-banner" class="hidden mb-6 p-3.5 sm:p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div id="demo-banner" class="hidden mb-6 p-3.5 sm:p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-start sm:items-center gap-3">
-        <span class="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 shrink-0">
+        <span class="p-1.5 rounded-lg bg-blue-100 dark:bg-blue-900/80 text-blue-600 dark:text-blue-300 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </span>
-        <p class="text-xs sm:text-sm text-indigo-900 dark:text-indigo-200">
+        <p class="text-xs sm:text-sm text-blue-900 dark:text-blue-200">
           <strong class="font-semibold">Welcome! Sample trades are loaded</strong> so you can explore the analytics right away. Ready to track your real trades?
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="confirmClearAllData()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+        <button onclick="confirmClearAllData()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-700 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition">
           Start Fresh
         </button>
-        <button onclick="dismissDemoBanner()" class="p-1.5 text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-200 rounded-lg" aria-label="Dismiss banner">
+        <button onclick="dismissDemoBanner()" class="p-1.5 text-blue-400 hover:text-blue-600 dark:hover:text-blue-200 rounded-lg" aria-label="Dismiss banner">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -201,7 +201,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Win Rate</span>
-            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <span class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             </span>
           </div>
@@ -281,7 +281,7 @@
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Recent Trades</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">Your latest 5 journal entries</p>
           </div>
-          <button onclick="switchTab('journal')" class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <button onclick="switchTab('journal')" class="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
             View All &rarr;
           </button>
         </div>
@@ -306,7 +306,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
             Export CSV
           </button>
-          <button onclick="openTradeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+          <button onclick="openTradeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition">
             + Add Trade
           </button>
         </div>
@@ -318,11 +318,11 @@
           <!-- Search -->
           <div class="lg:col-span-2 relative">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            <input type="text" id="filter-search" oninput="renderTradeLog()" placeholder="Search symbol, strategy, or notes..." class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="text" id="filter-search" oninput="renderTradeLog()" placeholder="Search symbol, strategy, or notes..." class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <!-- Market Filter -->
-          <select id="filter-market" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="filter-market" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="ALL">All Markets</option>
             <option value="Stocks">Stocks</option>
             <option value="Options">Options</option>
@@ -332,14 +332,14 @@
           </select>
 
           <!-- Direction Filter -->
-          <select id="filter-direction" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="filter-direction" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="ALL">All Directions</option>
             <option value="LONG">Long (Buy)</option>
             <option value="SHORT">Short (Sell)</option>
           </select>
 
           <!-- Outcome Filter -->
-          <select id="filter-outcome" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="filter-outcome" onchange="renderTradeLog()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="ALL">All Outcomes</option>
             <option value="WIN">Winners Only</option>
             <option value="LOSS">Losers Only</option>
@@ -352,7 +352,7 @@
           <span id="filter-count-label">Showing 0 trades</span>
           <div class="flex items-center gap-3">
             <span>Filtered P&amp;L: <strong id="filter-pnl-label" class="text-slate-900 dark:text-white">$0.00</strong></span>
-            <button onclick="resetFilters()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Reset Filters</button>
+            <button onclick="resetFilters()" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Reset Filters</button>
           </div>
         </div>
       </div>
@@ -457,7 +457,7 @@
         <!-- Position Size & Risk Calculator -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div class="flex items-center gap-2.5 mb-4">
-            <span class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
+            <span class="p-2 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
             </span>
             <div>
@@ -469,23 +469,23 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Account Capital</label>
-              <input type="number" id="calc-capital" value="10000" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="number" id="calc-capital" value="10000" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Risk Per Trade (%)</label>
-              <input type="number" id="calc-risk-pct" value="1" step="0.25" min="0.1" max="100" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="number" id="calc-risk-pct" value="1" step="0.25" min="0.1" max="100" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Entry Price</label>
-              <input type="number" id="calc-entry" value="100" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="number" id="calc-entry" value="100" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Stop Loss Price</label>
-              <input type="number" id="calc-sl" value="95" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="number" id="calc-sl" value="95" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Price (Optional, for Risk:Reward)</label>
-              <input type="number" id="calc-target" value="115" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="number" id="calc-target" value="115" step="any" oninput="calculatePositionSize()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
           </div>
 
@@ -497,7 +497,7 @@
             </div>
             <div>
               <p class="text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400">Position Size</p>
-              <p id="calc-res-qty" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">20 units</p>
+              <p id="calc-res-qty" class="text-base font-extrabold text-blue-600 dark:text-blue-400 mt-0.5">20 units</p>
             </div>
             <div class="col-span-2 sm:col-span-1">
               <p class="text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400">Risk : Reward</p>
@@ -519,17 +519,17 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400">Verify your setup before clicking Buy or Sell</p>
                 </div>
               </div>
-              <button onclick="resetChecklist()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Reset</button>
+              <button onclick="resetChecklist()" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Reset</button>
             </div>
 
             <!-- Progress bar -->
             <div class="mb-4">
               <div class="flex justify-between text-xs font-semibold mb-1.5">
                 <span id="checklist-status" class="text-slate-600 dark:text-slate-300">0 of 6 completed</span>
-                <span id="checklist-pct" class="text-indigo-600 dark:text-indigo-400">0%</span>
+                <span id="checklist-pct" class="text-blue-600 dark:text-blue-400">0%</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div id="checklist-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                <div id="checklist-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
@@ -550,7 +550,7 @@
         <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Quick Guide: Key Metrics Every Trader Should Know</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-            <h4 class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mb-1">1. Profit Factor</h4>
+            <h4 class="text-sm font-bold text-blue-600 dark:text-blue-400 mb-1">1. Profit Factor</h4>
             <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">Gross Profit divided by Gross Loss. Above <strong>1.0</strong> means profitable, above <strong>1.5</strong> is solid, and above <strong>2.0</strong> shows a strong trading edge.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
@@ -622,15 +622,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label for="f-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Date *</label>
-            <input type="date" id="f-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="date" id="f-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-symbol" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Symbol / Asset *</label>
-            <input type="text" id="f-symbol" required placeholder="e.g. NIFTY, AAPL, BTC" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm uppercase focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="text" id="f-symbol" required placeholder="e.g. NIFTY, AAPL, BTC" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm uppercase focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-market" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Market</label>
-            <select id="f-market" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="f-market" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
               <option value="Stocks">Stocks</option>
               <option value="Options">Options</option>
               <option value="Forex">Forex</option>
@@ -663,19 +663,19 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <label for="f-entry" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Entry Price *</label>
-            <input type="number" id="f-entry" step="any" required oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="number" id="f-entry" step="any" required oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-exit" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Exit Price *</label>
-            <input type="number" id="f-exit" step="any" required oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="number" id="f-exit" step="any" required oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-qty" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Quantity *</label>
-            <input type="number" id="f-qty" step="any" required value="1" oninput="updateLivePnLPreview()" placeholder="1" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="number" id="f-qty" step="any" required value="1" oninput="updateLivePnLPreview()" placeholder="1" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-fees" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Fees / Brokerage</label>
-            <input type="number" id="f-fees" step="any" value="0" min="0" oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="number" id="f-fees" step="any" value="0" min="0" oninput="updateLivePnLPreview()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
         </div>
 
@@ -683,7 +683,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label for="f-strategy" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Strategy / Setup</label>
-            <input type="text" id="f-strategy" list="strategy-suggestions" placeholder="e.g. Breakout" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="text" id="f-strategy" list="strategy-suggestions" placeholder="e.g. Breakout" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             <datalist id="strategy-suggestions">
               <option value="Breakout"></option>
               <option value="Pullback"></option>
@@ -697,7 +697,7 @@
 
           <div>
             <label for="f-emotion" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Mindset / Emotion</label>
-            <select id="f-emotion" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="f-emotion" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
               <option value="Disciplined">Disciplined</option>
               <option value="Calm">Calm &amp; Focused</option>
               <option value="Confident">Confident</option>
@@ -710,7 +710,7 @@
 
           <div>
             <label for="f-plan" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Followed Plan?</label>
-            <select id="f-plan" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="f-plan" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
               <option value="yes">Yes — Followed Rules</option>
               <option value="no">No — Broke Rules</option>
             </select>
@@ -720,13 +720,13 @@
         <!-- Row 5: Notes & Lessons -->
         <div>
           <label for="f-notes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Trade Notes &amp; Lessons Learned</label>
-          <textarea id="f-notes" rows="3" placeholder="Why did you enter? What went well? What would you do differently next time?" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"></textarea>
+          <textarea id="f-notes" rows="3" placeholder="Why did you enter? What went well? What would you do differently next time?" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none"></textarea>
         </div>
 
         <!-- Submit Footer -->
         <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800">
           <button type="button" onclick="closeTradeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/30 transition">Save Trade</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-600/30 transition">Save Trade</button>
         </div>
       </form>
     </div>
@@ -749,7 +749,7 @@
       <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
         <button id="detail-copy-btn" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Copy Summary</button>
         <div class="flex items-center gap-2">
-          <button id="detail-edit-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Edit Trade</button>
+          <button id="detail-edit-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Edit Trade</button>
           <button onclick="closeDetailModal()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">Close</button>
         </div>
       </div>
@@ -774,7 +774,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="set-currency" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Currency</label>
-            <select id="set-currency" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="set-currency" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
               <option value="$">$ USD (Dollar)</option>
               <option value="₹">₹ INR (Rupee)</option>
               <option value="€">€ EUR (Euro)</option>
@@ -783,10 +783,10 @@
           </div>
           <div>
             <label for="set-balance" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Starting Capital</label>
-            <input type="number" id="set-balance" step="any" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="number" id="set-balance" step="any" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
         </div>
-        <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Save Account Settings</button>
+        <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Save Account Settings</button>
 
         <hr class="border-slate-100 dark:border-slate-800" />
 
@@ -797,7 +797,7 @@
             <button onclick="exportToCSV()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition">Export CSV (Excel)</button>
             <button onclick="exportToJSON()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition">Backup JSON</button>
           </div>
-          <label class="block w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-center text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer transition">
+          <label class="block w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 text-center text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer transition">
             Import JSON Backup File
             <input type="file" id="import-json-input" accept=".json" onchange="importFromJSON(event)" class="hidden" />
           </label>
@@ -1091,7 +1091,7 @@
       });
       const activeNav = document.getElementById(`nav-${tabName}`);
       if (activeNav) {
-        activeNav.className = 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all';
+        activeNav.className = 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition-all';
       }
 
       // Style mobile bottom nav buttons
@@ -1100,7 +1100,7 @@
       });
       const activeMNav = document.getElementById(`mnav-${tabName}`);
       if (activeMNav) {
-        activeMNav.className = 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 transition';
+        activeMNav.className = 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 transition';
       }
 
       // Render active tab view
@@ -1496,7 +1496,7 @@
           <div class="p-8 text-center">
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Your journal is empty</p>
             <p class="text-xs text-slate-400 mt-1 mb-4">Record your first trade to start uncovering your trading edge.</p>
-            <button onclick="openTradeModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">+ Log First Trade</button>
+            <button onclick="openTradeModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">+ Log First Trade</button>
           </div>`;
         return;
       }
@@ -1589,7 +1589,7 @@
             <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-500 dark:text-slate-400">${escapeHTML(t.date)}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">
               <button onclick="openDetailModal('${t.id}')" class="text-left group">
-                <span class="font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${escapeHTML(t.symbol)}</span>
+                <span class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">${escapeHTML(t.symbol)}</span>
                 <span class="ml-1.5 text-[11px] text-slate-400">${escapeHTML(t.market)}</span>
               </button>
             </td>
@@ -1604,7 +1604,7 @@
             <td class="py-3.5 px-4 whitespace-nowrap text-right font-extrabold ${isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatMoney(t.pnl, true)}</td>
             <td class="py-3.5 px-4 whitespace-nowrap text-right">
               <div class="inline-flex items-center gap-1">
-                <button onclick="openDetailModal('${t.id}')" title="View Details" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+                <button onclick="openDetailModal('${t.id}')" title="View Details" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                 </button>
                 <button onclick="openTradeModal('${t.id}')" title="Edit Trade" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition">
@@ -1641,7 +1641,7 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
               <span class="font-mono text-slate-500 dark:text-slate-400">${t.entry} &rarr; ${t.exit} (x${t.qty})</span>
               <div class="flex items-center gap-3">
-                <button onclick="openTradeModal('${t.id}')" class="font-semibold text-indigo-600 dark:text-indigo-400">Edit</button>
+                <button onclick="openTradeModal('${t.id}')" class="font-semibold text-blue-600 dark:text-blue-400">Edit</button>
                 <button onclick="confirmDeleteTrade('${t.id}')" class="font-semibold text-rose-600 dark:text-rose-400">Delete</button>
               </div>
             </div>
@@ -1732,8 +1732,8 @@
         }
 
         cells += `
-          <div ${info ? `onclick="showCalendarDay('${dateStr}')"` : ''} class="min-h-[60px] sm:min-h-[82px] p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition ${tileClass} ${isToday ? 'ring-2 ring-indigo-500' : ''}">
-            <span class="text-[11px] font-bold ${isToday ? 'text-indigo-600 dark:text-indigo-400' : ''}">${day}</span>
+          <div ${info ? `onclick="showCalendarDay('${dateStr}')"` : ''} class="min-h-[60px] sm:min-h-[82px] p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition ${tileClass} ${isToday ? 'ring-2 ring-blue-500' : ''}">
+            <span class="text-[11px] font-bold ${isToday ? 'text-blue-600 dark:text-blue-400' : ''}">${day}</span>
             ${content}
           </div>`;
       }
@@ -1793,7 +1793,7 @@
       const container = document.getElementById('checklist-items');
       container.innerHTML = PRE_TRADE_CHECKLIST.map((text, idx) => `
         <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
-          <input type="checkbox" onchange="updateChecklistProgress()" class="pretrade-cb mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600" />
+          <input type="checkbox" onchange="updateChecklistProgress()" class="pretrade-cb mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-600" />
           <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">${escapeHTML(text)}</span>
         </label>
       `).join('');
@@ -2641,7 +2641,7 @@
     <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 my-auto">
       <!-- Brand Header -->
       <div class="text-center space-y-1.5">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
           </svg>
@@ -2682,24 +2682,24 @@
         <form id="fb-auth-form" class="space-y-4">
           <div>
             <label for="fb-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-            <input type="email" id="fb-email" required placeholder="trader@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="email" id="fb-email" required placeholder="trader@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           </div>
 
           <div>
             <label for="fb-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input type="password" id="fb-password" required minlength="8" placeholder="Min 8 chars (A-Z, a-z, 0-9, @#$)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input type="password" id="fb-password" required minlength="8" placeholder="Min 8 chars (A-Z, a-z, 0-9, @#$)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
 <p class="text-[11px] text-slate-400 mt-1">Min 8 chars: 1 Capital (A-Z), 1 small (a-z), 1 number (0-9) &amp; 1 symbol (@#$)</p>
           </div>
 
-          <button type="submit" id="fb-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+          <button type="submit" id="fb-submit-btn" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition">
             Login to Journal
           </button>
 
           <div class="flex items-center justify-between text-xs pt-1">
-            <button type="button" id="fb-reset-btn" class="text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium">
+            <button type="button" id="fb-reset-btn" class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
               Forgot Password?
             </button>
-            <button type="button" id="fb-toggle-mode" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
+            <button type="button" id="fb-toggle-mode" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">
               New Trader? Create Account
             </button>
           </div>
@@ -3043,10 +3043,10 @@
   <div id="sub-upgrade-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-auto overflow-hidden">
       <!-- Header -->
-      <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-emerald-600 text-white flex items-center justify-between">
+      <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 text-white flex items-center justify-between">
         <div>
           <h3 class="text-lg font-extrabold">Upgrade to Pro Journal</h3>
-          <p id="sub-modal-reason" class="text-xs text-indigo-100 mt-0.5">60 free trades complete ho gaye! Unlimited trades ke liye Pro lein.</p>
+          <p id="sub-modal-reason" class="text-xs text-blue-100 mt-0.5">60 free trades complete ho gaye! Unlimited trades ke liye Pro lein.</p>
         </div>
         <button type="button" onclick="window.closeSubModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition" aria-label="Close">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -3057,7 +3057,7 @@
         <!-- Plan Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Monthly Plan -->
-          <div id="plan-card-monthly" onclick="window.selectSubPlan('monthly')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative">
+          <div id="plan-card-monthly" onclick="window.selectSubPlan('monthly')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 transition relative">
             <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Pro</p>
             <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹99 <span class="text-xs font-medium text-slate-400">/ month</span></p>
             <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
@@ -3068,9 +3068,9 @@
           </div>
 
           <!-- Annual Plan -->
-          <div id="plan-card-annual" onclick="window.selectSubPlan('annual')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative">
+          <div id="plan-card-annual" onclick="window.selectSubPlan('annual')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30 transition relative">
             <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-sm">SAVE ₹390</span>
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Annual Pro</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Annual Pro</p>
             <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹798 <span class="text-xs font-medium text-slate-400">/ year</span></p>
             <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
               <li>✓ Unlimited Trades Save</li>
@@ -3100,7 +3100,7 @@
       <div class="p-5 overflow-y-auto space-y-4">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Payment Requests</h4>
-          <button type="button" onclick="window.loadAdminRequests()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Refresh</button>
+          <button type="button" onclick="window.loadAdminRequests()" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">Refresh</button>
         </div>
         <div id="sub-admin-list" class="space-y-3">
           <p class="text-xs text-slate-400">Loading requests...</p>
@@ -3196,7 +3196,7 @@
           badge.title = 'Click to Upgrade to Unlimited Pro (₹99/mo or ₹798/yr)';
           badge.className = limitReached
             ? 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 transition'
-            : 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition';
+            : 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 transition';
           badge.onclick = () => window.openSubModal('Save Unlimited Trade Choose Pro Plan.');
         }
 
@@ -3220,7 +3220,7 @@
               </div>`;
           } else {
             subSettingsBtn.innerHTML = `
-              <button type="button" onclick="closeSettingsModal(); window.openSubModal('Upgrade for unlimited trades save!');" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs font-bold shadow-sm transition">
+              <button type="button" onclick="closeSettingsModal(); window.openSubModal('Upgrade for unlimited trades save!');" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 text-white text-xs font-bold shadow-sm transition">
                 Free Plan (${count}/${SUB_CONFIG.FREE_TRADE_LIMIT} Trades) — Upgrade to Pro (₹99/mo)
               </button>`;
           }
@@ -3254,8 +3254,8 @@
         const priceLabel = document.getElementById('sub-selected-price');
         const payBtn = document.getElementById('sub-pay-btn');
 
-        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
-        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
+        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30 transition relative';
+        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 transition relative';
 
         const isAnnual = plan === 'annual';
         const amount = isAnnual ? SUB_CONFIG.ANNUAL_PRICE : SUB_CONFIG.MONTHLY_PRICE;
@@ -3391,12 +3391,12 @@
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-xs space-y-0.5">
                   <p class="font-bold text-slate-900 dark:text-white">${safeEmail}</p>
-                  <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono">${safeUtr}</strong></p>
+                  <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-blue-600 dark:text-blue-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono">${safeUtr}</strong></p>
                   <p class="text-[11px] text-slate-400">${dateStr}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">30d (₹99)</button>
-                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">365d (₹798)</button>
+                  <button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">365d (₹798)</button>
                   <button type="button" onclick="window.rejectSubRequest('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold">Reject</button>
                 </div>
               </div>`;
@@ -3514,12 +3514,12 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <!-- Brand Logo -->
         <a href="#top" onclick="window.switchLandingTab('about')" class="flex items-center gap-2.5 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
             </svg>
           </div>
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">TradeBook <span class="text-indigo-600 dark:text-indigo-400">Pro</span></span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">TradeBook <span class="text-blue-600 dark:text-blue-400">Pro</span></span>
         </a>
 
         <!-- Desktop 3 Tabs in Header -->
@@ -3541,7 +3541,7 @@
             Login
           </button>
 
-          <button type="button" onclick="window.openAuthModal('signup')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-600/30 transition">
+          <button type="button" onclick="window.openAuthModal('signup')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 transition">
             Sign Up
           </button>
         </div>
@@ -3560,7 +3560,7 @@
 
         <!-- Website Name in Big Bold Letters -->
         <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
-          TRADEBOOK <span class="bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">PRO</span>
+          TRADEBOOK <span class="bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">PRO</span>
         </h1>
 
         <p class="text-lg sm:text-xl font-bold text-slate-700 dark:text-slate-200">
@@ -3573,10 +3573,10 @@
 
         <!-- Primary Action Buttons -->
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onclick="window.openAuthModal('signup')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 active:scale-95 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-indigo-600/25 transition">
+          <button type="button" onclick="window.openAuthModal('signup')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 active:scale-95 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-blue-600/25 transition">
             Start 60 Free Trades Now &rarr;
           </button>
-          <button type="button" onclick="window.switchLandingTab('subscription', true)" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-bold shadow-sm transition">
+          <button type="button" onclick="window.switchLandingTab('subscription', true)" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-bold shadow-sm transition">
             View Pro Plans
           </button>
         </div>
@@ -3588,7 +3588,7 @@
             <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">100% Free Start</p>
           </div>
           <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <p class="text-lg sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">100% Private</p>
+            <p class="text-lg sm:text-2xl font-black text-blue-600 dark:text-blue-400">100% Private</p>
             <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Encrypted Cloud Sync</p>
           </div>
           <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
@@ -3617,7 +3617,7 @@
         <div id="lp-panel-about" class="lp-panel space-y-6">
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
             <div class="max-w-3xl">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">About TradeBook Pro</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">About TradeBook Pro</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Why Every Trader Needs a Smart Journal</h2>
               <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 90% traders isliye loss karte hain kyunki woh apni galtiyon ko track nahi karte. <strong>TradeBook Pro</strong> aapko boring Excel sheets se azaadi deta hai—yahan aap seconds mein apna trade log kar sakte hain aur apne real winning setups aur emotional mistakes ko pakad sakte hain.
@@ -3626,7 +3626,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
-                <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">📈 Interactive Equity Curve</h3>
+                <h3 class="font-bold text-sm text-blue-600 dark:text-blue-400">📈 Interactive Equity Curve</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Apne account ki growth, Net P&amp;L, Win Rate, aur Profit Factor ko live visual chart par dekhein.</p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
@@ -3656,7 +3656,7 @@
         <!-- TAB 2: SUBSCRIPTION (MONTHLY & ANNUAL PLANS) -->
         <div id="lp-panel-subscription" class="lp-panel hidden space-y-6">
           <div class="text-center max-w-2xl mx-auto">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Simple &amp; Transparent Pricing</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Simple &amp; Transparent Pricing</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Start Free, Upgrade Only When You Grow</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Pehle 60 trades bilkul free hain. Uske baad unlimited trades ke liye Monthly ya Annual plan chunein.</p>
           </div>
@@ -3682,9 +3682,9 @@
             </div>
 
             <!-- Monthly Pro Plan -->
-            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 shadow-sm flex flex-col justify-between space-y-6 transition">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 shadow-sm flex flex-col justify-between space-y-6 transition">
               <div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">MONTHLY PRO</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">MONTHLY PRO</span>
                 <p class="text-3xl font-black text-slate-900 dark:text-white mt-3">₹99 <span class="text-xs font-medium text-slate-400">/ month</span></p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active daily &amp; weekly traders ke liye</p>
                 <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
@@ -3695,13 +3695,13 @@
                   <li>✓ Instant UPI / QR Activation</li>
                 </ul>
               </div>
-              <button type="button" onclick="window.startPlanSignup('monthly')" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              <button type="button" onclick="window.startPlanSignup('monthly')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
                 Choose Monthly — ₹99/mo
               </button>
             </div>
 
             <!-- Annual Pro Plan -->
-            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-indigo-600 shadow-lg shadow-indigo-600/10 flex flex-col justify-between space-y-6 relative">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-blue-600 shadow-lg shadow-blue-600/10 flex flex-col justify-between space-y-6 relative">
               <span class="absolute -top-3 right-5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white shadow">BEST VALUE · SAVE ₹390</span>
               <div>
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">ANNUAL PRO</span>
@@ -3715,7 +3715,7 @@
                   <li>✓ Instant UPI / QR Activation</li>
                 </ul>
               </div>
-              <button type="button" onclick="window.startPlanSignup('annual')" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+              <button type="button" onclick="window.startPlanSignup('annual')" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
                 Choose Annual — ₹798/yr
               </button>
             </div>
@@ -3726,14 +3726,14 @@
         <div id="lp-panel-help" class="lp-panel hidden space-y-6">
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Help &amp; Quick Guide</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Help &amp; Quick Guide</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">How to Use TradeBook Pro</h2>
             </div>
 
             <!-- 3 Simple Steps -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 space-y-1.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Step 1</span>
+              <div class="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold">Step 1</span>
                 <h3 class="font-bold text-sm text-slate-900 dark:text-white">Free Account Banayein</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Top-right corner mein <strong>Sign Up</strong> dabayein aur 1-Click Google Login ya Email/Password se apna private journal kholein.</p>
               </div>
@@ -3767,7 +3767,7 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                   <p class="font-bold text-slate-900 dark:text-white">Q. Koi problem aaye toh support kahan milega?</p>
-                  <p class="text-slate-600 dark:text-slate-300 mt-1">Aap humein kabhi bhi email kar sakte hain: <strong class="text-indigo-600 dark:text-indigo-400 select-all">tradebookpro9@gmail.com</strong></p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">Aap humein kabhi bhi email kar sakte hain: <strong class="text-blue-600 dark:text-blue-400 select-all">tradebookpro9@gmail.com</strong></p>
                 </div>
               </div>
             </div>
@@ -3867,13 +3867,13 @@
 
           if (btn) {
             btn.className = t === tab
-              ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition'
+              ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition'
               : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
           }
 
           if (topBtn) {
             topBtn.className = t === tab
-              ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition'
+              ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition'
               : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
           }
         });
@@ -3954,7 +3954,7 @@
               <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
                  Pro Plan Active ${validTill ? `(Valid till ${validTill})` : ''}
               </div>
-              <button type="button" id="tb-extend-plan-btn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); if(typeof window.openSubModal==='function')window.openSubModal('Apna Pro plan extend ya Annual (₹798) per upgrade karein.');" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              <button type="button" id="tb-extend-plan-btn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); if(typeof window.openSubModal==='function')window.openSubModal('Apna Pro plan extend ya Annual (₹798) per upgrade karein.');" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
                 Extend / Upgrade Plan
               </button>
             </div>
@@ -4063,7 +4063,7 @@
           targetNode.insertAdjacentHTML('beforebegin', `
             <input type="text" id="sub-payer-name" maxlength="50"
               placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
-              class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
           `);
         }
       }
@@ -4242,7 +4242,7 @@
             const isAnnual = String(r.plan || '').toLowerCase() === 'annual';
 
             const approveBtnHtml = isAnnual
-              ? `<button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">✓ Approve 365d (₹798)</button>`
+              ? `<button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'annual')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">✓ Approve 365d (₹798)</button>`
               : `<button type="button" onclick="window.approveSubRequest('${d.id}', '${r.uid}', '${safeEmail}', 'monthly')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">✓ Approve 30d (₹99)</button>`;
 
             html += `
@@ -4250,7 +4250,7 @@
                 <div class="text-xs space-y-0.5">
                   <p class="font-bold text-slate-900 dark:text-white">${safeEmail}</p>
                   <p class="text-emerald-600 dark:text-emerald-400 font-semibold">Sender UPI / Name: ${safePayer}</p>
-                  <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono select-all">${safeUtr}</strong></p>
+                  <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-blue-600 dark:text-blue-400">${r.plan} (₹${r.amount})</strong> · UTR: <strong class="font-mono select-all">${safeUtr}</strong></p>
                   <p class="text-[11px] text-slate-400">${dateStr}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -4322,7 +4322,7 @@
                   </div>
                   <div class="p-3 sm:p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
                     <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Plan Adherence</p>
-                    <p class="text-base sm:text-xl font-extrabold text-indigo-400 mt-1">92%</p>
+                    <p class="text-base sm:text-xl font-extrabold text-blue-400 mt-1">92%</p>
                     <p class="text-[11px] text-slate-400 mt-0.5">Best: +₹8,500</p>
                   </div>
                 </div>
@@ -4385,7 +4385,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[11px] text-indigo-300">
+                    <div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300">
                       💡 Tip: Breakout setups give your highest risk-to-reward.
                     </div>
                   </div>
@@ -4445,7 +4445,7 @@
                     </div>
                     <div class="flex flex-col items-center gap-1.5">
                       <span class="text-[10px] font-bold text-emerald-400">+₹4.7k</span>
-                      <div class="w-full max-w-[38px] h-7 rounded-t-lg bg-indigo-500"></div>
+                      <div class="w-full max-w-[38px] h-7 rounded-t-lg bg-blue-500"></div>
                     </div>
                   </div>
                   <div class="grid grid-cols-3 text-center text-[11px] font-semibold text-slate-400 pt-2">
@@ -4605,7 +4605,7 @@
                     </div>
                     <div class="p-2.5 rounded-lg bg-slate-800/80">
                       <span class="text-[10px] text-slate-400 block">Risk Per Trade</span>
-                      <strong class="text-indigo-400 font-mono">1.0% (₹1,000)</strong>
+                      <strong class="text-blue-400 font-mono">1.0% (₹1,000)</strong>
                     </div>
                     <div class="p-2.5 rounded-lg bg-slate-800/80">
                       <span class="text-[10px] text-slate-400 block">Entry → Stop Loss</span>
@@ -4616,14 +4616,14 @@
                       <strong class="text-emerald-400 font-mono">₹310</strong>
                     </div>
                   </div>
-                  <div class="p-3 rounded-xl bg-indigo-950/60 border border-indigo-700/50 grid grid-cols-3 text-center">
+                  <div class="p-3 rounded-xl bg-blue-950/60 border border-blue-700/50 grid grid-cols-3 text-center">
                     <div>
                       <span class="text-[10px] text-slate-400 block">Max Loss</span>
                       <strong class="text-xs sm:text-sm text-rose-400">₹1,000</strong>
                     </div>
                     <div>
                       <span class="text-[10px] text-slate-400 block">Buy Quantity</span>
-                      <strong class="text-xs sm:text-sm text-indigo-300">50 Qty</strong>
+                      <strong class="text-xs sm:text-sm text-blue-300">50 Qty</strong>
                     </div>
                     <div>
                       <span class="text-[10px] text-slate-400 block">Risk : Reward</span>
@@ -4648,7 +4648,7 @@
         const showcaseHtml = `
           <section id="tb-app-showcase" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
             <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
                 ✨ Inside TradeBook Pro — Live App Preview
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
@@ -4711,7 +4711,7 @@
                 <p class="text-xs text-slate-300 text-center sm:text-left">
                   Pehle <strong class="text-emerald-400">60 Trades 100% FREE</strong> hain — koi credit card nahi chahiye.
                 </p>
-                <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition">
                   Create Free Account &amp; Try Now →
                 </button>
               </div>
@@ -4775,8 +4775,8 @@
         document.querySelectorAll('.tb-sc-btn').forEach((btn) => {
           const isMatch = btn.getAttribute('data-screen') === key;
           btn.className = isMatch
-            ? 'tb-sc-btn py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-md transition'
-            : 'tb-sc-btn py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition';
+            ? 'tb-sc-btn py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-md transition'
+            : 'tb-sc-btn py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition';
         });
 
         const urlEl = document.getElementById('tb-sc-url');
@@ -4915,10 +4915,10 @@
           if (currentBtn) {
             if (selectedWeekOffset === 0) {
               currentBtn.textContent = 'Current Week';
-              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition cursor-pointer';
             } else {
               currentBtn.textContent = 'Current Week';
-              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-700 hover:bg-indigo-50 transition cursor-pointer';
+              currentBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-700 hover:bg-blue-50 transition cursor-pointer';
             }
           }
           if (nextBtn) {
@@ -5152,7 +5152,7 @@
               </div>
               <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-400">
                 <span>⚡ Avg Pro R:R: <strong class="text-white">1 : 2.4</strong></span>
-                <span>🛡️ <strong class="text-indigo-400">256-bit</strong> Private Cloud</span>
+                <span>🛡️ <strong class="text-blue-400">256-bit</strong> Private Cloud</span>
               </div>
             </div>
           </div>
@@ -5176,7 +5176,7 @@
           leftCard.className = 'hidden lg:flex flex-col w-64 xl:w-72 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-3 transform -rotate-1 hover:rotate-0 transition duration-300';
           leftCard.innerHTML = `
             <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60">
                 🧠 Mindset Edge
               </span>
               <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">+34% Accuracy</span>
@@ -5271,7 +5271,7 @@
             <!-- 3 Quick Steps Strip -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-3.5">
-                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">10 Second Mein Trade Log Karein</h3>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Entry, Exit, Quantity aur Mindset dalein—Net P&amp;L aur ROI automatic calculate hoga.</p>
@@ -5297,7 +5297,7 @@
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-lg p-5 sm:p-7">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Free Interactive Tool</span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Free Interactive Tool</span>
                   <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                     Trading Edge &amp; Monthly Profit Simulator
                   </h2>
@@ -5314,17 +5314,17 @@
                   <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                       <span class="text-slate-700 dark:text-slate-300">Starting Trading Capital</span>
-                      <span id="sim-cap-val" class="text-indigo-600 dark:text-indigo-400 font-extrabold">₹50,000</span>
+                      <span id="sim-cap-val" class="text-blue-600 dark:text-blue-400 font-extrabold">₹50,000</span>
                     </div>
-                    <input type="range" id="sim-cap" min="10000" max="500000" step="10000" value="50000" class="w-full accent-indigo-600 cursor-pointer" />
+                    <input type="range" id="sim-cap" min="10000" max="500000" step="10000" value="50000" class="w-full accent-blue-600 cursor-pointer" />
                   </div>
 
                   <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                       <span class="text-slate-700 dark:text-slate-300">Trades Per Month</span>
-                      <span id="sim-trades-val" class="text-indigo-600 dark:text-indigo-400 font-extrabold">20 Trades</span>
+                      <span id="sim-trades-val" class="text-blue-600 dark:text-blue-400 font-extrabold">20 Trades</span>
                     </div>
-                    <input type="range" id="sim-trades" min="5" max="60" step="1" value="20" class="w-full accent-indigo-600 cursor-pointer" />
+                    <input type="range" id="sim-trades" min="5" max="60" step="1" value="20" class="w-full accent-blue-600 cursor-pointer" />
                   </div>
 
                   <div>
@@ -5357,7 +5357,7 @@
                     <p id="sim-roi-out" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">+10.0% Monthly Return</p>
                   </div>
 
-                  <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                  <button type="button" onclick="if(typeof window.openAuthModal==='function')window.openAuthModal('signup');" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition">
                     Start Tracking This Edge Free (60 Trades) &rarr;
                   </button>
                 </div>
@@ -5465,7 +5465,7 @@
           icon: '⚡',
           label: '₹99 / Month',
           tag: '30 Days Pro',
-          badgeClass: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+          badgeClass: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
           desc: 'Sirf ₹99/month mein unlimited trades, cloud backup aur saare analytics unlock karein.'
         },
         {
@@ -5516,9 +5516,9 @@
       function buildPillHtml(item) {
         return `
           <button type="button" data-slide-tab="${item.id}"
-            class="tb-slide-pill group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0">
+            class="tb-slide-pill group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0">
             <span class="text-base leading-none">${item.icon}</span>
-            <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
               ${item.label}
             </span>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${item.badgeClass}">
@@ -5551,11 +5551,11 @@
                 <div class="flex items-center gap-2.5 min-w-0 text-left">
                   <span id="tb-slide-active-icon" class="text-base shrink-0">🎁</span>
                   <div class="min-w-0">
-                    <span id="tb-slide-active-title" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mr-1.5">60 Trades Free:</span>
+                    <span id="tb-slide-active-title" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 mr-1.5">60 Trades Free:</span>
                     <span id="tb-slide-active-desc" class="text-xs text-slate-600 dark:text-slate-300">Pehle 60 trades 100% free log karein — koi credit card ya hidden charge nahi.</span>
                   </div>
                 </div>
-                <button type="button" id="tb-slide-active-cta" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shrink-0 transition cursor-pointer">
+                <button type="button" id="tb-slide-active-cta" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold shrink-0 transition cursor-pointer">
                   Open &rarr;
                 </button>
               </div>
@@ -5658,7 +5658,7 @@
           // 2. Navbar ke theek neeche Top Announcement & Trust Ribbon lagayein
           if (!document.getElementById('tb-top-ribbon') && !document.getElementById('tb-lp-ticker')) {
             topHeader.insertAdjacentHTML('afterend', `
-              <div id="tb-top-ribbon" class="w-full bg-gradient-to-r from-indigo-950/90 via-slate-900 to-emerald-950/80 border-b border-slate-800/90 text-slate-200 text-[11px] sm:text-xs">
+              <div id="tb-top-ribbon" class="w-full bg-gradient-to-r from-blue-950/90 via-slate-900 to-emerald-950/80 border-b border-slate-800/90 text-slate-200 text-[11px] sm:text-xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 overflow-x-auto whitespace-nowrap">
                     <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold">
@@ -5730,8 +5730,8 @@
             rightWidget.className = 'hidden lg:flex flex-col w-60 xl:w-68 shrink-0 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl backdrop-blur-md text-left space-y-2.5 transform rotate-1 hover:rotate-0 transition';
             rightWidget.innerHTML = `
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">🧠 Mindset Guard</span>
-                <span class="text-[11px] font-extrabold text-indigo-400">1% Risk</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">🧠 Mindset Guard</span>
+                <span class="text-[11px] font-extrabold text-blue-400">1% Risk</span>
               </div>
               <p class="text-xs font-extrabold text-slate-900 dark:text-white">Stop FOMO &amp; Revenge Loss</p>
               <div class="space-y-1.5 text-[11px]">
@@ -5770,7 +5770,7 @@
 
         const bannerHtml = `
           <div id="tb-india-no1-banner" style="position:relative; z-index:2; width:100%; text-align:left !important; margin-left:0 !important;" class="w-full px-4 sm:px-8 pt-6 sm:pt-8 pb-2 text-left">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-300 mb-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 dark:bg-blue-500/15 border border-blue-500/30 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-300 mb-2">
               <span>🇮🇳</span>
               <span>Built for Serious Traders</span>
             </div>
@@ -5780,7 +5780,7 @@
               TRADING JOURNAL PLATFORM
             </h2>
 
-            <div class="mt-2.5 h-1 w-24 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400"></div>
+            <div class="mt-2.5 h-1 w-24 rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"></div>
           </div>
         `;
 
@@ -6048,10 +6048,10 @@
           document.body.insertAdjacentHTML('beforeend', `
             <div id="sub-upgrade-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
               <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-auto overflow-hidden">
-                <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-emerald-600 text-white flex items-center justify-between">
+                <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 text-white flex items-center justify-between">
                   <div>
                     <h3 class="text-lg font-extrabold">Upgrade to Pro Journal</h3>
-                    <p id="sub-modal-reason" class="text-xs text-indigo-100 mt-0.5">Unlimited trades aur saare Pro features unlock karein.</p>
+                    <p id="sub-modal-reason" class="text-xs text-blue-100 mt-0.5">Unlimited trades aur saare Pro features unlock karein.</p>
                   </div>
                   <button type="button" id="tb-close-sub-modal-btn" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition cursor-pointer" aria-label="Close">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -6060,7 +6060,7 @@
 
                 <div class="p-5 space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div id="plan-card-monthly" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative">
+                    <div id="plan-card-monthly" class="cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 transition relative">
                       <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Pro</p>
                       <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹${M} <span class="text-xs font-medium text-slate-400">/ month</span></p>
                       <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
@@ -6070,9 +6070,9 @@
                       </ul>
                     </div>
 
-                    <div id="plan-card-annual" class="cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative">
+                    <div id="plan-card-annual" class="cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30 transition relative">
                       <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-sm">SAVE ₹${annualSaving}</span>
-                      <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Annual Pro</p>
+                      <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Annual Pro</p>
                       <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">₹${A} <span class="text-xs font-medium text-slate-400">/ year</span></p>
                       <ul class="text-xs text-slate-600 dark:text-slate-300 mt-2 space-y-0.5">
                         <li>✓ Unlimited Trades Save</li>
@@ -6084,7 +6084,7 @@
 
                   <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
                     <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
-                      Step 1: Scan QR ya UPI se Pay Karein (<span id="sub-selected-price" class="text-indigo-600 dark:text-indigo-400">₹${A} — Annual</span>)
+                      Step 1: Scan QR ya UPI se Pay Karein (<span id="sub-selected-price" class="text-blue-600 dark:text-blue-400">₹${A} — Annual</span>)
                     </p>
                     <div class="flex flex-col sm:flex-row items-center gap-3.5">
                       <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 flex flex-col items-center">
@@ -6112,12 +6112,12 @@
                     </label>
                     <input type="text" id="sub-payer-name" maxlength="50"
                       placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
-                      class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                      class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                     <div class="flex gap-2">
                       <input type="text" id="sub-utr-input" maxlength="12" inputmode="numeric"
                         placeholder="12-Digit UTR / Ref No. (e.g. 412345678901)"
-                        class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-                      <button type="submit" id="sub-utr-submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                        class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                      <button type="submit" id="sub-utr-submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer">
                         Submit ID
                       </button>
                     </div>
@@ -6153,7 +6153,7 @@
                 <div class="p-5 overflow-y-auto space-y-4">
                   <div class="flex items-center justify-between">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Payment Requests</h4>
-                    <button type="button" id="tb-refresh-admin-btn" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Refresh</button>
+                    <button type="button" id="tb-refresh-admin-btn" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Refresh</button>
                   </div>
                   <div id="sub-admin-list" class="space-y-3">
                     <p class="text-xs text-slate-400">Loading requests...</p>
@@ -6447,7 +6447,7 @@
               badge.title = `Upgrade to Unlimited Pro (₹${M}/mo or ₹${A}/yr)`;
               badge.className = limitReached
                 ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 transition cursor-pointer shrink-0'
-                : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition cursor-pointer shrink-0';
+                : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 transition cursor-pointer shrink-0';
               badge.onclick = (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -6487,7 +6487,7 @@
                   <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
                      Pro Plan Active ${expDate ? `(Valid till ${expDate})` : ''}
                   </div>
-                  <button type="button" id="tb-settings-extend-btn" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                  <button type="button" id="tb-settings-extend-btn" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
                     Extend / Upgrade Plan (₹${M} / ₹${A})
                   </button>
                 </div>`;
@@ -6497,7 +6497,7 @@
               };
             } else {
               box.innerHTML = `
-                <button type="button" id="tb-settings-upgrade-btn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                <button type="button" id="tb-settings-upgrade-btn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
                   Free Plan (${count}/${CFG.FREE_TRADE_LIMIT} Trades) — Upgrade to Pro (₹${M}/mo)
                 </button>`;
               document.getElementById('tb-settings-upgrade-btn').onclick = () => {
@@ -6545,8 +6545,8 @@
         const upiText = document.getElementById('sub-upi-text');
         if (upiText) upiText.textContent = CFG.UPI_ID;
 
-        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 transition relative';
-        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition relative';
+        const activeCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30 transition relative';
+        const idleCls = 'cursor-pointer p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 transition relative';
 
         const amount = isAnnual ? A : M;
         const note = isAnnual ? 'AnnualPro' : 'MonthlyPro';
@@ -6703,7 +6703,7 @@
             targetNode.insertAdjacentHTML('beforebegin', `
               <input type="text" id="sub-payer-name" maxlength="50"
                 placeholder="Aapka UPI ID ya Name (e.g. rahul@okicici / Rahul)"
-                class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                class="w-full px-3.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             `);
           }
         }
@@ -6947,7 +6947,7 @@
               const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '';
               const btnLabel = isAnnual ? `✓ Approve 365d (₹${shownAmt})` : `✓ Approve 30d (₹${shownAmt})`;
               const btnCls = isAnnual
-                ? 'bg-indigo-600 hover:bg-indigo-700'
+                ? 'bg-blue-600 hover:bg-blue-700'
                 : 'bg-emerald-600 hover:bg-emerald-700';
 
               html += `
@@ -6955,7 +6955,7 @@
                   <div class="text-xs space-y-0.5">
                     <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.email)}</p>
                     <p class="text-emerald-600 dark:text-emerald-400 font-semibold">Sender UPI / Name: ${escapeHtml(r.payerName || 'Not provided')}</p>
-                    <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-indigo-600 dark:text-indigo-400">${escapeHtml(r.plan)} (₹${shownAmt})</strong> · UTR: <strong class="font-mono select-all">${escapeHtml(r.utr || d.id)}</strong></p>
+                    <p class="text-slate-600 dark:text-slate-300">Plan: <strong class="uppercase text-blue-600 dark:text-blue-400">${escapeHtml(r.plan)} (₹${shownAmt})</strong> · UTR: <strong class="font-mono select-all">${escapeHtml(r.utr || d.id)}</strong></p>
                     <p class="text-[11px] text-slate-400">${escapeHtml(dateStr)}</p>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
@@ -7244,7 +7244,7 @@
         if (tabId === "about") {
           return `
             <div class="space-y-3 text-slate-700 dark:text-slate-300">
-              <p><strong>${brandEsc}</strong> (<a href="${siteEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${siteEsc}</a>) is a web-based <strong>Trading Journal &amp; Personal Performance Analytics Software (SaaS)</strong>${hasLegalName() ? ` operated by <strong>${opEsc}</strong>` : ""} based in ${cityEsc}.</p>
+              <p><strong>${brandEsc}</strong> (<a href="${siteEsc}" class="text-blue-600 dark:text-blue-400 underline">${siteEsc}</a>) is a web-based <strong>Trading Journal &amp; Personal Performance Analytics Software (SaaS)</strong>${hasLegalName() ? ` operated by <strong>${opEsc}</strong>` : ""} based in ${cityEsc}.</p>
 
               <div class="tb-pol-card bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200">
                 <p class="font-bold">Important Regulatory Disclosure (Non-Advisory Tool)</p>
@@ -7264,7 +7264,7 @@
                 <li><strong>Platform Name:</strong> ${brandEsc}</li>
                 ${hasLegalName() ? `<li><strong>Operated By:</strong> ${opEsc}</li>` : ""}
                 <li><strong>Website:</strong> ${siteEsc}</li>
-                <li><strong>Support Email:</strong> <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a></li>
+                <li><strong>Support Email:</strong> <a href="mailto:${emailEsc}" class="text-blue-600 dark:text-blue-400 underline">${emailEsc}</a></li>
                 <li><strong>Region:</strong> ${cityEsc} (100% Online SaaS)</li>
               </ul>
             </div>
@@ -7278,7 +7278,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Support Email</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Support Email</p>
                   <p class="font-bold text-slate-900 dark:text-white mt-1 break-all">
                     <a href="mailto:${emailEsc}" class="hover:underline">${emailEsc}</a>
                   </p>
@@ -7287,7 +7287,7 @@
 
                 ${hasPhone() ? `
                   <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Business Phone</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Business Phone</p>
                     <p class="font-bold text-slate-900 dark:text-white mt-1">
                       <a href="tel:${phoneEsc.replace(/[^+0-9]/g, "")}" class="hover:underline">${phoneEsc}</a>
                     </p>
@@ -7295,7 +7295,7 @@
                   </div>
                 ` : `
                   <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Support Hours</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Support Hours</p>
                     <p class="font-bold text-slate-900 dark:text-white mt-1">${esc(P.SUPPORT_HOURS)}</p>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Email / Online Ticket Support</p>
                   </div>
@@ -7304,12 +7304,12 @@
 
               ${hasAddress() ? `
                 <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Business Address</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Business Address</p>
                   <p class="font-semibold text-slate-900 dark:text-white mt-1">${hasLegalName() ? `${opEsc} (${brandEsc})<br/>` : ""}${addrEsc}</p>
                 </div>
               ` : `
                 <div class="tb-pol-card bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Operating Region</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Operating Region</p>
                   <p class="font-semibold text-slate-900 dark:text-white mt-1">${brandEsc}${hasLegalName() ? ` · ${opEsc}` : ""} — ${cityEsc} (100% Online SaaS Platform)</p>
                 </div>
               `}
@@ -7323,8 +7323,8 @@
 
              
 
-              <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60">
-                <p class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">Grievance &amp; Billing Support Desk</p>
+              <div class="tb-pol-card bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/60">
+                <p class="text-xs font-extrabold text-blue-700 dark:text-blue-300">Grievance &amp; Billing Support Desk</p>
                 <p class="text-xs mt-1">
                   <strong>Desk:</strong> ${hasLegalName() ? `${opEsc} (${brandEsc})` : `${brandEsc} Grievance Desk`} &nbsp;|&nbsp;
                   <strong>Email:</strong> <a href="mailto:${emailEsc}" class="underline">${emailEsc}</a><br/>
@@ -7354,8 +7354,8 @@
                   </ul>
                 </div>
 
-                <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-300 dark:border-indigo-700 space-y-2">
-                  <p class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">Monthly Pro</p>
+                <div class="tb-pol-card bg-blue-50/70 dark:bg-blue-950/30 border-blue-300 dark:border-blue-700 space-y-2">
+                  <p class="text-xs font-extrabold uppercase text-blue-600 dark:text-blue-400">Monthly Pro</p>
                   <p class="text-2xl font-black text-slate-900 dark:text-white mt-1">${mOld}₹${M} <span class="text-xs font-medium text-slate-400">/ 30 days</span></p>
                   <ul class="text-xs mt-2 space-y-1">
                     <li><strong>Unlimited</strong> trades</li>
@@ -7387,7 +7387,7 @@
               </div>
 
               <button type="button" data-tb-policy-cta="signup"
-                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
                 Start Free (${FREE} Trades) or Upgrade Now &rarr;
               </button>
             </div>
@@ -7469,7 +7469,7 @@
               </ul>
 
               <h4 class="text-slate-900 dark:text-white">5. Security &amp; Your Rights</h4>
-              <p>All traffic uses <strong>HTTPS/TLS</strong> encryption and Firestore security rules restrict trade logs strictly to your authenticated account. You may request access to or permanent deletion of your account and data by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> from your registered email (processed within <strong>7 business days</strong>).</p>
+              <p>All traffic uses <strong>HTTPS/TLS</strong> encryption and Firestore security rules restrict trade logs strictly to your authenticated account. You may request access to or permanent deletion of your account and data by emailing <a href="mailto:${emailEsc}" class="text-blue-600 dark:text-blue-400 underline">${emailEsc}</a> from your registered email (processed within <strong>7 business days</strong>).</p>
             </div>
           `;
         }
@@ -7490,7 +7490,7 @@ if (tabId === "refund") {
               <ul>
                 <li>All paid plans on <strong>${brandEsc}</strong> are <strong>one-time prepaid subscriptions</strong> (30 days Monthly or 365 days Annual) with <strong>no auto-renewal or automatic debit</strong>.</li>
                 <li>Once activated, your Pro access continues automatically until the end of your current validity period, after which your account returns to the Free plan (no further charges will be deducted).</li>
-                <li>You may request early account cancellation or deletion at any time by emailing <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a>; however, <strong>no partial or prorated refund</strong> will be issued for remaining unused days.</li>
+                <li>You may request early account cancellation or deletion at any time by emailing <a href="mailto:${emailEsc}" class="text-blue-600 dark:text-blue-400 underline">${emailEsc}</a>; however, <strong>no partial or prorated refund</strong> will be issued for remaining unused days.</li>
               </ul>
 
               <h4 class="text-slate-900 dark:text-white">3. Non-Refundable Situations</h4>
@@ -7512,7 +7512,7 @@ if (tabId === "refund") {
               <p class="text-xs text-slate-500 dark:text-slate-400">Any approved technical-error refund is processed within <strong>5–7 business days</strong> back to your original payment method. Nothing in this policy limits mandatory rights under applicable Indian law.</p>
 
               <h4 class="text-slate-900 dark:text-white">5. Support &amp; Dispute Prevention</h4>
-              <p>If you face a double charge or activation delay, please email <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> within <strong>7 days</strong> with your registered email and <strong>Razorpay Payment ID (<code>pay_...</code>)</strong> before raising a bank chargeback so we can resolve it promptly.</p>
+              <p>If you face a double charge or activation delay, please email <a href="mailto:${emailEsc}" class="text-blue-600 dark:text-blue-400 underline">${emailEsc}</a> within <strong>7 days</strong> with your registered email and <strong>Razorpay Payment ID (<code>pay_...</code>)</strong> before raising a bank chargeback so we can resolve it promptly.</p>
             </div>
           `;
         }
@@ -7525,8 +7525,8 @@ if (tabId === "refund") {
             <p class="text-xs text-slate-400">Last updated: ${esc(P.LAST_UPDATED)}</p>
             <p><strong>${brandEsc}</strong> provides a <strong>100% digital online software service (SaaS)</strong>. We do <strong>NOT</strong> sell or ship any physical goods.</p>
 
-            <div class="tb-pol-card bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60">
-              <p class="font-bold text-indigo-800 dark:text-indigo-200">No Courier · No COD ·</p>
+            <div class="tb-pol-card bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/60">
+              <p class="font-bold text-blue-800 dark:text-blue-200">No Courier · No COD ·</p>
               <p class="text-xs mt-1">All Pro plan upgrades are delivered electronically directly inside your account on ${siteEsc}.</p>
             </div>
 
@@ -7537,7 +7537,7 @@ if (tabId === "refund") {
             </ul>
 
             <h4 class="text-slate-900 dark:text-white">Delayed Activation Support</h4>
-            <p>If Pro access is not visible within the stated timeline, email <a href="mailto:${emailEsc}" class="text-indigo-600 dark:text-indigo-400 underline">${emailEsc}</a> with your Razorpay Payment ID (pay_...) for priority verification and instant activation.</p>
+            <p>If Pro access is not visible within the stated timeline, email <a href="mailto:${emailEsc}" class="text-blue-600 dark:text-blue-400 underline">${emailEsc}</a> with your Razorpay Payment ID (pay_...) for priority verification and instant activation.</p>
           </div>
         `;
       }
@@ -7558,7 +7558,7 @@ if (tabId === "refund") {
             <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
               <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50/80 dark:bg-slate-900">
                 <div class="min-w-0">
-                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${esc(P.BRAND_NAME)} · Official Policy</p>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">${esc(P.BRAND_NAME)} · Official Policy</p>
                   <h3 id="tb-policy-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">About Us</h3>
                 </div>
                 <button type="button" id="tb-policy-close" aria-label="Close Policy"
@@ -7627,7 +7627,7 @@ if (tabId === "refund") {
         document.querySelectorAll(".tb-pol-tab-btn").forEach((btn) => {
           const active = btn.getAttribute("data-tb-pol-tab") === tab.id;
           btn.className = active
-            ? "tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm whitespace-nowrap transition cursor-pointer shrink-0"
+            ? "tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm whitespace-nowrap transition cursor-pointer shrink-0"
             : "tb-pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition cursor-pointer shrink-0";
         });
 
@@ -7673,7 +7673,7 @@ if (tabId === "refund") {
                     <span>HTTPS / TLS Encrypted</span>
                   </div>
                   <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                    <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">🛡️</span>
+                    <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">🛡️</span>
                     <span>100% Private Trade Logs</span>
                   </div>
                   <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
@@ -7690,7 +7690,7 @@ if (tabId === "refund") {
               <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
                 <div class="space-y-3">
                   <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M16 7h5v5" />
                       </svg>
@@ -7700,26 +7700,26 @@ if (tabId === "refund") {
                   <p class="leading-relaxed text-slate-500 dark:text-slate-400">
                     Smart trading journal &amp; performance analytics SaaS tool for Stocks, Options, Futures, Forex &amp; Crypto traders.
                   </p>
-                  ${hasLegalName() ? `<p class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Operated by: <span class="text-indigo-600 dark:text-indigo-400">${esc(P.LEGAL_NAME)}</span></p>` : ""}
+                  ${hasLegalName() ? `<p class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Operated by: <span class="text-blue-600 dark:text-blue-400">${esc(P.LEGAL_NAME)}</span></p>` : ""}
                 </div>
 
                 <div class="space-y-2.5">
                   <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Platform</h4>
                   <ul class="space-y-2">
-                    <li><a href="#about-us" data-tb-open-pol="about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About Us</a></li>
-                    <li><a href="#pricing" data-tb-open-pol="pricing" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Pricing Details (INR)</a></li>
-                    <li><a href="#shipping-policy" data-tb-open-pol="shipping" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Digital Delivery Policy</a></li>
-                    <li><button type="button" id="tb-footer-signup-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer">Create Free Account</button></li>
+                    <li><a href="#about-us" data-tb-open-pol="about" class="hover:text-blue-600 dark:hover:text-blue-400 transition">About Us</a></li>
+                    <li><a href="#pricing" data-tb-open-pol="pricing" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Pricing Details (INR)</a></li>
+                    <li><a href="#shipping-policy" data-tb-open-pol="shipping" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Digital Delivery Policy</a></li>
+                    <li><button type="button" id="tb-footer-signup-btn" class="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">Create Free Account</button></li>
                   </ul>
                 </div>
 
                 <div class="space-y-2.5">
                   <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Legal &amp; Policies</h4>
                   <ul class="space-y-2">
-                    <li><a href="#terms" data-tb-open-pol="terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Terms &amp; Conditions</a></li>
-                    <li><a href="#privacy-policy" data-tb-open-pol="privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Privacy Policy</a></li>
-                    <li><a href="#refund-policy" data-tb-open-pol="refund" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Refund &amp; Cancellation Policy</a></li>
-                    <li><a href="#contact-us" data-tb-open-pol="contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Support &amp; Grievance Desk</a></li>
+                    <li><a href="#terms" data-tb-open-pol="terms" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Terms &amp; Conditions</a></li>
+                    <li><a href="#privacy-policy" data-tb-open-pol="privacy" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Privacy Policy</a></li>
+                    <li><a href="#refund-policy" data-tb-open-pol="refund" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Refund &amp; Cancellation Policy</a></li>
+                    <li><a href="#contact-us" data-tb-open-pol="contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Support &amp; Grievance Desk</a></li>
                   </ul>
                 </div>
 
@@ -7727,15 +7727,15 @@ if (tabId === "refund") {
                   <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Support</h4>
                   <ul class="space-y-2">
                     <li class="break-all">
-                      <a href="mailto:${emailEsc}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">✉️ ${emailEsc}</a>
+                      <a href="mailto:${emailEsc}" class="hover:text-blue-600 dark:hover:text-blue-400 transition">✉️ ${emailEsc}</a>
                     </li>
-                    ${hasPhone() ? `<li><a href="tel:${phoneEsc.replace(/[^+0-9]/g, "")}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">📞 ${phoneEsc}</a></li>` : ""}
+                    ${hasPhone() ? `<li><a href="tel:${phoneEsc.replace(/[^+0-9]/g, "")}" class="hover:text-blue-600 dark:hover:text-blue-400 transition">📞 ${phoneEsc}</a></li>` : ""}
                     <li class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       ${esc(P.SUPPORT_HOURS)}<br/>
                       ${esc(P.CITY_STATE)}
                     </li>
                     <li>
-                      <a href="#contact-us" data-tb-open-pol="contact" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                      <a href="#contact-us" data-tb-open-pol="contact" class="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 hover:underline">
                         Send Support Message &rarr;
                       </a>
                     </li>
@@ -7876,13 +7876,13 @@ if (tabId === "refund") {
           const cardsGrid = body.firstElementChild;
           const rzpHtml = `
             <div id="tb-razorpay-box" data-tb-skip="1"
-              class="p-4 rounded-xl bg-gradient-to-br from-indigo-50 to-emerald-50 dark:from-indigo-950/50 dark:to-emerald-950/40 border border-indigo-200 dark:border-indigo-700/70 space-y-2.5">
+              class="p-4 rounded-xl bg-gradient-to-br from-blue-50 to-emerald-50 dark:from-blue-950/50 dark:to-emerald-950/40 border border-blue-200 dark:border-blue-700/70 space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                <span class="text-indigo-700 dark:text-indigo-300">⚡ Instant Automated Checkout</span>
+                <span class="text-blue-700 dark:text-blue-300">⚡ Instant Automated Checkout</span>
                 <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">1-Sec Activation</span>
               </div>
               <button type="button" id="tb-razorpay-btn"
-                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
                 Pay Instantly with Razorpay
               </button>
               <p class="text-[11px] text-center text-slate-600 dark:text-slate-300">
@@ -7955,7 +7955,7 @@ if (tabId === "refund") {
         btn.disabled = true;
         btn.dataset.busy = "1";
         btn.textContent = "Opening secure checkout...";
-        setStatus("Creating secure Razorpay order...", "text-indigo-600 dark:text-indigo-400");
+        setStatus("Creating secure Razorpay order...", "text-blue-600 dark:text-blue-400");
 
         try {
           const idToken = await user.getIdToken();
@@ -7997,7 +7997,7 @@ if (tabId === "refund") {
               btn.disabled = true;
               btn.dataset.busy = "1";
               btn.textContent = "Activating Pro Plan...";
-              setStatus("Verifying payment with Razorpay...", "text-indigo-600 dark:text-indigo-400");
+              setStatus("Verifying payment with Razorpay...", "text-blue-600 dark:text-blue-400");
 
               try {
                 const freshToken = await user.getIdToken();
@@ -8102,7 +8102,7 @@ if (tabId === "refund") {
         const cls = {
           ok: "text-emerald-600 dark:text-emerald-400",
           err: "text-rose-600 dark:text-rose-400",
-          info: "text-indigo-600 dark:text-indigo-400",
+          info: "text-blue-600 dark:text-blue-400",
           muted: "text-slate-500 dark:text-slate-400"
         }[tone] || "text-slate-500 dark:text-slate-400";
         el.textContent = msg;
@@ -8114,8 +8114,8 @@ if (tabId === "refund") {
         document.querySelectorAll("[data-tb-gift-dur]").forEach((btn) => {
           const isAct = btn.getAttribute("data-tb-gift-dur") === selectedDuration;
           btn.className = isAct
-            ? "py-2 px-2 rounded-xl text-[11px] font-extrabold bg-indigo-600 text-white border border-indigo-600 shadow-sm cursor-pointer transition"
-            : "py-2 px-2 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer transition";
+            ? "py-2 px-2 rounded-xl text-[11px] font-extrabold bg-blue-600 text-white border border-blue-600 shadow-sm cursor-pointer transition"
+            : "py-2 px-2 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer transition";
         });
       }
 
@@ -8183,7 +8183,7 @@ if (tabId === "refund") {
                  </div>`
               : `<button type="button" data-tb-cancel-ask="${esc(g.uid)}" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold shrink-0 cursor-pointer transition">Cancel Pro</button>`;
           } else {
-            actionHtml = `<button type="button" data-tb-refill-email="${esc(g.email)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold shrink-0 cursor-pointer transition">Re-Gift</button>`;
+            actionHtml = `<button type="button" data-tb-refill-email="${esc(g.email)}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold shrink-0 cursor-pointer transition">Re-Gift</button>`;
           }
 
           return `
@@ -8288,13 +8288,13 @@ if (tabId === "refund") {
             <!-- Gift Free Pro Form -->
             <form id="tb-gift-form" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
               <div>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🎁 Gift Free Pro Plan</p>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">🎁 Gift Free Pro Plan</p>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Enter email here if you want to give a pro plan to anyone.</p>
               </div>
 
               <input type="email" id="tb-gift-email" required autocomplete="off"
                 placeholder="xyz123@gmail.com"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none" />
 
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-tb-gift-dur="30d">30 Days</button>
@@ -8303,7 +8303,7 @@ if (tabId === "refund") {
               </div>
 
               <button type="submit" id="tb-gift-submit"
-                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition">
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition">
                 🎁 Give Free Pro Gift
               </button>
 
@@ -8317,7 +8317,7 @@ if (tabId === "refund") {
                   <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Gifted Person</h4>
                   <span id="tb-gift-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">0 Active</span>
                 </div>
-                <button type="button" id="tb-gift-refresh-btn" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Refresh</button>
+                <button type="button" id="tb-gift-refresh-btn" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Refresh</button>
               </div>
 
               <div id="tb-gift-list" class="space-y-2.5">
