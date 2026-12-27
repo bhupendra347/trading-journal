@@ -3216,7 +3216,7 @@
             const expDate = subState.expiresAt ? new Date(subState.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
             subSettingsBtn.innerHTML = `
               <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
-                ⚡ Pro Plan Active — Unlimited Trades (Till ${expDate})
+                 Pro Plan Active — Unlimited Trades (Till ${expDate})
               </div>`;
           } else {
             subSettingsBtn.innerHTML = `
@@ -3917,7 +3917,7 @@
     import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     function initLoggedInPlanUpgrade() {
-      // 1. Top bar ke "⚡ Pro" badge ko Mobile + Laptop par clickable banayein
+      // 1. Top bar ke "Pro" badge ko Mobile + Laptop par clickable banayein
       function enhancePlanBadge() {
         const badge = document.getElementById('sub-plan-badge');
         if (!badge) return;
@@ -3928,7 +3928,7 @@
 
         const txt = badge.textContent || '';
         if (txt.includes('Pro') && !txt.includes('Plans')) {
-          badge.innerHTML = `<span>⚡ Pro</span><span class="opacity-75 text-[10px] underline ml-0.5">Plans</span>`;
+          badge.innerHTML = `<span>Pro</span><span class="opacity-75 text-[10px] underline ml-0.5">Plans</span>`;
           badge.title = 'Click karke Plan Extend (₹99) ya Annual Upgrade (₹798) karein';
           badge.onclick = function (e) {
             e.preventDefault();
@@ -3952,7 +3952,7 @@
           box.innerHTML = `
             <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2.5">
               <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
-                ⚡ Pro Plan Active ${validTill ? `(Valid till ${validTill})` : ''}
+                 Pro Plan Active ${validTill ? `(Valid till ${validTill})` : ''}
               </div>
               <button type="button" id="tb-extend-plan-btn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); if(typeof window.openSubModal==='function')window.openSubModal('Apna Pro plan extend ya Annual (₹798) per upgrade karein.');" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                 Extend / Upgrade Plan
@@ -6433,7 +6433,7 @@
               const expDate = subState.expiresAt
                 ? new Date(subState.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                 : '';
-              badge.innerHTML = `<span>⚡ Pro</span><span class="opacity-75 text-[10px] underline ml-0.5">Plans</span>`;
+              badge.innerHTML = `<span>Pro</span><span class="opacity-75 text-[10px] underline ml-0.5">Plans</span>`;
               badge.title = `Pro Active${expDate ? ` (Till ${expDate})` : ''} — Click to Extend/Upgrade`;
               badge.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/50 transition cursor-pointer shrink-0';
               badge.onclick = (e) => {
@@ -6485,7 +6485,7 @@
               box.innerHTML = `
                 <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2.5">
                   <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 text-center">
-                    ⚡ Pro Plan Active ${expDate ? `(Valid till ${expDate})` : ''}
+                     Pro Plan Active ${expDate ? `(Valid till ${expDate})` : ''}
                   </div>
                   <button type="button" id="tb-settings-extend-btn" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
                     Extend / Upgrade Plan (₹${M} / ₹${A})
