@@ -2580,13 +2580,13 @@
         const tooltip = d3.select(container)
           .append('div')
           .attr('class', 'pointer-events-none hidden absolute z-20 px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs shadow-lg border border-slate-700');
-
+          const barW = Math.min(xScale.bandwidth(), 48);
         g.selectAll('rect')
           .data(data)
           .enter()
           .append('rect')
-          .attr('x', d => xScale(d.label))
-          .attr('width', xScale.bandwidth())
+          .attr('x', d => xScale(d.label) + (xScale.bandwidth() - barW) / 2)
+          .attr('width', barW)
           .attr('y', d => d.pnl >= 0 ? yScale(d.pnl) : yScale(0))
           .attr('height', d => d.pnl === 0 ? 2 : Math.max(3, Math.abs(yScale(d.pnl) - yScale(0))))
           .attr('rx', 5)
