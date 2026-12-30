@@ -3511,7 +3511,7 @@
   <div id="tb-landing-page" class="fixed inset-0 z-[90] w-full max-w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden flex flex-col">
     <!-- Top Navbar (Brand Left + 3 Tabs Center + Login & Sign Up Top Right) -->
     <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <!-- Brand Logo -->
         <a href="#top" onclick="window.switchLandingTab('about')" class="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
@@ -3530,7 +3530,16 @@
         </nav>
 
         <!-- Top-Right Corner: Theme Toggle + Login + Sign Up -->
-        <div class="flex flex-wrap md:flex-nowrap items-center justify-end gap-1.5 sm:gap-2.5 w-full md:w-auto">
+        <div class="hidden md:flex items-center gap-2.5 shrink-0">
+         <!-- Mobile 3-Line (Hamburger) Menu Button -->
+        <button type="button" id="lp-mobile-menu-btn" onclick="window.toggleLandingMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" aria-controls="lp-mobile-menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
+          <svg id="lp-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="lp-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
           <button type="button" onclick="if(typeof toggleTheme==='function') toggleTheme();" title="Toggle Dark/Light Theme" class="p-2 rounded-xl shrink-0 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -3546,8 +3555,58 @@
           </button>
         </div>
       </div>
-    </header>
+    <!-- Mobile Dropdown Menu (Opens on 3-line click) -->
+      <div id="lp-mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
+        <div class="px-4 py-4 space-y-2">
+          <button type="button" onclick="window.switchLandingTab('about', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">About Us</button>
+          <button type="button" onclick="window.switchLandingTab('subscription', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Subscription</button>
+          <button type="button" onclick="window.switchLandingTab('help', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Help</button>
 
+          <div class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+            <button type="button" onclick="if(typeof toggleTheme==='function') toggleTheme(); window.toggleLandingMobileMenu(true);" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+              <span>Light / Dark Theme</span>
+            </button>
+            <button type="button" onclick="window.openAuthModal('login'); window.toggleLandingMobileMenu(true);" class="w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 transition">
+              Login
+            </button>
+            <button type="button" onclick="window.openAuthModal('signup'); window.toggleLandingMobileMenu(true);" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-sm font-bold shadow-sm shadow-blue-600/30 transition">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+<script>
+      // Mobile 3-line menu toggle (auto-closes on item click, outside tap, or Escape)
+      window.toggleLandingMobileMenu = function (forceClose) {
+        var menu = document.getElementById('lp-mobile-menu');
+        var btn = document.getElementById('lp-mobile-menu-btn');
+        var iconMenu = document.getElementById('lp-icon-menu');
+        var iconClose = document.getElementById('lp-icon-close');
+        if (!menu) return;
+        var shouldOpen = forceClose === true ? false : menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !shouldOpen);
+        if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        if (iconMenu) iconMenu.classList.toggle('hidden', shouldOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !shouldOpen);
+      };
+
+      document.addEventListener('click', function (e) {
+        var menu = document.getElementById('lp-mobile-menu');
+        var btn = document.getElementById('lp-mobile-menu-btn');
+        if (!menu || menu.classList.contains('hidden')) return;
+        if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          window.toggleLandingMobileMenu(true);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.toggleLandingMobileMenu(true);
+      });
+    </script>
     <!-- Main Landing Content -->
     <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       <!-- HERO SECTION: Big Website Name + 60 Trades Free + Intro -->
