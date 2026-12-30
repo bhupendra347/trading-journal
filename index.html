@@ -87,17 +87,17 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-blue-500 selection:text-white">
  <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2 py-2.5 md:py-0 md:h-16">
         <!-- Brand Logo -->
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dashboard')">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+        <div class="flex items-center gap-2 cursor-pointer shrink-0 min-w-0" onclick="switchTab('dashboard')">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
             </svg>
           </div>
           <div>
-            <h1 class="text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">TradeBook Pro</h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white whitespace-nowrap">TradeBook Pro</h1>
             <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Smart Trading Journal</p>
           </div>
         </div>
@@ -111,9 +111,9 @@
         </nav>
 
         <!-- Action Buttons -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5 sm:gap-2 w-full md:w-auto justify-end">
           <!-- Add Trade Primary CTA -->
-          <button onclick="openTradeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-sm font-semibold shadow-sm shadow-blue-600/30 transition-all">
+          <button onclick="openTradeModal()" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 mr-auto md:mr-0 shadow-sm shadow-blue-600/30 transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
@@ -121,7 +121,7 @@
           </button>
 
           <!-- Settings / Backup Button -->
-          <button onclick="openSettingsModal()" title="Settings & Data Backup" aria-label="Settings and Backup" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+          <button onclick="openSettingsModal()" title="Settings & Data Backup" aria-label="Settings and Backup" class="p-2 sm:p-2.5 rounded-xl shrink-0 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -129,11 +129,11 @@
           </button>
 
           <!-- Dark Mode Toggle -->
-          <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Dark Mode" class="p-2 sm:p-2.5 rounded-xl shrink-0 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+            <svg id="icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-moon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
