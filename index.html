@@ -3528,18 +3528,8 @@
           <button type="button" onclick="window.switchLandingTab('subscription', true)" id="lp-top-tab-subscription" class="px-3 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition">Subscription</button>
           <button type="button" onclick="window.switchLandingTab('help', true)" id="lp-top-tab-help" class="px-3 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition">Help</button>
         </nav>
-
-        <!-- Top-Right Corner: Theme Toggle + Login + Sign Up -->
+<!-- Top-Right Corner: Theme Toggle + Login + Sign Up (Desktop Only) -->
         <div class="hidden md:flex items-center gap-2.5 shrink-0">
-         <!-- Mobile 3-Line (Hamburger) Menu Button -->
-        <button type="button" id="lp-mobile-menu-btn" onclick="window.toggleLandingMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" aria-controls="lp-mobile-menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
-          <svg id="lp-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="lp-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
           <button type="button" onclick="if(typeof toggleTheme==='function') toggleTheme();" title="Toggle Dark/Light Theme" class="p-2 rounded-xl shrink-0 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -3554,8 +3544,19 @@
             Sign Up
           </button>
         </div>
+
+        <!-- Mobile 3-Line (Hamburger) Menu Button (BAHAR rakha hai taaki Mobile par dikhe) -->
+        <button type="button" id="lp-mobile-menu-btn" onclick="window.toggleLandingMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" aria-controls="lp-mobile-menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
+          <svg id="lp-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="lp-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-    <!-- Mobile Dropdown Menu (Opens on 3-line click) -->
+
+      <!-- Mobile Dropdown Menu (Opens on 3-line click) -->
       <div id="lp-mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
         <div class="px-4 py-4 space-y-2">
           <button type="button" onclick="window.switchLandingTab('about', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">About Us</button>
@@ -3579,6 +3580,7 @@
         </div>
       </div>
     </header>
+        
 <script>
       // Mobile 3-line menu toggle (auto-closes on item click, outside tap, or Escape)
       window.toggleLandingMobileMenu = function (forceClose) {
