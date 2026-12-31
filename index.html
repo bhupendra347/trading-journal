@@ -8471,6 +8471,596 @@ if (tabId === "refund") {
       }, 300);
     }
   </script>
+<!-- ==================== MOBILE DESKTOP-MODE: 3-LINE MENU (SETTINGS, OWNER, THEME, LOGOUT) ==================== -->
+  <style id="tb-dm-menu-css">
+    /* Hamburger wrapper hidden by default (real laptop & normal mobile stay untouched) */
+    #tb-dm-wrap {
+      display: none;
+      position: relative;
+      flex-shrink: 0;
+    }
 
+    header.tb-dm-active #tb-dm-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Prevent header & dropdown from clipping or wrapping in Mobile Desktop Mode */
+    header.tb-dm-active,
+    header.tb-dm-active > div,
+    header.tb-dm-active .tb-dm-inner {
+      overflow: visible !important;
+    }
+
+    header.tb-dm-active .tb-dm-inner {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      height: 64px !important;
+      gap: 10px !important;
+    }
+
+    /* Keep brand logo crisp on one line */
+    header.tb-dm-active .tb-dm-brand,
+    header.tb-dm-active .tb-dm-brand h1,
+    header.tb-dm-active .tb-dm-brand p {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* Give navigation tabs plenty of breathing room so nothing wraps to 2 lines */
+    header.tb-dm-active .tb-dm-nav {
+      display: inline-flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      gap: 2px !important;
+    }
+
+    header.tb-dm-active .tb-dm-nav button,
+    header.tb-dm-active .tb-dm-nav a {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      padding: 6px 11px !important;
+      font-size: 13px !important;
+      line-height: 1.25 !important;
+    }
+
+    /* Actions hold only "+ Add Trade" + "☰" cleanly */
+    header.tb-dm-active .tb-dm-actions {
+      width: auto !important;
+      display: inline-flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      flex-shrink: 0 !important;
+      gap: 8px !important;
+      margin-left: 8px !important;
+    }
+
+    header.tb-dm-active .tb-dm-add-cta {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* 3-Line Menu Button */
+    #tb-dm-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #tb-dm-menu-btn:hover {
+      background: #e2e8f0;
+    }
+
+    html.dark #tb-dm-menu-btn,
+    body.dark #tb-dm-menu-btn,
+    [data-theme="dark"] #tb-dm-menu-btn {
+      border-color: rgba(148, 163, 184, 0.22);
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    html.dark #tb-dm-menu-btn:hover,
+    body.dark #tb-dm-menu-btn:hover,
+    [data-theme="dark"] #tb-dm-menu-btn:hover {
+      background: #334155;
+    }
+
+    /* Dropdown Panel (Light + Dark Mode aware) */
+    #tb-dm-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 230px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+      z-index: 80;
+      box-sizing: border-box;
+    }
+
+    #tb-dm-dropdown.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    html.dark #tb-dm-dropdown,
+    body.dark #tb-dm-dropdown,
+    [data-theme="dark"] #tb-dm-dropdown {
+      background: #0f172a;
+      border-color: rgba(148, 163, 184, 0.20);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Moved real buttons inside dropdown */
+    #tb-dm-dropdown .tb-dm-item:not(.hidden) {
+      width: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 10px !important;
+      padding: 10px 12px !important;
+      margin: 0 !important;
+      border-radius: 11px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+      text-align: left !important;
+      box-sizing: border-box !important;
+      flex-shrink: 0 !important;
+    }
+
+    #tb-dm-dropdown .tb-dm-item.hidden {
+      display: none !important;
+    }
+
+    #tb-dm-dropdown .tb-dm-item svg {
+      width: 18px !important;
+      height: 18px !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* Consistent item order inside dropdown: Owner -> Settings -> Theme -> Logout */
+    #tb-dm-dropdown .tb-dm-item-owner {
+      order: 1;
+      justify-content: center !important;
+      margin-bottom: 2px !important;
+    }
+
+    #tb-dm-dropdown .tb-dm-item-settings {
+      order: 2;
+    }
+
+    #tb-dm-dropdown .tb-dm-item-theme {
+      order: 3;
+    }
+
+    #tb-dm-dropdown .tb-dm-item-logout {
+      order: 4;
+      justify-content: center !important;
+      margin-top: 2px !important;
+    }
+
+    #tb-dm-dropdown .tb-dm-btn-label {
+      display: inline !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      line-height: 1.25 !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.__tbDesktopModeMenuLoaded) return;
+      window.__tbDesktopModeMenuLoaded = true;
+
+      var headerEl = null;
+      var innerEl = null;
+      var brandEl = null;
+      var navEl = null;
+      var actionsEl = null;
+      var menuWrapEl = null;
+      var menuBtnEl = null;
+      var dropdownEl = null;
+      var observer = null;
+      var resizeTimer = null;
+      var retryTimer = null;
+      var isMenuOpen = false;
+      var movedItems = []; // [{ el, anchor, kind, injectedLabel }]
+
+      // Detect ONLY mobile phone / touch device running Desktop Mode (viewport >= 768px)
+      function isMobileDesktopMode() {
+        var w = window.innerWidth || document.documentElement.clientWidth || 0;
+        // Normal mobile portrait (< 768px) stays completely untouched
+        if (w < 768) return false;
+
+        var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        var noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
+        var anyFine = window.matchMedia && window.matchMedia("(any-pointer: fine)").matches;
+        var isTouchOnly = Boolean(coarse && noHover && !anyFine);
+
+        // Fallback if a mobile browser masks pointer media in Desktop Mode
+        var uaMobile = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent || "");
+        var smallScreen = Boolean(window.screen && Math.min(window.screen.width, window.screen.height) <= 600);
+
+        return isTouchOnly || ((uaMobile || smallScreen) && w >= 768 && w <= 1200);
+      }
+
+      function getCleanText(el) {
+        return (el.textContent || "").replace(/\s+/g, " ").trim();
+      }
+
+      function getBtnMeta(el) {
+        return (
+          getCleanText(el) + " " +
+          (el.getAttribute("title") || "") + " " +
+          (el.getAttribute("aria-label") || "") + " " +
+          (el.getAttribute("onclick") || "") + " " +
+          (el.id || "")
+        ).toLowerCase();
+      }
+
+      function isAddTradeBtn(el) {
+        var txt = getCleanText(el);
+        var onclick = el.getAttribute("onclick") || "";
+        return onclick.indexOf("openTradeModal") !== -1 || /^\+?\s*(add|log)\s+trade$/i.test(txt);
+      }
+
+      function classifyTargetButton(el) {
+        if (!el || isAddTradeBtn(el)) return null;
+        if (el.closest("#tb-dm-wrap") || (navEl && navEl.contains(el)) || (brandEl && brandEl.contains(el))) {
+          return null;
+        }
+        var meta = getBtnMeta(el);
+        var txt = getCleanText(el).toLowerCase();
+
+        // Exclude tab buttons just in case
+        if (/^(dashboard|trade log|p&l calendar|calendar|tools|beginner tools)$/.test(txt)) return null;
+
+        if (meta.indexOf("opensettingsmodal") !== -1 || /settings|backup/.test(meta)) {
+          return { kind: "settings", fallbackLabel: "Settings" };
+        }
+        if (el.id === "theme-toggle-btn" || meta.indexOf("toggletheme") !== -1 || /toggle dark|light\/dark|dark mode|theme/.test(meta)) {
+          return { kind: "theme", fallbackLabel: "Theme" };
+        }
+        if (/logout|log\s*out|sign\s*out/.test(meta)) {
+          return { kind: "logout", fallbackLabel: "Logout" };
+        }
+        if (/owner|admin\s*panel|\bpro\b|upgrade|free\s*left|\bplan\b/.test(meta) && txt.length <= 32) {
+          return { kind: "owner", fallbackLabel: "" };
+        }
+        return null;
+      }
+
+      function isElementVisible(el, stopAt) {
+        var cur = el;
+        while (cur && cur !== stopAt && cur !== document.body) {
+          if (cur.classList && cur.classList.contains("hidden")) return false;
+          var st = window.getComputedStyle(cur);
+          if (st.display === "none" || st.visibility === "hidden") return false;
+          cur = cur.parentElement;
+        }
+        return true;
+      }
+
+      function setMenuOpen(open) {
+        if (!dropdownEl || !menuBtnEl) return;
+        isMenuOpen = Boolean(open);
+        dropdownEl.classList.toggle("is-open", isMenuOpen);
+        menuBtnEl.setAttribute("aria-expanded", isMenuOpen ? "true" : "false");
+
+        var iconMenu = document.getElementById("tb-dm-icon-menu");
+        var iconClose = document.getElementById("tb-dm-icon-close");
+        if (iconMenu) iconMenu.style.display = isMenuOpen ? "none" : "block";
+        if (iconClose) iconClose.style.display = isMenuOpen ? "block" : "none";
+      }
+
+      function locateDashboardHeader() {
+        var headers = document.querySelectorAll("header");
+        for (var i = 0; i < headers.length; i++) {
+          var h = headers[i];
+          if (h.closest("#tb-landing-page") || h.closest("[role='dialog']") || h.closest("[data-tb-skip='1']")) {
+            continue;
+          }
+          var text = (h.textContent || "").toLowerCase();
+          if (text.indexOf("dashboard") !== -1 && (text.indexOf("add trade") !== -1 || text.indexOf("log trade") !== -1)) {
+            headerEl = h;
+            break;
+          }
+        }
+        if (!headerEl) return false;
+
+        // Walk down single-child wrapper divs to reach the actual flex bar
+        var cur = headerEl;
+        for (var d = 0; d < 3; d++) {
+          if (cur.children.length === 1 && cur.firstElementChild.tagName === "DIV") {
+            cur = cur.firstElementChild;
+          } else {
+            break;
+          }
+        }
+        innerEl = cur;
+
+        brandEl = null;
+        navEl = null;
+        actionsEl = null;
+
+        var children = Array.prototype.slice.call(innerEl.children);
+        for (var j = 0; j < children.length; j++) {
+          var ch = children[j];
+          if (ch.id === "tb-dm-wrap") continue;
+          if (ch.tagName === "NAV") {
+            navEl = ch;
+            continue;
+          }
+          var hasAdd = Array.prototype.slice.call(ch.querySelectorAll("button, a")).some(isAddTradeBtn) ||
+            ((ch.tagName === "BUTTON" || ch.tagName === "A") && isAddTradeBtn(ch));
+          if (!brandEl && (ch.textContent || "").toLowerCase().indexOf("tradebook") !== -1 && !hasAdd) {
+            brandEl = ch;
+          } else if (!actionsEl && hasAdd) {
+            actionsEl = ch;
+          }
+        }
+
+        return Boolean(innerEl && actionsEl);
+      }
+
+      function ensureMenuElements() {
+        if (menuWrapEl && document.body.contains(menuWrapEl)) return;
+
+        menuWrapEl = document.createElement("div");
+        menuWrapEl.id = "tb-dm-wrap";
+        menuWrapEl.setAttribute("data-tb-skip", "1");
+
+        menuBtnEl = document.createElement("button");
+        menuBtnEl.type = "button";
+        menuBtnEl.id = "tb-dm-menu-btn";
+        menuBtnEl.setAttribute("aria-label", "Open Menu");
+        menuBtnEl.setAttribute("aria-expanded", "false");
+        menuBtnEl.setAttribute("aria-controls", "tb-dm-dropdown");
+        menuBtnEl.innerHTML =
+          '<svg id="tb-dm-icon-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />' +
+          '</svg>' +
+          '<svg id="tb-dm-icon-close" width="20" height="20" style="display:none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />' +
+          '</svg>';
+
+        dropdownEl = document.createElement("div");
+        dropdownEl.id = "tb-dm-dropdown";
+        dropdownEl.setAttribute("role", "menu");
+
+        menuWrapEl.appendChild(menuBtnEl);
+        menuWrapEl.appendChild(dropdownEl);
+
+        menuBtnEl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setMenuOpen(!isMenuOpen);
+        });
+
+        // Auto-close dropdown after clicking any moved action button
+        dropdownEl.addEventListener("click", function (e) {
+          var clickedBtn = e.target.closest(".tb-dm-item");
+          if (clickedBtn) {
+            setTimeout(function () { setMenuOpen(false); }, 0);
+          }
+        });
+
+        actionsEl.appendChild(menuWrapEl);
+      }
+
+      function restoreOne(item) {
+        if (item.injectedLabel && item.injectedLabel.parentNode) {
+          item.injectedLabel.parentNode.removeChild(item.injectedLabel);
+        }
+        item.el.classList.remove(
+          "tb-dm-item",
+          "tb-dm-item-owner",
+          "tb-dm-item-settings",
+          "tb-dm-item-theme",
+          "tb-dm-item-logout"
+        );
+        if (item.anchor && item.anchor.parentNode) {
+          if (document.body.contains(item.el)) {
+            item.anchor.parentNode.insertBefore(item.el, item.anchor);
+          }
+          item.anchor.parentNode.removeChild(item.anchor);
+        }
+      }
+
+      function restoreAll() {
+        for (var i = movedItems.length - 1; i >= 0; i--) {
+          restoreOne(movedItems[i]);
+        }
+        movedItems = [];
+        setMenuOpen(false);
+      }
+
+      function isAlreadyMoved(el) {
+        for (var i = 0; i < movedItems.length; i++) {
+          if (movedItems[i].el === el) return true;
+        }
+        return false;
+      }
+
+      function moveTargetButtonsIntoDropdown() {
+        // Check previously moved items first: restore any whose original wrapper got hidden or removed
+        for (var m = movedItems.length - 1; m >= 0; m--) {
+          var existing = movedItems[m];
+          if (!document.body.contains(existing.el)) {
+            if (existing.anchor && existing.anchor.parentNode) {
+              existing.anchor.parentNode.removeChild(existing.anchor);
+            }
+            movedItems.splice(m, 1);
+            continue;
+          }
+          if (existing.anchor && existing.anchor.parentElement && !isElementVisible(existing.anchor.parentElement, innerEl)) {
+            restoreOne(existing);
+            movedItems.splice(m, 1);
+          }
+        }
+
+        // Gather all candidate buttons inside actionsEl and sibling containers (catches JS-injected Owner/Logout too)
+        var candidates = [];
+        var innerChildren = Array.prototype.slice.call(innerEl.children);
+        for (var i = 0; i < innerChildren.length; i++) {
+          var ch = innerChildren[i];
+          if (ch === brandEl || ch === navEl || ch.id === "tb-dm-wrap") continue;
+          var btns = ch.querySelectorAll("button, a");
+          for (var b = 0; b < btns.length; b++) {
+            candidates.push(btns[b]);
+          }
+          if (ch.tagName === "BUTTON" || ch.tagName === "A") {
+            candidates.push(ch);
+          }
+        }
+
+        for (var c = 0; c < candidates.length; c++) {
+          var el = candidates[c];
+          if (isAddTradeBtn(el)) {
+            el.classList.add("tb-dm-add-cta");
+            continue;
+          }
+          if (isAlreadyMoved(el)) continue;
+
+          var info = classifyTargetButton(el);
+          if (!info) continue;
+          if (!isElementVisible(el, innerEl)) continue;
+
+          // Save exact original position via comment anchor
+          var anchor = document.createComment("tb-dm-anchor");
+          el.parentNode.insertBefore(anchor, el);
+
+          // Add clean text label only for icon-only buttons (Settings, Theme, etc.)
+          var injectedLabel = null;
+          if (getCleanText(el) === "" && info.fallbackLabel) {
+            injectedLabel = document.createElement("span");
+            injectedLabel.className = "tb-dm-btn-label";
+            injectedLabel.textContent = info.fallbackLabel;
+            el.appendChild(injectedLabel);
+          }
+
+          el.classList.add("tb-dm-item", "tb-dm-item-" + info.kind);
+          dropdownEl.appendChild(el);
+
+          movedItems.push({
+            el: el,
+            anchor: anchor,
+            kind: info.kind,
+            injectedLabel: injectedLabel
+          });
+        }
+      }
+
+      function attachObserver() {
+        if (!innerEl) return;
+        if (!observer) {
+          observer = new MutationObserver(function (mutations) {
+            // Ignore mutations caused solely by opening/closing our own dropdown
+            var relevant = false;
+            for (var i = 0; i < mutations.length; i++) {
+              var t = mutations[i].target;
+              if (menuWrapEl && (t === menuWrapEl || menuWrapEl.contains(t))) continue;
+              relevant = true;
+              break;
+            }
+            if (relevant) scheduleSync(60);
+          });
+        }
+        observer.observe(innerEl, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class", "style"]
+        });
+      }
+
+      function sync() {
+        if (observer) observer.disconnect();
+        try {
+          if (!headerEl || !document.body.contains(headerEl) || !actionsEl || !document.body.contains(actionsEl)) {
+            if (!locateDashboardHeader()) return;
+          }
+
+          if (isMobileDesktopMode()) {
+            ensureMenuElements();
+            headerEl.classList.add("tb-dm-active");
+            if (innerEl) innerEl.classList.add("tb-dm-inner");
+            if (brandEl) brandEl.classList.add("tb-dm-brand");
+            if (navEl) navEl.classList.add("tb-dm-nav");
+            if (actionsEl) actionsEl.classList.add("tb-dm-actions");
+            moveTargetButtonsIntoDropdown();
+          } else {
+            restoreAll();
+            if (headerEl) headerEl.classList.remove("tb-dm-active");
+            if (innerEl) innerEl.classList.remove("tb-dm-inner");
+            if (brandEl) brandEl.classList.remove("tb-dm-brand");
+            if (navEl) navEl.classList.remove("tb-dm-nav");
+            if (actionsEl) actionsEl.classList.remove("tb-dm-actions");
+          }
+        } catch (err) {
+          console.error("Mobile Desktop-Mode 3-line menu error:", err);
+        } finally {
+          attachObserver();
+        }
+      }
+
+      function scheduleSync(delay) {
+        if (retryTimer) clearTimeout(retryTimer);
+        retryTimer = setTimeout(sync, delay);
+      }
+
+      function init() {
+        sync();
+        // Catch dynamically loaded Firebase Owner & Logout buttons
+        [250, 800, 1800, 3500].forEach(function (ms) {
+          setTimeout(sync, ms);
+        });
+
+        window.addEventListener("resize", function () {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(sync, 120);
+        });
+        window.addEventListener("orientationchange", function () {
+          setTimeout(sync, 200);
+        });
+        document.addEventListener("click", function (e) {
+          if (!isMenuOpen) return;
+          if (menuWrapEl && !menuWrapEl.contains(e.target)) {
+            setMenuOpen(false);
+          }
+           });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && isMenuOpen) setMenuOpen(false);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </body>
 </html>
