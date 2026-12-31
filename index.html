@@ -1689,7 +1689,7 @@
 
       const mPnlEl = document.getElementById('cal-monthly-pnl');
       mPnlEl.textContent = formatMoney(monthlyPnl, true);
-      mPnlEl.className = `text-lg sm:text-xl font-extrabold mt-1 ${monthlyPnl > 0 ? 'text-emerald-600 dark:text-emerald-400' : monthlyPnl < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}`;
+      mPnlEl.className = `text-lg sm:text-xl font-extrabold sm:mt-1 whitespace-nowrap tabular-nums ${monthlyPnl > 0 ? 'text-emerald-600 dark:text-emerald-400' : monthlyPnl < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}`;
       document.getElementById('cal-green-days').textContent = greenDays;
       document.getElementById('cal-red-days').textContent = redDays;
 
@@ -1723,17 +1723,23 @@
               ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 cursor-pointer hover:ring-2 hover:ring-rose-400'
               : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 cursor-pointer';
 
-          const compactPnl = `${info.pnl >= 0 ? '+' : '-'}${state.settings.currency}${Math.abs(info.pnl) >= 1000 ? (Math.abs(info.pnl) / 1000).toFixed(1) + 'k' : Math.abs(info.pnl).toFixed(0)}`;
+         const absPnl = Math.abs(info.pnl);
+          const sign = info.pnl > 0 ? '+' : info.pnl < 0 ? '-' : '';
+          const shortAmt = absPnl >= 10000
+            ? `${Math.round(absPnl / 1000)}k`
+            : absPnl >= 1000
+              ? `${(absPnl / 1000).toFixed(1).replace(/\.0$/, '')}k`
+              : absPnl.toFixed(0);
           content = `
             <div class="mt-auto">
-              <p class="text-[11px] sm:text-xs font-extrabold leading-tight truncate">${compactPnl}</p>
+              <p class="text-[10px] sm:text-xs font-extrabold leading-tight tracking-tighter sm:tracking-normal text-center sm:text-left whitespace-nowrap tabular-nums truncate">${sign}<span class="hidden sm:inline">${state.settings.currency}</span>${shortAmt}</p>
               <p class="text-[9px] sm:text-[10px] opacity-75 hidden sm:block">${info.trades.length} trade${info.trades.length > 1 ? 's' : ''}</p>
             </div>`;
         }
 
         cells += `
-          <div ${info ? `onclick="showCalendarDay('${dateStr}')"` : ''} class="min-h-[60px] sm:min-h-[82px] p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition ${tileClass} ${isToday ? 'ring-2 ring-blue-500' : ''}">
-            <span class="text-[11px] font-bold ${isToday ? 'text-blue-600 dark:text-blue-400' : ''}">${day}</span>
+          <div ${info ? `onclick="showCalendarDay('${dateStr}')"` : ''} class="min-h-[60px] sm:min-h-[82px] px-0.5 py-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition ${tileClass} ${isToday ? 'ring-2 ring-blue-500' : ''}">
+            <span class="text-[11px] font-bold pl-1 sm:pl-0 ${isToday ? 'text-blue-600 dark:text-blue-400' : ''}">${day}</span>
             ${content}
           </div>`;
       }
