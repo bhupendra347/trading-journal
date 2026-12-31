@@ -2245,7 +2245,7 @@
         if (!recentList || !recentList.parentElement) return false;
 
         const html = `
-          <div id="chart-analysis-section" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div id="chart-analysis-section" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- 1. Win / Loss Donut Chart -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
               <div class="mb-3">
@@ -2257,21 +2257,21 @@
             </div>
 
             <!-- 2. Market-wise P&L Bar Chart -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 pb-8 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
               <div class="mb-3">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">P&amp;L by Market</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Compare Stocks, Options, Crypto &amp; Forex</p>
               </div>
-              <div id="market-pnl-chart" class="relative w-full h-60"></div>
+              <div id="market-pnl-chart" class="relative w-full max-w-xl mx-auto h-64"></div>
             </div>
 
             <!-- 3. Day-of-Week P&L Bar Chart -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="md:col-span-2 lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-5 pb-8 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
               <div class="mb-3">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">P&amp;L by Weekday</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Discover your best &amp; worst trading days</p>
               </div>
-              <div id="weekday-pnl-chart" class="relative w-full h-60"></div>
+              <div id="weekday-pnl-chart" class="relative w-full h-64"></div>
             </div>
           </div>
         `;
