@@ -4585,35 +4585,35 @@
               { d: 14, pnl: '', pos: null }
             ];
             return `
-              <div class="space-y-4 text-left">
-                <div class="grid grid-cols-3 gap-3.5">
-                  <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <p class="text-xs text-slate-400 font-semibold">Monthly Net P&amp;L</p>
-                    <p class="text-lg sm:text-2xl font-extrabold text-emerald-400">+₹38,500.00</p>
+              <div class="space-y-3 sm:space-y-4 text-left">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3.5">
+                  <div class="col-span-2 sm:col-span-1 p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 sm:block min-w-0">
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-semibold whitespace-nowrap">Monthly Net P&amp;L</p>
+                    <p class="text-base sm:text-2xl font-extrabold text-emerald-400 whitespace-nowrap tabular-nums">+₹38,500.00</p>
                   </div>
-                  <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <p class="text-xs text-slate-400 font-semibold">Green Days</p>
-                    <p class="text-lg sm:text-2xl font-extrabold text-emerald-400">8 Days</p>
-                  </div>
-                  <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <p class="text-xs text-slate-400 font-semibold">Red Days (Controlled)</p>
-                    <p class="text-lg sm:text-2xl font-extrabold text-rose-400">2 Days</p>
-                  </div>
-                </div>
+                 <div class="p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 min-w-0">
+            <p class="text-[11px] sm:text-xs text-slate-400 font-semibold whitespace-nowrap">Green Days</p>
+            <p class="text-base sm:text-2xl font-extrabold text-emerald-400 whitespace-nowrap mt-0.5 sm:mt-0">8 Days</p>
+          </div>
+                 <div class="p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 min-w-0">
+            <p class="text-[11px] sm:text-xs text-slate-400 font-semibold whitespace-nowrap">Red Days<span class="hidden sm:inline"> (Controlled)</span></p>
+            <p class="text-base sm:text-2xl font-extrabold text-rose-400 whitespace-nowrap mt-0.5 sm:mt-0">2 Days</p>
+          </div>
+            </div>
 
-                <div class="p-4 sm:p-5 rounded-xl bg-slate-900/90 border border-slate-800">
-                  <div class="grid grid-cols-7 gap-2.5 text-center text-xs font-bold text-slate-400 mb-3">
+                <div class="p-2 sm:p-5 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="grid grid-cols-7 gap-1 sm:gap-2.5 text-center text-[9px] sm:text-xs font-bold text-slate-400 mb-2 sm:mb-3">
                     <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
                   </div>
-                  <div class="grid grid-cols-7 gap-2.5">
+                  <div class="grid grid-cols-7 gap-1 sm:gap-2.5">
                     ${days.map(item => {
                       if (item.pos === true) {
-                        return `<div class="p-3 sm:p-4 min-h-[76px] sm:min-h-[84px] flex flex-col justify-between rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-emerald-300"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] sm:text-xs font-extrabold mt-1">${item.pnl}</div></div>`;
+                        return `<div class="px-0.5 py-1.5 sm:p-4 min-h-[54px] sm:min-h-[84px] flex flex-col justify-between items-center sm:items-stretch text-center sm:text-left overflow-hidden rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-emerald-300"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] sm:text-xs font-extrabold mt-1">${item.pnl}</div></div>`;
                       }
                       if (item.pos === false) {
-                        return `<div class="p-3 sm:p-4 min-h-[76px] sm:min-h-[84px] flex flex-col justify-between rounded-lg bg-rose-950/70 border border-rose-700/60 text-rose-300"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] sm:text-xs font-extrabold mt-1">${item.pnl}</div></div>`;
+                        return `<div class="px-0.5 py-1.5 sm:p-4 min-h-[54px] sm:min-h-[84px] flex flex-col justify-between items-center sm:items-stretch text-center sm:text-left overflow-hidden rounded-lg bg-rose-950/70 border border-rose-700/60 text-rose-300"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] sm:text-xs font-extrabold mt-1">${item.pnl}</div></div>`;
                       }
-                      return `<div class="p-3 sm:p-4 min-h-[76px] sm:min-h-[84px] flex flex-col justify-between rounded-lg bg-slate-800/40 border border-slate-800 text-slate-500"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] mt-1">—</div></div>`;
+                      return `<div class="px-0.5 py-1.5 sm:p-4 min-h-[54px] sm:min-h-[84px] flex flex-col justify-between items-center sm:items-stretch text-center sm:text-left overflow-hidden rounded-lg bg-slate-800/40 border border-slate-800 text-slate-500"><div class="text-[10px] font-bold">${item.d}</div><div class="text-[10px] mt-1">—</div></div>`;
                     }).join('')}
                   </div>
                 </div>
