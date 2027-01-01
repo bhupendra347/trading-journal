@@ -8515,22 +8515,68 @@ if (tabId === "refund") {
       flex-shrink: 0 !important;
     }
 
-    /* Give navigation tabs plenty of breathing room so nothing wraps to 2 lines */
-    header.tb-dm-active .tb-dm-nav {
-      display: inline-flex !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      flex-shrink: 0 !important;
-      gap: 2px !important;
+    /* Give navigation tabs plenty of breathing room on Desktop Mode ONLY (normal mobile uses bottom bar) */
+    @media (min-width: 768px) {
+      header.tb-dm-active .tb-dm-nav {
+        display: inline-flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        gap: 2px !important;
+      }
+
+      header.tb-dm-active .tb-dm-nav button,
+      header.tb-dm-active .tb-dm-nav a {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 6px 11px !important;
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+      }
     }
 
-    header.tb-dm-active .tb-dm-nav button,
-    header.tb-dm-active .tb-dm-nav a {
-      white-space: nowrap !important;
-      flex-shrink: 0 !important;
-      padding: 6px 11px !important;
-      font-size: 13px !important;
-      line-height: 1.25 !important;
+    /* Normal Mobile (Desktop Mode OFF): clean 1-line header + hidden top nav */
+    @media (max-width: 767px) {
+      header.tb-dm-active .tb-dm-nav {
+        display: none !important;
+      }
+      header.tb-dm-active .tb-dm-inner {
+        height: 58px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        gap: 8px !important;
+      }
+      header.tb-dm-active .tb-dm-brand {
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+      }
+      header.tb-dm-active .tb-dm-brand h1 {
+        font-size: 15px !important;
+      }
+      header.tb-dm-active .tb-dm-brand p {
+        display: none !important;
+      }
+      header.tb-dm-active .tb-dm-actions {
+        gap: 6px !important;
+        margin-left: 4px !important;
+      }
+      header.tb-dm-active .tb-dm-add-cta {
+        padding: 7px 11px !important;
+        font-size: 12px !important;
+      }
+      header.tb-dm-active #tb-dm-wrap {
+        order: 99 !important;
+      }
+      header.tb-dm-active #tb-dm-menu-btn {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      header.tb-dm-active #fb-logout-btn {
+        display: none !important;
+      }
+      #tb-dm-dropdown .tb-dm-item-logout span {
+        display: inline !important;
+      }
     }
 
     /* Actions hold only "+ Add Trade" + "☰" cleanly */
@@ -8698,7 +8744,7 @@ if (tabId === "refund") {
       function isMobileDesktopMode() {
         var w = window.innerWidth || document.documentElement.clientWidth || 0;
         // Normal mobile portrait (< 768px) stays completely untouched
-        if (w < 768) return false;
+        if (w < 768) return true;
 
         var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
         var noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
