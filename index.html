@@ -7251,7 +7251,7 @@
         const A = Number(cfg.ANNUAL_PRICE) || 499;
         const MR = Number(cfg.MONTHLY_REGULAR) || 99;
         const AR = Number(cfg.ANNUAL_REGULAR) || 798;
-        const FREE = Number(cfg.FREE_TRADE_LIMIT) || 60;
+        const FREE = Number(cfg.FREE_TRADE_LIMIT) || 30;
         const rawPm = A / 12;
         const perMo = Number.isInteger(rawPm) ? String(rawPm) : rawPm.toFixed(1).replace(/\.0$/, "");
         const saving = Math.max(AR - A, (M * 12) - A, 0);
