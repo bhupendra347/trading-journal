@@ -8572,11 +8572,35 @@ if (tabId === "refund") {
         height: 36px !important;
       }
       header.tb-dm-active #fb-logout-btn {
-        display: none !important;
+        display: contents !important;
       }
+      #tb-dm-dropdown #fb-logout-action,
+      #tb-dm-dropdown .tb-dm-item-logout {
+        order: 4 !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+        margin: 2px 0 0 0 !important;
+        border-radius: 11px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+      }
+      #tb-dm-dropdown #fb-logout-action svg {
+        width: 18px !important;
+        height: 18px !important;
+        flex-shrink: 0 !important;
+      }
+      #tb-dm-dropdown #fb-logout-action span,
       #tb-dm-dropdown .tb-dm-item-logout span {
         display: inline !important;
       }
+      
     }
 
     /* Actions hold only "+ Add Trade" + "☰" cleanly */
