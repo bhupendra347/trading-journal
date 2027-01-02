@@ -11175,8 +11175,8 @@ if (tabId === "refund") {
       }
     })();
   </script>
-<!-- ==================== END LEFT-SIDE FEATURE HUB ==================== -->
-<!-- ==================== FEATURE #5: DAILY RULES & KILL-SWITCH (Paste right before </body>) ==================== -->
+<!-- ==================== END LEFT-SIDE FEATURE HUB ===================-->
+ <!-- ==================== TRADEBOOK PRO: FEATURES #5–#10 + ADD TRADE CSV (Paste right before </body>) ==================== -->
 <script id="tb-hub-feat-daily-rules">
     (function () {
       "use strict";
@@ -11832,6 +11832,1852 @@ if (tabId === "refund") {
       }
     })();
   </script>
-<!-- ==================== END FEATURE #5: DAILY RULES & KILL-SWITCH ==================== -->
+
+<style id="tb-pack-css">
+    /* Add Trade modal inline CSV banner (stationary — zero bounce/jump) */
+    .tbp-at-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.30);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+    }
+
+    html.dark .tbp-at-bar,
+    body.dark .tbp-at-bar,
+    [data-theme="dark"] .tbp-at-bar {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(96, 165, 250, 0.34);
+    }
+
+    .tbp-at-info {
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .tbp-at-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    html.dark .tbp-at-title,
+    body.dark .tbp-at-title,
+    [data-theme="dark"] .tbp-at-title {
+      color: #f8fafc;
+    }
+
+    .tbp-at-sub {
+      font-size: 10.5px;
+      color: #475569;
+      margin-top: 1px;
+      line-height: 1.3;
+    }
+
+    html.dark .tbp-at-sub,
+    body.dark .tbp-at-sub,
+    [data-theme="dark"] .tbp-at-sub {
+      color: #cbd5e1;
+    }
+
+    .tbp-at-btn {
+      appearance: none;
+      border: 1px solid #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tbp-at-btn:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    /* Floating Queue Bar for 1-by-1 Safe Auto-Fill into Add Trade */
+    #tbp-fill-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #tbp-fill-bar.is-open {
+      display: flex;
+    }
+
+    /* Dropzone & Preview Styles inside Hub Drawer */
+    .tbp-drop {
+      border: 1.5px dashed var(--tbh-active-bd);
+      background: var(--tbh-surface);
+      border-radius: 13px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tbp-drop:hover,
+    .tbp-drop.is-drag {
+      background: var(--tbh-active-bg);
+      border-color: var(--tbh-accent);
+    }
+
+    .tbp-drop-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--tbh-text);
+    }
+
+    .tbp-drop-sub {
+      font-size: 11px;
+      color: var(--tbh-muted);
+      margin-top: 3px;
+    }
+
+    .tbp-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    .tbp-chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--tbh-surface-2);
+      border: 1px solid var(--tbh-border);
+      color: var(--tbh-text-2);
+    }
+
+    .tbp-csv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin: 8px 0;
+      padding-right: 2px;
+    }
+
+    .tbp-csv-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: var(--tbh-surface);
+      border: 1px solid var(--tbh-border);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .tbp-csv-item.is-dup {
+      opacity: 0.62;
+    }
+
+    .tbp-csv-item input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .tbp-csv-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tbp-csv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+    }
+
+    .tbp-csv-sym {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--tbh-text);
+    }
+
+    .tbp-csv-meta {
+      font-size: 10.5px;
+      color: var(--tbh-muted);
+      margin-top: 2px;
+    }
+
+    .tbp-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--tbh-amber-soft);
+      color: var(--tbh-amber);
+      margin-left: 4px;
+    }
+
+    .tbp-badge-ok {
+      background: var(--tbh-green-soft);
+      color: var(--tbh-green);
+    }
+
+    .tbp-badge-err {
+      background: var(--tbh-red-soft);
+      color: var(--tbh-red);
+    }
+
+    .tbp-status-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      margin-top: 8px;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface);
+      color: var(--tbh-text);
+    }
+
+    .tbp-status-warn {
+      background: var(--tbh-amber-soft);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+
+    .tbp-status-ok {
+      background: var(--tbh-green-soft);
+      border-color: rgba(16, 185, 129, 0.34);
+    }
+
+    .tbp-status-err {
+      background: var(--tbh-red-soft);
+      border-color: rgba(244, 63, 94, 0.38);
+    }
+
+    /* Progress List Rows (Mistake Cost & Time of Day) */
+    .tbp-bar-card {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--tbh-surface);
+      border: 1px solid var(--tbh-border);
+      margin-bottom: 7px;
+    }
+
+    .tbp-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tbp-bar-meta {
+      font-size: 10.5px;
+      color: var(--tbh-muted);
+      margin-top: 2px;
+    }
+
+    .tbp-bar-track {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--tbh-surface-2);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .tbp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 220ms ease;
+    }
+
+    .tbp-fill-pos { background: linear-gradient(90deg, #10b981, #34d399); }
+    .tbp-fill-neg { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .tbp-fill-flat { background: #64748b; }
+
+    /* EOD Diary Textareas & History */
+    .tbp-textarea {
+      width: 100%;
+      min-height: 58px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface);
+      color: var(--tbh-text);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+      outline: none;
+    }
+
+    .tbp-textarea:focus {
+      border-color: var(--tbh-accent);
+    }
+
+    .tbp-hist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--tbh-surface);
+      border: 1px solid var(--tbh-border);
+      font-size: 11.5px;
+      margin-bottom: 6px;
+    }
+
+    .tbp-link {
+      color: var(--tbh-accent-tx);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .tbp-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Clean In-Page Printable Overlay for Weekly Report PDF */
+    #tbp-print-sheet {
+      display: none;
+    }
+
+    @media print {
+      body.tbp-printing > *:not(#tbp-print-sheet) {
+        display: none !important;
+      }
+      body.tbp-printing #tbp-print-sheet {
+        display: block !important;
+        padding: 24px;
+        color: #0f172a;
+        background: #ffffff;
+        font-family: Inter, system-ui, sans-serif;
+      }
+    }
+  </style>
+
+<script id="tb-hub-feat-broker-csv">
+    (function () {
+      "use strict";
+
+      if (window.__tbBrokerCsvLoaded) return;
+      window.__tbBrokerCsvLoaded = true;
+
+      /* ---------- Safe Parsing & Helper Functions ---------- */
+      function num(v) {
+        if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+        if (v == null) return NaN;
+        var s = String(v).trim();
+        if (!s) return NaN;
+        /* Support accounting negatives like (1,250.50) */
+        var negParen = /^\(.*\)$/.test(s);
+        s = s.replace(/[₹$€£,\s+()]/g, "").replace(/\u2212/g, "-");
+        if (!s) return NaN;
+        var p = Number(s);
+        if (!Number.isFinite(p)) return NaN;
+        return negParen ? -Math.abs(p) : p;
+      }
+
+      function r2(n) {
+        var v = Math.round((Number(n) || 0) * 100) / 100;
+        return Object.is(v, -0) ? 0 : v;
+      }
+
+      function csvCell(v) {
+        var s = String(v == null ? "" : v);
+        /* Prevent spreadsheet formula injection */
+        if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?$/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      /* Robust RFC-4180 CSV/TSV/Semicolon line parser */
+      function detectDelimiter(sampleLines) {
+        var candidates = [",", "\t", ";"];
+        var best = ",";
+        var bestScore = -1;
+        for (var c = 0; c < candidates.length; c++) {
+          var d = candidates[c];
+          var score = 0;
+          for (var i = 0; i < Math.min(8, sampleLines.length); i++) {
+            var count = sampleLines[i].split(d).length - 1;
+            if (count > 0) score += count;
+          }
+          if (score > bestScore) { bestScore = score; best = d; }
+        }
+        return best;
+      }
+
+      function parseDelimitedText(rawText) {
+        var text = String(rawText || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var nonEmpty = text.split("\n").filter(function (l) { return l.trim() !== ""; });
+        if (!nonEmpty.length) return [];
+        var delim = detectDelimiter(nonEmpty);
+
+        var rows = [];
+        var row = [];
+        var field = "";
+        var inQuotes = false;
+
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          var next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delim) {
+              row.push(field.trim());
+              field = "";
+            } else if (ch === "\n") {
+              row.push(field.trim());
+              if (row.some(function (cell) { return cell !== ""; })) rows.push(row);
+              row = [];
+              field = "";
+            } else {
+              field += ch;
+            }
+          }
+        }
+        row.push(field.trim());
+        if (row.some(function (cell) { return cell !== ""; })) rows.push(row);
+        return rows;
+      }
+
+      function normHeader(h) {
+        return String(h || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      }
+
+      /* Locate actual header row (skips broker title rows at top of CSV) */
+      function findHeaderIndex(rows) {
+        var keywords = [
+          "symbol", "tradingsymbol", "scrip", "instrument", "stock", "contract",
+          "trade type", "buy sell", "transaction type", "type", "side",
+          "quantity", "qty", "trade price", "price", "rate", "avg price",
+          "trade date", "date", "execution time", "order execution", "pnl", "realized", "profit"
+        ];
+        var bestIdx = 0;
+        var bestScore = -1;
+        for (var i = 0; i < Math.min(18, rows.length); i++) {
+          var score = 0;
+          for (var j = 0; j < rows[i].length; j++) {
+            var nh = normHeader(rows[i][j]);
+            if (!nh) continue;
+            for (var k = 0; k < keywords.length; k++) {
+              if (nh.indexOf(keywords[k]) !== -1) { score++; break; }
+            }
+          }
+          if (score > bestScore && rows[i].length >= 3) {
+            bestScore = score;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      function detectBrokerName(headersNorm, rawText) {
+        var joined = headersNorm.join(" | ");
+        var low = String(rawText || "").slice(0, 600).toLowerCase();
+        if ((joined.indexOf("tradingsymbol") !== -1 || joined.indexOf("order execution time") !== -1) && joined.indexOf("auction") !== -1) return "Zerodha";
+        if (joined.indexOf("order execution time") !== -1 && joined.indexOf("trade id") !== -1) return "Zerodha";
+        if (low.indexOf("upstox") !== -1 || (joined.indexOf("scrip code") !== -1 && joined.indexOf("trade value") !== -1)) return "Upstox";
+        if (low.indexOf("groww") !== -1 || joined.indexOf("stock name") !== -1 || joined.indexOf("execution date and time") !== -1) return "Groww";
+        if (low.indexOf("dhan") !== -1 || joined.indexOf("quantity lot") !== -1) return "Dhan";
+        if (low.indexOf("angel") !== -1 || (joined.indexOf("scrip name") !== -1 && joined.indexOf("market segment") !== -1)) return "Angel One";
+        return "Auto-Detected CSV";
+      }
+
+      function guessCol(headersNorm, patterns) {
+        for (var p = 0; p < patterns.length; p++) {
+          var re = patterns[p];
+          for (var i = 0; i < headersNorm.length; i++) {
+            if (re.test(headersNorm[i])) return i;
+          }
+        }
+        return -1;
+      }
+
+      function buildAutoMapping(headersNorm) {
+        return {
+          symbol: guessCol(headersNorm, [/^tradingsymbol$/, /^trading symbol$/, /^symbol$/, /^stock name$/, /^scrip name$/, /^instrument$/, /^contract$/, /symbol|scrip|instrument|stock|contract/]),
+          side: guessCol(headersNorm, [/^trade type$/, /^buy sell$/, /^buy\/sell$/, /^transaction type$/, /^side$/, /^direction$/, /^type$/, /buy.?sell|trade.?type|transaction/]),
+          qty: guessCol(headersNorm, [/^quantity$/, /^qty$/, /^quantity lot$/, /^filled qty$/, /^net qty$/, /quantity|qty|lots?/]),
+          price: guessCol(headersNorm, [/^trade price$/, /^avg price$/, /^average price$/, /^price$/, /^rate$/, /trade.?price|avg.?price|rate/]),
+          entryPrice: guessCol(headersNorm, [/^buy price$/, /^entry price$/, /^buy avg$/, /^entry$/]),
+          exitPrice: guessCol(headersNorm, [/^sell price$/, /^exit price$/, /^sell avg$/, /^exit$/]),
+          pnl: guessCol(headersNorm, [/^realized p l$/, /^realised p l$/, /^net p l$/, /^net pnl$/, /^p l$/, /^pnl$/, /^profit loss$/, /^profit$/]),
+          date: guessCol(headersNorm, [/^trade date$/, /^order execution time$/, /^execution date/, /^exit date$/, /^date$/, /date|timestamp/]),
+          time: guessCol(headersNorm, [/^order execution time$/, /^execution time$/, /^trade time$/, /^entry time$/, /^time$/]),
+          segment: guessCol(headersNorm, [/^segment$/, /^market segment$/, /^market$/, /^exchange$/]),
+          orderId: guessCol(headersNorm, [/^order id$/, /^trade id$/, /order.?id|trade.?id/])
+        };
+      }
+
+      function parseDateAndTime(rawDate, rawTime) {
+        var dStr = String(rawDate || "").trim();
+        var tStr = String(rawTime || "").trim();
+        var dateOut = "";
+        var timeOut = "";
+
+        /* Extract HH:MM from either rawTime or embedded timestamp */
+        var tm = (tStr + " " + dStr).match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        if (tm) timeOut = String(tm[1]).padStart(2, "0") + ":" + tm[2];
+
+        /* Parse YYYY-MM-DD */
+        var iso = dStr.match(/\b(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\b/);
+        if (iso) {
+          dateOut = iso[1] + "-" + String(iso[2]).padStart(2, "0") + "-" + String(iso[3]).padStart(2, "0");
+        } else {
+          /* Parse DD-MM-YYYY or DD/MM/YYYY */
+          var dmy = dStr.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/);
+          if (dmy) {
+            dateOut = dmy[3] + "-" + String(dmy[2]).padStart(2, "0") + "-" + String(dmy[1]).padStart(2, "0");
+          } else if (dStr) {
+            var parsed = new Date(dStr);
+            if (!Number.isNaN(parsed.getTime())) {
+              dateOut = parsed.getFullYear() + "-" + String(parsed.getMonth() + 1).padStart(2, "0") + "-" + String(parsed.getDate()).padStart(2, "0");
+            }
+          }
+        }
+
+        if (!dateOut) {
+          var now = new Date();
+          dateOut = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+        }
+        var ts = new Date(dateOut + "T" + (timeOut || "09:15") + ":00").getTime();
+        return { date: dateOut, time: timeOut, ts: Number.isFinite(ts) ? ts : 0 };
+      }
+
+      function inferMarket(symbol, segment) {
+        var s = String(symbol || "").toUpperCase();
+        var seg = String(segment || "").toUpperCase();
+        if (/\b(CE|PE|CALL|PUT)\b/.test(s) || /\d+(CE|PE)$/.test(s)) return "Options";
+        if (/\bFUT\b/.test(s) || /FUT$/.test(s)) return "Futures";
+        if (/BTC|ETH|USDT|SOL|DOGE|BNB/.test(s) || seg.indexOf("CRYPTO") !== -1) return "Crypto";
+        if (seg.indexOf("FO") !== -1 || seg.indexOf("NFO") !== -1 || seg.indexOf("BFO") !== -1) return "Options";
+        return "Stocks";
+      }
+
+      function estimateIndiaCharges(market, buyVal, sellVal) {
+        var turnover = buyVal + sellVal;
+        var brokerage = 0, stt = 0, txn = 0, stamp = 0;
+        if (market === "Options") {
+          brokerage = 40;
+          stt = Math.round(sellVal * 0.0015);       // Apr 2026 revised STT
+          txn = turnover * 0.0003553;
+          stamp = Math.round(buyVal * 0.00003);
+        } else if (market === "Futures") {
+          brokerage = Math.min(20, buyVal * 0.0003) + Math.min(20, sellVal * 0.0003);
+          stt = Math.round(sellVal * 0.0005);       // Apr 2026 revised STT
+          txn = turnover * 0.0000183;
+          stamp = Math.round(buyVal * 0.00002);
+        } else if (market === "Crypto") {
+          return 0;
+        } else {
+          brokerage = Math.min(20, buyVal * 0.0003) + Math.min(20, sellVal * 0.0003);
+          stt = Math.round(sellVal * 0.00025);      // Intraday Equity STT
+          txn = turnover * 0.0000307;
+          stamp = Math.round(buyVal * 0.00003);
+        }
+        var sebi = turnover * 0.000001;
+        var gst = (brokerage + txn + sebi) * 0.18;
+        return r2(brokerage + stt + txn + sebi + stamp + gst);
+      }
+
+      function normSide(v) {
+        var s = String(v || "").toLowerCase().trim();
+        if (/^(buy|b|long|bot|bought)/.test(s)) return "BUY";
+        if (/^(sell|s|short|sld|sold)/.test(s)) return "SELL";
+        return "";
+      }
+
+      /* Build round-trip trades via Direct P&L mode OR FIFO Execution Pairing */
+      function buildTradesFromCsv(dataRows, mapping, brokerName, opts) {
+        var tradesOut = [];
+        var unmatchedLegs = 0;
+        var mode = "fifo";
+
+        var hasPnlCol = mapping.pnl >= 0;
+        var hasSideCol = mapping.side >= 0;
+        var hasEntryExit = mapping.entryPrice >= 0 && mapping.exitPrice >= 0;
+
+        if (hasPnlCol && (!hasSideCol || hasEntryExit)) {
+          /* Path A: Direct Realized P&L Sheet (e.g., broker P&L report) */
+          mode = "pnl_sheet";
+          for (var i = 0; i < dataRows.length; i++) {
+            var row = dataRows[i];
+            var sym = String(mapping.symbol >= 0 ? row[mapping.symbol] : "").trim();
+            var pnlVal = num(row[mapping.pnl]);
+            if (!sym || Number.isNaN(pnlVal)) continue;
+
+            var qty = Math.abs(num(mapping.qty >= 0 ? row[mapping.qty] : 1)) || 1;
+            var entry = mapping.entryPrice >= 0 ? num(row[mapping.entryPrice]) : NaN;
+            var exit = mapping.exitPrice >= 0 ? num(row[mapping.exitPrice]) : NaN;
+            var dt = parseDateAndTime(mapping.date >= 0 ? row[mapping.date] : "", mapping.time >= 0 ? row[mapping.time] : "");
+            var seg = mapping.segment >= 0 ? row[mapping.segment] : "";
+            var market = inferMarket(sym, seg);
+            var side = hasSideCol ? (normSide(row[mapping.side]) === "SELL" ? "Short" : "Long") : "Long";
+            var buyVal = !Number.isNaN(entry) ? entry * qty : 0;
+            var sellVal = !Number.isNaN(exit) ? exit * qty : 0;
+            var charges = (opts.autoCharges && buyVal > 0 && sellVal > 0) ? estimateIndiaCharges(market, buyVal, sellVal) : 0;
+
+            tradesOut.push({
+              symbol: sym,
+              market: market,
+              side: side,
+              date: dt.date,
+              entryTime: dt.time,
+              qty: qty,
+              entryPrice: Number.isNaN(entry) ? 0 : r2(entry),
+              exitPrice: Number.isNaN(exit) ? 0 : r2(exit),
+              charges: charges,
+              pnl: r2(pnlVal - charges),
+              strategy: opts.defaultStrategy || "",
+              emotion: "",
+              notes: "CSV Import (" + brokerName + ")",
+              orderRef: mapping.orderId >= 0 ? String(row[mapping.orderId] || "") : "",
+              status: "closed",
+              selected: true
+            });
+          }
+        } else {
+          /* Path B: FIFO Matching of Raw Buy/Sell Tradebook Executions */
+          mode = "fifo";
+          var execs = [];
+          for (var j = 0; j < dataRows.length; j++) {
+            var r = dataRows[j];
+            var symbol = String(mapping.symbol >= 0 ? r[mapping.symbol] : "").trim();
+            var legSide = normSide(mapping.side >= 0 ? r[mapping.side] : "");
+            var legQty = Math.abs(num(mapping.qty >= 0 ? r[mapping.qty] : NaN));
+            var legPrice = num(mapping.price >= 0 ? r[mapping.price] : NaN);
+            if (!symbol || !legSide || Number.isNaN(legQty) || legQty <= 0 || Number.isNaN(legPrice)) continue;
+
+            var dtObj = parseDateAndTime(mapping.date >= 0 ? r[mapping.date] : "", mapping.time >= 0 ? r[mapping.time] : "");
+            execs.push({
+              idx: j,
+              symbol: symbol,
+              symKey: symbol.toUpperCase().replace(/\s+/g, " "),
+              side: legSide,
+              qty: legQty,
+              price: legPrice,
+              date: dtObj.date,
+              time: dtObj.time,
+              ts: dtObj.ts,
+              segment: mapping.segment >= 0 ? r[mapping.segment] : "",
+              orderId: mapping.orderId >= 0 ? String(r[mapping.orderId] || "") : ""
+            });
+          }
+
+          /* Chronological order preserves true FIFO entry/exit pairing */
+          execs.sort(function (a, b) { return (a.ts - b.ts) || (a.idx - b.idx); });
+
+          var queues = {};
+          for (var e = 0; e < execs.length; e++) {
+            var ex = execs[e];
+            if (!queues[ex.symKey]) queues[ex.symKey] = [];
+            var q = queues[ex.symKey];
+            var rem = ex.qty;
+
+            while (rem > 1e-8 && q.length > 0 && q[0].side !== ex.side) {
+              var open = q[0];
+              var matched = Math.min(rem, open.qty);
+              var isLong = open.side === "BUY";
+              var entryP = open.price;
+              var exitP = ex.price;
+              var gross = isLong ? (exitP - entryP) * matched : (entryP - exitP) * matched;
+              var mkt = inferMarket(open.symbol, open.segment || ex.segment);
+              var ch = opts.autoCharges ? estimateIndiaCharges(mkt, Math.min(entryP, exitP) * matched, Math.max(entryP, exitP) * matched) : 0;
+
+              tradesOut.push({
+                symbol: open.symbol,
+                market: mkt,
+                side: isLong ? "Long" : "Short",
+                date: ex.date || open.date,
+                entryTime: open.time || ex.time,
+                qty: r2(matched),
+                entryPrice: r2(entryP),
+                exitPrice: r2(exitP),
+                charges: ch,
+                pnl: r2(gross - ch),
+                strategy: opts.defaultStrategy || "",
+                emotion: "",
+                notes: "CSV Import (" + brokerName + ")" + (ex.orderId ? " #" + ex.orderId : ""),
+                orderRef: (open.orderId || "") + "|" + (ex.orderId || ""),
+                status: "closed",
+                selected: true
+              });
+
+              open.qty -= matched;
+              rem -= matched;
+              if (open.qty <= 1e-8) q.shift();
+            }
+
+            if (rem > 1e-8) {
+              q.push({
+                symbol: ex.symbol,
+                side: ex.side,
+                qty: rem,
+                price: ex.price,
+                date: ex.date,
+                time: ex.time,
+                segment: ex.segment,
+                orderId: ex.orderId
+              });
+            }
+          }
+
+          /* Count unmatched open positions honestly */
+          for (var sk in queues) {
+            if (!Object.prototype.hasOwnProperty.call(queues, sk)) continue;
+            unmatchedLegs += queues[sk].length;
+          }
+        }
+
+        return { trades: tradesOut, unmatchedLegs: unmatchedLegs, mode: mode };
+      }
+
+      /* Duplicate Fingerprint Detection against Existing Journal Trades */
+      function tradeFingerprint(t) {
+        var sym = String(t.symbol || t.ticker || "").toUpperCase().replace(/\s+/g, "");
+        var dt = String(t.date || t.exitDate || "").slice(0, 10);
+        var p = r2(num(t.netPnl != null ? t.netPnl : t.pnl) || 0).toFixed(2);
+        var q = r2(num(t.qty != null ? t.qty : t.quantity) || 0);
+        return sym + "|" + dt + "|" + q + "|" + p;
+      }
+
+      function markDuplicates(parsedTrades, existingTrades) {
+        var seen = {};
+        var list = Array.isArray(existingTrades) ? existingTrades : [];
+        for (var i = 0; i < list.length; i++) {
+          seen[tradeFingerprint(list[i])] = true;
+          if (list[i].orderRef) seen["REF:" + list[i].orderRef] = true;
+        }
+        var dupCount = 0;
+        for (var j = 0; j < parsedTrades.length; j++) {
+          var tr = parsedTrades[j];
+          var isDup = Boolean(seen[tradeFingerprint(tr)] || (tr.orderRef && tr.orderRef !== "|" && seen["REF:" + tr.orderRef]));
+          tr.isDuplicate = isDup;
+          tr.selected = !isDup;
+          if (isDup) dupCount++;
+        }
+        return dupCount;
+      }
+
+      /* Check Live App Free-Trade Limit / Pro Status without bypassing paywall! */
+      function checkTradeQuota(existingCount, addingCount) {
+        var limit = NaN;
+        try {
+          if (typeof FREE_TRADE_LIMIT !== "undefined") limit = Number(FREE_TRADE_LIMIT);
+          else if (window.TB_PRICE_CONFIG && window.TB_PRICE_CONFIG.FREE_TRADE_LIMIT != null) limit = Number(window.TB_PRICE_CONFIG.FREE_TRADE_LIMIT);
+          else if (window.FREE_TRADE_LIMIT != null) limit = Number(window.FREE_TRADE_LIMIT);
+        } catch (e) {}
+
+        if (Number.isNaN(limit) || limit <= 0) return { enforced: false, allowed: true, remaining: Infinity };
+
+        var isPaid = false;
+        try {
+          if (typeof isProUser === "function") isPaid = Boolean(isProUser());
+          else if (typeof isPro === "function") isPaid = Boolean(isPro());
+          else if (window.state && (window.state.isPro || (window.state.subscription && window.state.subscription.active))) isPaid = true;
+          else if (typeof state !== "undefined" && state && (state.isPro || (state.subscription && state.subscription.active))) isPaid = true;
+        } catch (e) {}
+
+        if (isPaid) return { enforced: false, allowed: true, remaining: Infinity };
+        var rem = Math.max(0, limit - existingCount);
+        return {
+          enforced: true,
+          limit: limit,
+          remaining: rem,
+          allowed: addingCount <= rem
+        };
+      }
+
+      /* Find real Save & Render hooks exposed by TradeBook Pro */
+      function getAppHooks() {
+        var saveCandidates = ["saveTrades", "persistTrades", "saveState", "saveData", "syncTradesToCloud", "saveAll"];
+        var renderCandidates = ["renderAll", "renderDashboard", "refreshDashboard", "renderUI", "renderTrades"];
+        var saveFn = null;
+        var renderFns = [];
+
+        for (var i = 0; i < saveCandidates.length; i++) {
+          try { if (typeof window[saveCandidates[i]] === "function") { saveFn = window[saveCandidates[i]]; break; } } catch (e) {}
+        }
+        for (var j = 0; j < renderCandidates.length; j++) {
+          try { if (typeof window[renderCandidates[j]] === "function") renderFns.push(window[renderCandidates[j]]); } catch (e) {}
+        }
+        return { saveFn: saveFn, renderFns: renderFns };
+      }
+
+      /* ---------- 1-by-1 Safe Auto-Fill into Real "Add Trade" Form ---------- */
+      var fillQueue = [];
+      var fillIdx = 0;
+
+      function setFieldVal(el, val) {
+        if (!el || val == null || val === "") return false;
+        if (el.tagName === "SELECT") {
+          var target = String(val).toLowerCase();
+          var opts = el.options;
+          for (var i = 0; i < opts.length; i++) {
+            var ov = String(opts[i].value || "").toLowerCase();
+            var ot = String(opts[i].textContent || "").toLowerCase();
+            if (ov === target || ot === target || ot.indexOf(target) !== -1) {
+              el.value = opts[i].value;
+              el.dispatchEvent(new Event("change", { bubbles: true }));
+              return true;
+            }
+          }
+          return false;
+        }
+        el.value = String(val);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }
+
+      function findModalField(modal, patterns) {
+        var fields = modal.querySelectorAll("input, select, textarea");
+        for (var p = 0; p < patterns.length; p++) {
+          var re = patterns[p];
+          for (var i = 0; i < fields.length; i++) {
+            var f = fields[i];
+            if (f.type === "hidden" || f.type === "file" || f.type === "checkbox") continue;
+            var meta = [f.id, f.name, f.placeholder, f.getAttribute("aria-label")].join(" ").toLowerCase();
+            if (f.id) {
+              var lbl = modal.querySelector('label[for="' + f.id + '"]');
+              if (lbl) meta += " " + (lbl.textContent || "").toLowerCase();
+            }
+            if (re.test(meta)) return f;
+          }
+        }
+        return null;
+      }
+
+      function ensureFillBar() {
+        var bar = document.getElementById("tbp-fill-bar");
+        if (bar) return bar;
+        bar = document.createElement("div");
+        bar.id = "tbp-fill-bar";
+        document.body.appendChild(bar);
+        return bar;
+      }
+
+      function findOpenAddTradeModal() {
+        var dialogs = document.querySelectorAll('[role="dialog"], .fixed.inset-0, [id*="trade-modal" i], [id*="tradeModal" i]');
+        for (var i = 0; i < dialogs.length; i++) {
+          var d = dialogs[i];
+          if (d.id === "tbh-drawer" || d.id === "tb-landing-page" || d.closest("#tbh-drawer")) continue;
+          if (d.classList.contains("hidden")) continue;
+          var st = window.getComputedStyle(d);
+          if (st.display === "none" || st.visibility === "hidden") continue;
+          var txt = (d.textContent || "").toLowerCase();
+          if (/(add|log|new)\s+trade/.test(txt) && d.querySelector("form, input")) return d;
+        }
+        return null;
+      }
+
+      function fillCurrentQueuedTrade() {
+        var bar = ensureFillBar();
+        if (!fillQueue.length || fillIdx >= fillQueue.length) {
+          bar.classList.remove("is-open");
+          fillQueue = [];
+          return;
+        }
+
+        if (typeof window.openTradeModal === "function" && !findOpenAddTradeModal()) {
+          try { window.openTradeModal(); } catch (e) {}
+        }
+
+        setTimeout(function () {
+          var modal = findOpenAddTradeModal();
+          var tr = fillQueue[fillIdx];
+          if (modal && tr) {
+            setFieldVal(findModalField(modal, [/symbol|ticker|instrument|scrip|stock/]), tr.symbol);
+            setFieldVal(findModalField(modal, [/market|segment|asset/]), tr.market);
+            setFieldVal(findModalField(modal, [/side|direction|type/]), tr.side);
+            setFieldVal(findModalField(modal, [/date/]), tr.date);
+            setFieldVal(findModalField(modal, [/time/]), tr.entryTime);
+            setFieldVal(findModalField(modal, [/qty|quantity|lot/]), tr.qty);
+            setFieldVal(findModalField(modal, [/entry/]), tr.entryPrice || "");
+            setFieldVal(findModalField(modal, [/exit/]), tr.exitPrice || "");
+            setFieldVal(findModalField(modal, [/strateg|setup/]), tr.strategy);
+            setFieldVal(findModalField(modal, [/pnl|p&l|profit/]), tr.pnl);
+            setFieldVal(findModalField(modal, [/note|comment|ref/]), tr.notes);
+          }
+
+          bar.classList.add("is-open");
+          var hasMore = fillIdx + 1 < fillQueue.length;
+          bar.innerHTML =
+            '<span>CSV Trade ' + (fillIdx + 1) + '/' + fillQueue.length + (tr ? ' (' + String(tr.symbol).replace(/</g, "&lt;") + ')' : '') + ' filled — check &amp; Save!</span>' +
+            (hasMore ? '<button type="button" class="tbp-at-btn" id="tbp-fill-next">Next Trade &rarr;</button>' : '') +
+            '<button type="button" class="tbp-at-btn" id="tbp-fill-done" style="background:#334155;border-color:#475569;">Done</button>';
+
+          var nextBtn = bar.querySelector("#tbp-fill-next");
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              fillIdx++;
+              fillCurrentQueuedTrade();
+            });
+          }
+          bar.querySelector("#tbp-fill-done").addEventListener("click", function () {
+            fillQueue = [];
+            bar.classList.remove("is-open");
+          });
+        }, 120);
+      }
+
+      /* ---------- Add Trade Modal Button Injector ---------- */
+      function injectIntoAddTradeModal() {
+        var modal = findOpenAddTradeModal();
+        if (!modal || modal.querySelector(".tbp-at-bar")) return;
+        var form = modal.querySelector("form");
+        if (!form) return;
+
+        var bar = document.createElement("div");
+        bar.className = "tbp-at-bar";
+        bar.innerHTML =
+          '<div class="tbp-at-info">' +
+            '<div class="tbp-at-title">Broker CSV Auto-Import</div>' +
+            '<div class="tbp-at-sub">Zerodha · Upstox · Groww · Dhan · Angel One</div>' +
+          '</div>' +
+          '<button type="button" class="tbp-at-btn" data-tbp-open-csv="1">Import CSV</button>';
+
+        bar.querySelector("[data-tbp-open-csv]").addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.TB_FEATURE_HUB) window.TB_FEATURE_HUB.open("broker-csv");
+        });
+
+        form.insertBefore(bar, form.firstChild);
+      }
+
+      /* ---------- Sample CSV Download Helper ---------- */
+      function downloadSampleCsv() {
+        var lines = [
+          "symbol,trade_date,segment,trade_type,quantity,price,order_id,order_execution_time",
+          "NIFTY27JAN24800CE,2027-01-01,FO,buy,75,112.50,ORD101,2027-01-01T09:24:10",
+          "NIFTY27JAN24800CE,2027-01-01,FO,sell,75,148.00,ORD102,2027-01-01T09:58:22",
+          "RELIANCE,2027-01-02,EQ,buy,20,1285.00,ORD103,2027-01-02T10:12:05",
+          "RELIANCE,2027-01-02,EQ,sell,20,1268.50,ORD104,2027-01-02T11:36:41",
+          "BANKNIFTY27JAN52000PE,2027-01-02,FO,buy,30,210.00,ORD105,2027-01-02T14:05:18",
+          "BANKNIFTY27JAN52000PE,2027-01-02,FO,sell,30,262.00,ORD106,2027-01-02T14:42:09"
+        ];
+        var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "zerodha_sample_tradebook.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      /* ---------- Register Module #6 Inside Feature Hub ---------- */
+      function registerModule() {
+        var hub = window.TB_FEATURE_HUB;
+        if (!hub || typeof hub.register !== "function") return false;
+        if (hub.config && hub.config.enabled && hub.config.enabled.brokerCsv === false) return true;
+
+        var session = {
+          fileName: "",
+          broker: "",
+          headers: [],
+          headersNorm: [],
+          dataRows: [],
+          mapping: null,
+          parsed: [],
+          unmatchedLegs: 0,
+          dupCount: 0,
+          mode: "fifo",
+          autoCharges: false,
+          defaultStrategy: "",
+          statusMsg: "",
+          statusTone: ""
+        };
+
+        hub.register({
+          id: "broker-csv",
+          label: "Broker CSV",
+          shortLabel: "CSV Import",
+          subtitle: "Zerodha, Upstox, Groww, Dhan & Angel One importer",
+          order: 60,
+          badge: "CSV",
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>',
+          render: function (el, ctx) {
+            function reparse() {
+              if (!session.dataRows.length || !session.mapping) return;
+              var res = buildTradesFromCsv(session.dataRows, session.mapping, session.broker, {
+                autoCharges: session.autoCharges,
+                defaultStrategy: session.defaultStrategy
+              });
+              session.parsed = res.trades;
+              session.unmatchedLegs = res.unmatchedLegs;
+              session.mode = res.mode;
+              session.dupCount = markDuplicates(session.parsed, ctx.trades);
+            }
+
+            function handleFile(file) {
+              if (!file) return;
+              var reader = new FileReader();
+              reader.onload = function (ev) {
+                try {
+                  var raw = String(ev.target.result || "");
+                  var rows = parseDelimitedText(raw);
+                  if (rows.length < 2) {
+                    session.statusMsg = "CSV file khaali ya invalid hai — broker tradebook CSV chunein.";
+                    session.statusTone = "err";
+                    paint();
+                    return;
+                  }
+                  var hIdx = findHeaderIndex(rows);
+                  session.fileName = file.name || "tradebook.csv";
+                  session.headers = rows[hIdx];
+                  session.headersNorm = session.headers.map(normHeader);
+                  session.dataRows = rows.slice(hIdx + 1);
+                  session.broker = detectBrokerName(session.headersNorm, raw);
+                  session.mapping = buildAutoMapping(session.headersNorm);
+                  session.statusMsg = "";
+                  reparse();
+                  if (!session.parsed.length) {
+                    session.statusMsg = "Rows mile (" + session.dataRows.length + "), par Symbol/Price/Qty match nahi hua — neeche Column Mapper check karein.";
+                    session.statusTone = "warn";
+                  }
+                  paint();
+                } catch (err) {
+                  session.statusMsg = "CSV read karne mein error aaya — file format check karein.";
+                  session.statusTone = "err";
+                  paint();
+                }
+              };
+              reader.onerror = function () {
+                session.statusMsg = "File load nahi ho saki — dobara try karein.";
+                session.statusTone = "err";
+                paint();
+              };
+              reader.readAsText(file);
+            }
+
+            function exportCleanCsv(selected) {
+              var headers = ["Date", "EntryTime", "Symbol", "Market", "Side", "Qty", "EntryPrice", "ExitPrice", "Charges", "NetPnL", "Strategy", "Notes"];
+              var lines = [headers.map(csvCell).join(",")];
+              selected.forEach(function (t) {
+                lines.push([
+                  t.date, t.entryTime, t.symbol, t.market, t.side, t.qty,
+                  t.entryPrice, t.exitPrice, t.charges, t.pnl, t.strategy, t.notes
+                ].map(csvCell).join(","));
+              });
+              var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = url;
+              a.download = "tradebook_clean_import.csv";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+              ctx.toast("Clean CSV download ho gaya!");
+            }
+
+            function paint() {
+              var selected = session.parsed.filter(function (t) { return t.selected; });
+              var selPnl = r2(selected.reduce(function (sum, t) { return sum + (Number(t.pnl) || 0); }, 0));
+
+              var colOptions = function (selIdx) {
+                return '<option value="-1">— Skip —</option>' + session.headers.map(function (h, idx) {
+                  return '<option value="' + idx + '"' + (selIdx === idx ? " selected" : "") + '>' + ctx.esc(h || ("Col " + (idx + 1))) + '</option>';
+                }).join("");
+              };
+
+              var bodyHtml =
+                '<div class="tbp-drop" id="tbp-csv-drop" tabindex="0" role="button" aria-label="Upload Broker CSV">' +
+                  '<input type="file" id="tbp-csv-file" accept=".csv,.tsv,.txt,text/csv" hidden />' +
+                  '<div class="tbp-drop-title">' + (session.fileName ? "Loaded: " + ctx.esc(session.fileName) : "Broker CSV Select / Drop Karein") + '</div>' +
+                  '<div class="tbp-drop-sub">' + (session.fileName ? ctx.esc(session.broker) + " · " + session.dataRows.length + " rows · Click to change file" : "100% browser mein parse hota hai — koi API ya password nahi chahiye") + '</div>' +
+                  '<div class="tbp-chip-row">' +
+                    '<span class="tbp-chip">Zerodha</span><span class="tbp-chip">Upstox</span><span class="tbp-chip">Groww</span><span class="tbp-chip">Dhan</span><span class="tbp-chip">Angel One</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="tbh-row" style="margin-top:8px;margin-bottom:8px;">' +
+                  '<button type="button" class="tbdr-tiny-btn" id="tbp-csv-sample">Download Sample CSV</button>' +
+                  (session.fileName ? '<button type="button" class="tbdr-tiny-btn" id="tbp-csv-clear">Clear</button>' : '<span style="font-size:10.5px;color:var(--tbh-muted);">Add Trade modal mein bhi shortcut ready!</span>') +
+                '</div>';
+
+              if (session.headers.length > 0 && session.mapping) {
+                bodyHtml +=
+                  '<details style="margin-bottom:8px;border:1px solid var(--tbh-border);border-radius:10px;padding:7px 9px;background:var(--tbh-surface);">' +
+                    '<summary style="font-size:11px;font-weight:800;cursor:pointer;color:var(--tbh-text-2);">Column Mapping &amp; Options (' + ctx.esc(session.broker) + ')</summary>' +
+                    '<div class="tbh-grid-2" style="margin-top:8px;">' +
+                      '<div class="tbh-field"><label>Symbol</label><select data-map="symbol">' + colOptions(session.mapping.symbol) + '</select></div>' +
+                      '<div class="tbh-field"><label>Buy / Sell</label><select data-map="side">' + colOptions(session.mapping.side) + '</select></div>' +
+                      '<div class="tbh-field"><label>Qty</label><select data-map="qty">' + colOptions(session.mapping.qty) + '</select></div>' +
+                      '<div class="tbh-field"><label>Trade Price</label><select data-map="price">' + colOptions(session.mapping.price) + '</select></div>' +
+                      '<div class="tbh-field"><label>Date</label><select data-map="date">' + colOptions(session.mapping.date) + '</select></div>' +
+                      '<div class="tbh-field"><label>P&amp;L (if report)</label><select data-map="pnl">' + colOptions(session.mapping.pnl) + '</select></div>' +
+                    '</div>' +
+                    '<div class="tbh-field" style="margin-top:7px;"><label>Default Strategy Tag (optional)</label><input id="tbp-csv-strat" type="text" value="' + ctx.esc(session.defaultStrategy) + '" placeholder="e.g. Breakout / Scalping" /></div>' +
+                    '<label class="tbh-switch" style="margin-top:8px;"><input type="checkbox" id="tbp-csv-charges"' + (session.autoCharges ? " checked" : "") + ' /><span>Auto-estimate charges (Budget 2026 STT)</span></label>' +
+                  '</details>';
+              }
+
+              if (session.parsed.length > 0) {
+                var modeLabel = session.mode === "fifo" ? "FIFO Buy/Sell Paired" : "Realized P&L Sheet";
+                bodyHtml +=
+                  '<div class="tbh-grid-2">' +
+                    '<div class="tbh-tile"><span class="tbh-tile-k">Selected Trades</span><span class="tbh-tile-v">' + selected.length + ' / ' + session.parsed.length + '</span><span class="tbh-tile-s">' + modeLabel + '</span></div>' +
+                    '<div class="tbh-tile"><span class="tbh-tile-k">Selected Net P&amp;L</span><span class="tbh-tile-v ' + (selPnl >= 0 ? "tbh-pos" : "tbh-neg") + '">' + ctx.esc(ctx.fmtCompact(selPnl)) + '</span><span class="tbh-tile-s">' + session.dupCount + ' dup · ' + session.unmatchedLegs + ' open legs</span></div>' +
+                  '</div>' +
+                  '<div class="tbh-row" style="margin-top:8px;margin-bottom:2px;">' +
+                    '<span style="font-size:10.5px;font-weight:700;color:var(--tbh-muted);">Preview &amp; Select</span>' +
+                    '<div style="display:flex;gap:6px;">' +
+                      '<button type="button" class="tbdr-tiny-btn" id="tbp-sel-all">All</button>' +
+                      '<button type="button" class="tbdr-tiny-btn" id="tbp-sel-none">None</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="tbp-csv-list">' +
+                    session.parsed.map(function (t, idx) {
+                      return '<label class="tbp-csv-item' + (t.isDuplicate ? " is-dup" : "") + '">' +
+                        '<input type="checkbox" data-csv-idx="' + idx + '"' + (t.selected ? " checked" : "") + ' />' +
+                        '<div class="tbp-csv-main">' +
+                          '<div class="tbp-csv-top">' +
+                            '<span class="tbp-csv-sym">' + ctx.esc(t.symbol) + (t.isDuplicate ? '<span class="tbp-badge">DUP</span>' : '') + '</span>' +
+                            '<span class="' + (t.pnl >= 0 ? "tbh-pos" : "tbh-neg") + '" style="white-space:nowrap;">' + ctx.esc(ctx.fmtCompact(t.pnl)) + '</span>' +
+                          '</div>' +
+                          '<div class="tbp-csv-meta">' + ctx.esc(t.date) + (t.entryTime ? " " + ctx.esc(t.entryTime) : "") + ' · ' + ctx.esc(t.market) + ' · ' + ctx.esc(t.side) + ' · Qty ' + t.qty + '</div>' +
+                        '</div>' +
+                      '</label>';
+                    }).join("") +
+                  '</div>' +
+                  '<div style="display:flex;flex-direction:column;gap:7px;">' +
+                    '<button type="button" class="tbh-btn tbh-btn-primary" id="tbp-csv-autofill" style="width:100%;">Fill in Add Trade Form (1-by-1 Safe)</button>' +
+                    '<div class="tbh-grid-2">' +
+                      '<button type="button" class="tbh-btn" id="tbp-csv-bulk">Bulk Import</button>' +
+                      '<button type="button" class="tbh-btn" id="tbp-csv-export">Export Clean CSV</button>' +
+                    '</div>' +
+                  '</div>';
+              }
+
+              if (session.statusMsg) {
+                var sCls = session.statusTone === "ok" ? "tbp-status-ok" : (session.statusTone === "err" ? "tbp-status-err" : "tbp-status-warn");
+                bodyHtml += '<div class="tbp-status-box ' + sCls + '">' + ctx.esc(session.statusMsg) + '</div>';
+              }
+
+              el.innerHTML = bodyHtml;
+
+              /* Wire Upload & Dropzone */
+              var drop = el.querySelector("#tbp-csv-drop");
+              var fileIn = el.querySelector("#tbp-csv-file");
+              drop.addEventListener("click", function () { fileIn.click(); });
+              drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileIn.click(); } });
+              drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("is-drag"); });
+              drop.addEventListener("dragleave", function () { drop.classList.remove("is-drag"); });
+              drop.addEventListener("drop", function (e) {
+                e.preventDefault();
+                drop.classList.remove("is-drag");
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+              });
+              fileIn.addEventListener("change", function () {
+                if (fileIn.files && fileIn.files[0]) handleFile(fileIn.files[0]);
+              });
+
+              el.querySelector("#tbp-csv-sample").addEventListener("click", function () {
+                downloadSampleCsv();
+                ctx.toast("Sample CSV downloaded! Ab upar select karke test karein.");
+              });
+
+              var clrBtn = el.querySelector("#tbp-csv-clear");
+              if (clrBtn) {
+                clrBtn.addEventListener("click", function () {
+                  session.fileName = ""; session.broker = ""; session.headers = []; session.dataRows = [];
+                  session.parsed = []; session.statusMsg = ""; session.mapping = null;
+                  paint();
+                });
+              }
+
+              el.querySelectorAll("[data-map]").forEach(function (sel) {
+                sel.addEventListener("change", function () {
+                  session.mapping[sel.getAttribute("data-map")] = Number(sel.value);
+                  reparse();
+                  paint();
+                });
+              });
+
+              var stratIn = el.querySelector("#tbp-csv-strat");
+              if (stratIn) {
+                stratIn.addEventListener("input", function () {
+                  session.defaultStrategy = stratIn.value;
+                  session.parsed.forEach(function (t) { t.strategy = session.defaultStrategy; });
+                });
+              }
+
+              var chCb = el.querySelector("#tbp-csv-charges");
+              if (chCb) {
+                chCb.addEventListener("change", function () {
+                  session.autoCharges = chCb.checked;
+                  reparse();
+                  paint();
+                });
+              }
+
+              el.querySelectorAll("[data-csv-idx]").forEach(function (cb) {
+                cb.addEventListener("change", function () {
+                  var i = Number(cb.getAttribute("data-csv-idx"));
+                  if (session.parsed[i]) session.parsed[i].selected = cb.checked;
+                  paint();
+                });
+              });
+
+              var selAll = el.querySelector("#tbp-sel-all");
+              if (selAll) selAll.addEventListener("click", function () { session.parsed.forEach(function (t) { t.selected = true; }); paint(); });
+              var selNone = el.querySelector("#tbp-sel-none");
+              if (selNone) selNone.addEventListener("click", function () { session.parsed.forEach(function (t) { t.selected = false; }); paint(); });
+
+              var fillBtn = el.querySelector("#tbp-csv-autofill");
+              if (fillBtn) {
+                fillBtn.addEventListener("click", function () {
+                  if (!selected.length) { ctx.toast("Kam se kam 1 trade select karein."); return; }
+                  fillQueue = selected.slice();
+                  fillIdx = 0;
+                  ctx.close();
+                  fillCurrentQueuedTrade();
+                });
+              }
+
+              var expBtn = el.querySelector("#tbp-csv-export");
+              if (expBtn) {
+                expBtn.addEventListener("click", function () {
+                  if (!selected.length) { ctx.toast("Kam se kam 1 trade select karein."); return; }
+                  exportCleanCsv(selected);
+                });
+              }
+
+              var bulkBtn = el.querySelector("#tbp-csv-bulk");
+              if (bulkBtn) {
+                bulkBtn.addEventListener("click", function () {
+                  if (!selected.length) { ctx.toast("Kam se kam 1 trade select karein."); return; }
+                  var quota = checkTradeQuota(ctx.trades.length, selected.length);
+                  if (quota.enforced && !quota.allowed) {
+                    session.statusMsg = "Free plan limit: sirf " + quota.remaining + " free trade(s) bache hain (max " + quota.limit + "). Kam trades select karein ya Pro upgrade karein.";
+                    session.statusTone = "warn";
+                    paint();
+                    return;
+                  }
+                  var hooks = getAppHooks();
+                  var targetArr = null;
+                  try {
+                    if (typeof state !== "undefined" && state && Array.isArray(state.trades)) targetArr = state.trades;
+                    else if (window.state && Array.isArray(window.state.trades)) targetArr = window.state.trades;
+                  } catch (e) {}
+
+                  if (!targetArr || !hooks.saveFn) {
+                    session.statusMsg = "Direct cloud-save hook safe mode mein hidden hai — isliye Firestore safety ke liye 'Fill in Add Trade Form (1-by-1 Safe)' ya 'Export Clean CSV' use karein!";
+                    session.statusTone = "warn";
+                    paint();
+                    return;
+                  }
+
+                  selected.forEach(function (t, i) {
+                    targetArr.push({
+                      id: "csv_" + Date.now() + "_" + i,
+                      symbol: t.symbol,
+                      market: t.market,
+                      side: t.side,
+                      date: t.date,
+                      entryTime: t.entryTime,
+                      qty: t.qty,
+                      entryPrice: t.entryPrice,
+                      exitPrice: t.exitPrice,
+                      charges: t.charges,
+                      pnl: t.pnl,
+                      strategy: t.strategy,
+                      emotion: t.emotion,
+                      notes: t.notes,
+                      orderRef: t.orderRef,
+                      status: "closed"
+                    });
+                  });
+
+                  try { hooks.saveFn(); } catch (err) { console.error("CSV save hook error:", err); }
+                  hooks.renderFns.forEach(function (fn) { try { fn(); } catch (err) {} });
+                  session.dupCount = markDuplicates(session.parsed, targetArr);
+                  session.statusMsg = selected.length + " trade(s) safely import aur save ho gaye!";
+                  session.statusTone = "ok";
+                  ctx.toast(selected.length + " trades imported!");
+                  paint();
+                });
+              }
+            }
+
+            paint();
+          }
+        });
+
+        /* Watch for real Add Trade modal opening & attach inline Import CSV button */
+        var injectTimer = null;
+        function scheduleInject() {
+          if (injectTimer) clearTimeout(injectTimer);
+          injectTimer = setTimeout(injectIntoAddTradeModal, 80);
+        }
+        injectIntoAddTradeModal();
+        if (typeof MutationObserver === "function" && document.body) {
+          new MutationObserver(scheduleInject).observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class", "style"]
+          });
+        }
+        document.addEventListener("click", scheduleInject, true);
+        return true;
+      }
+
+      if (!registerModule()) {
+        var tries = 0;
+        var waitId = setInterval(function () {
+          tries++;
+          if (registerModule() || tries >= 25) clearInterval(waitId);
+        }, 150);
+      }
+    })();
+  </script>
+
+<script id="tb-hub-feat-extras">
+    (function () {
+      "use strict";
+
+      if (window.__tbHubExtrasLoaded) return;
+      window.__tbHubExtrasLoaded = true;
+
+      var DIARY_KEY = "tb_eod_diary_v1";
+      var memDiary = {};
+
+      var MISTAKE_TAGS = {
+        "fomo": "FOMO Entry",
+        "fomo entry": "FOMO Entry",
+        "revenge": "Revenge Trade",
+        "revenge trade": "Revenge Trade",
+        "moved sl": "Moved SL",
+        "no sl": "No Stop Loss",
+        "overtrading": "Overtrading",
+        "over trade": "Overtrading",
+        "early exit": "Early Exit",
+        "late entry": "Late Entry",
+        "no setup": "No Setup",
+        "greedy": "Greed / Overhold",
+        "anxious": "Anxious Exit",
+        "hesitant": "Hesitation",
+        "impatient": "Impatience",
+        "fearful": "Fear"
+      };
+
+      function getIstDateKey(dObj) {
+        var d = dObj || new Date();
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+          }).format(d);
+        } catch (e) {
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+      }
+
+      function safeNum(v) {
+        if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+        if (typeof v === "string") {
+          var s = v.replace(/[₹$€£,\s+]/g, "").replace(/\u2212/g, "-");
+          var n = Number(s);
+          return s && Number.isFinite(n) ? n : NaN;
+        }
+        return NaN;
+      }
+
+      function r2(n) {
+        var v = Math.round((Number(n) || 0) * 100) / 100;
+        return Object.is(v, -0) ? 0 : v;
+      }
+
+      function getPnl(t) {
+        var p = safeNum(t.netPnl != null ? t.netPnl : (t.netPL != null ? t.netPL : (t.pnl != null ? t.pnl : t.profit)));
+        return Number.isNaN(p) ? 0 : r2(p);
+      }
+
+      function getDateStr(t) {
+        var raw = String(t.exitDate || t.date || t.tradeDate || t.entryDate || "").trim();
+        var iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+        var dmy = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+        if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2, "0") + "-" + String(dmy[1]).padStart(2, "0");
+        return "";
+      }
+
+      function extractHourMin(t) {
+        var combined = String(t.entryTime || t.time || t.orderTime || t.executionTime || "") + " " + String(t.date || t.entryDate || "");
+        var m = combined.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        if (!m) return null;
+        return Number(m[1]) * 60 + Number(m[2]);
+      }
+
+      function loadDiary() {
+        try {
+          var raw = window.localStorage.getItem(DIARY_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+          }
+        } catch (e) {}
+        return Object.assign({}, memDiary);
+      }
+
+      function saveDiary(obj) {
+        memDiary = Object.assign({}, obj);
+        try { window.localStorage.setItem(DIARY_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function safeHttpsUrl(url) {
+        var s = String(url || "").trim();
+        if (!s) return "";
+        if (/^https?:\/\//i.test(s)) return s;
+        return "";
+      }
+
+      function registerAll() {
+        var hub = window.TB_FEATURE_HUB;
+        if (!hub || typeof hub.register !== "function") return false;
+
+        /* ---------- MODULE #7: COST OF MISTAKES ---------- */
+        hub.register({
+          id: "mistake-cost",
+          label: "Mistake Cost",
+          shortLabel: "Mistakes",
+          subtitle: "FOMO, Revenge, Moved SL ne kitna paisa liya",
+          order: 70,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>',
+          render: function (el, ctx) {
+            var list = Array.isArray(ctx.trades) ? ctx.trades : [];
+            var map = {};
+            var totalMistakeLoss = 0;
+            var totalMistakeNet = 0;
+            var grossProfit = 0;
+            var cleanCount = 0;
+            var untaggedCount = 0;
+
+            list.forEach(function (t) {
+              var pnl = getPnl(t);
+              if (pnl > 0) grossProfit += pnl;
+              var rawTag = String(t.mistake || t.mistakeTag || t.emotion || t.mindset || "").trim();
+              if (!rawTag) { untaggedCount++; return; }
+              var key = rawTag.toLowerCase();
+              var label = MISTAKE_TAGS[key];
+              if (!label) {
+                /* Positive moods are counted as disciplined clean trades */
+                if (/disciplined|calm|focused|patient|confident/.test(key)) cleanCount++;
+                return;
+              }
+              if (!map[label]) map[label] = { name: label, count: 0, net: 0, lossSum: 0 };
+              map[label].count++;
+              map[label].net += pnl;
+              if (pnl < 0) {
+                map[label].lossSum += Math.abs(pnl);
+                totalMistakeLoss += Math.abs(pnl);
+              }
+              totalMistakeNet += pnl;
+            });
+
+            var rows = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return a.net - b.net; });
+            var maxAbs = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.net); }).concat([1]));
+            var netWithoutMistakes = ctx.computeStats("all").netPnl + totalMistakeLoss;
+            var eatPct = grossProfit > 0 ? Math.round((totalMistakeLoss / grossProfit) * 100) : 0;
+
+            var rowsHtml = rows.length
+              ? rows.map(function (r) {
+                  var w = Math.max(6, Math.round((Math.abs(r.net) / maxAbs) * 100));
+                  return '<div class="tbp-bar-card">' +
+                    '<div class="tbp-bar-top"><span>' + ctx.esc(r.name) + ' (' + r.count + ')</span><span class="' + (r.net < 0 ? "tbh-neg" : "tbh-pos") + '">' + ctx.esc(ctx.fmtCompact(r.net)) + '</span></div>' +
+                    '<div class="tbp-bar-meta">Loss taken: ' + ctx.esc(ctx.fmtCompact(-r.lossSum)).replace(/^\+/, "") + '</div>' +
+                    '<div class="tbp-bar-track"><div class="tbp-bar-fill ' + (r.net < 0 ? "tbp-fill-neg" : "tbp-fill-pos") + '" style="width:' + w + '%;"></div></div>' +
+                  '</div>';
+                }).join("")
+              : '<div class="tbp-status-box">Abhi tak koi mistake-tagged trade nahi mila. Trade log karte waqt <strong>Mindset / Mistake</strong> mein <em>FOMO, Revenge, Moved SL, Overtrading, Early Exit</em> tag karein!</div>';
+
+            el.innerHTML =
+              '<div class="tbh-grid-2" style="margin-bottom:10px;">' +
+                '<div class="tbh-tile"><span class="tbh-tile-k">Total Mistake Cost</span><span class="tbh-tile-v tbh-neg">' + ctx.esc(ctx.fmtCompact(-totalMistakeLoss)).replace(/^\+/, "") + '</span><span class="tbh-tile-s">' + eatPct + '% of gross profit</span></div>' +
+                '<div class="tbh-tile"><span class="tbh-tile-k">If Zero Mistakes</span><span class="tbh-tile-v tbh-pos">' + ctx.esc(ctx.fmtCompact(netWithoutMistakes)) + '</span><span class="tbh-tile-s">What-if net P&amp;L</span></div>' +
+              '</div>' +
+              rowsHtml +
+              '<div class="tbh-note">' + (rows.length
+                ? '<strong>Top Leak:</strong> Sirf <strong>' + ctx.esc(rows[0].name) + '</strong> ko rok kar aap <strong>' + ctx.esc(ctx.fmtCompact(rows[0].lossSum)) + '</strong> bacha sakte the!'
+                : '<strong>Clean Trades:</strong> ' + cleanCount + ' disciplined · ' + untaggedCount + ' untagged.') +
+              '</div>';
+          }
+        });
+
+        /* ---------- MODULE #8: TIME OF DAY PERFORMANCE ---------- */
+        hub.register({
+          id: "time-of-day",
+          label: "Time of Day",
+          shortLabel: "Sessions",
+          subtitle: "Opening, Midday Chop & Closing session P&L",
+          order: 80,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>',
+          render: function (el, ctx) {
+            var buckets = [
+              { id: "open", label: "Opening (09:15 – 10:30)", count: 0, wins: 0, pnl: 0 },
+              { id: "mid", label: "Midday Chop (10:30 – 13:30)", count: 0, wins: 0, pnl: 0 },
+              { id: "close", label: "Closing (13:30 – 15:30)", count: 0, wins: 0, pnl: 0 },
+              { id: "other", label: "After Hours / Other", count: 0, wins: 0, pnl: 0 }
+            ];
+            var noTime = 0;
+
+            (Array.isArray(ctx.trades) ? ctx.trades : []).forEach(function (t) {
+              var mins = extractHourMin(t);
+              if (mins == null) { noTime++; return; }
+              var pnl = getPnl(t);
+              var target = buckets[3];
+              if (mins >= 555 && mins < 630) target = buckets[0];
+              else if (mins >= 630 && mins < 810) target = buckets[1];
+              else if (mins >= 810 && mins <= 930) target = buckets[2];
+              target.count++;
+              if (pnl > 0) target.wins++;
+              target.pnl = r2(target.pnl + pnl);
+            });
+
+            var withTime = buckets.reduce(function (s, b) { return s + b.count; }, 0);
+            var maxAbs = Math.max.apply(null, buckets.map(function (b) { return Math.abs(b.pnl); }).concat([1]));
+            var best = null, worst = null;
+            buckets.forEach(function (b) {
+              if (b.count === 0) return;
+              if (!best || b.pnl > best.pnl) best = b;
+              if (!worst || b.pnl < worst.pnl) worst = b;
+            });
+
+            var html = buckets.map(function (b) {
+              var wr = b.count > 0 ? Math.round((b.wins / b.count) * 100) : 0;
+              var w = b.count > 0 ? Math.max(6, Math.round((Math.abs(b.pnl) / maxAbs) * 100)) : 0;
+              return '<div class="tbp-bar-card">' +
+                '<div class="tbp-bar-top"><span>' + ctx.esc(b.label) + '</span><span class="' + (b.pnl > 0 ? "tbh-pos" : (b.pnl < 0 ? "tbh-neg" : "")) + '">' + ctx.esc(ctx.fmtCompact(b.pnl)) + '</span></div>' +
+                '<div class="tbp-bar-meta">' + b.count + ' trade(s) · ' + wr + '% win rate</div>' +
+                '<div class="tbp-bar-track"><div class="tbp-bar-fill ' + (b.pnl > 0 ? "tbp-fill-pos" : (b.pnl < 0 ? "tbp-fill-neg" : "tbp-fill-flat")) + '" style="width:' + w + '%;"></div></div>' +
+              '</div>';
+            }).join("");
+
+            el.innerHTML =
+              (withTime === 0
+                ? '<div class="tbp-status-box tbp-status-warn" style="margin-bottom:9px;">Abhi trades mein Entry Time saved nahi hai. <strong>Broker CSV Import</strong> use karne par time apne aap save ho jayega!</div>'
+                : '') +
+              html +
+              (noTime > 0 ? '<div class="tbp-bar-meta" style="margin-bottom:8px;">' + noTime + ' trade(s) bina time tag ke skip kiye gaye.</div>' : '') +
+              (best ? '<div class="tbh-note"><strong>Best Session:</strong> ' + ctx.esc(best.label) + ' (' + ctx.esc(ctx.fmtCompact(best.pnl)) + ')' + (worst && worst.pnl < 0 ? ' · <strong>Avoid:</strong> ' + ctx.esc(worst.label) : '') + '</div>' : '');
+          }
+        });
+
+        /* ---------- MODULE #9: POST-MARKET EOD DIARY (3-Line Review + Chart URL) ---------- */
+        hub.register({
+          id: "eod-diary",
+          label: "EOD Diary",
+          shortLabel: "Diary",
+          subtitle: "3-line post-market review & chart links",
+          order: 90,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>',
+          render: function (el, ctx) {
+            var selectedDate = getIstDateKey();
+            var pendingDelete = null;
+
+            function paint() {
+              var all = loadDiary();
+              var cur = all[selectedDate] || { good: "", bad: "", rule: "", mood: "Disciplined", chartUrl: "" };
+
+              var dayTrades = (Array.isArray(ctx.trades) ? ctx.trades : []).filter(function (t) { return getDateStr(t) === selectedDate; });
+              var dayPnl = r2(dayTrades.reduce(function (s, t) { return s + getPnl(t); }, 0));
+
+              var keys = Object.keys(all).sort().reverse();
+              var histHtml = keys.slice(0, 6).map(function (k) {
+                var e = all[k];
+                var url = safeHttpsUrl(e.chartUrl);
+                return '<div class="tbp-hist-item">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<div style="font-weight:800;">' + ctx.esc(k) + ' · <span style="font-weight:600;color:var(--tbh-muted);">' + ctx.esc(e.mood || "—") + '</span></div>' +
+                    '<div style="font-size:10.5px;color:var(--tbh-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + ctx.esc(e.rule || e.good || e.bad || "Saved note") + '</div>' +
+                    (url ? '<a class="tbp-link" href="' + ctx.esc(url) + '" target="_blank" rel="noopener noreferrer" style="font-size:10.5px;">Open Chart Link ↗</a>' : '') +
+                  '</div>' +
+                  '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                    '<button type="button" class="tbdr-tiny-btn" data-ed-load="' + ctx.esc(k) + '">Edit</button>' +
+                    (pendingDelete === k
+                      ? '<button type="button" class="tbdr-tiny-btn" data-ed-delok="' + ctx.esc(k) + '" style="border-color:var(--tbh-red);color:var(--tbh-red);">Confirm</button>'
+                      : '<button type="button" class="tbdr-tiny-btn" data-ed-del="' + ctx.esc(k) + '">Del</button>') +
+                  '</div>' +
+                '</div>';
+              }).join("");
+
+              el.innerHTML =
+                '<div class="tbh-grid-2" style="margin-bottom:9px;">' +
+                  '<div class="tbh-field"><label for="tbp-ed-date">Date (IST)</label><input id="tbp-ed-date" type="date" value="' + ctx.esc(selectedDate) + '" /></div>' +
+                  '<div class="tbh-field"><label>Day Result</label><div class="tbh-tile" style="padding:7px 10px;"><span class="' + (dayPnl > 0 ? "tbh-pos" : (dayPnl < 0 ? "tbh-neg" : "")) + '" style="font-size:12.5px;font-weight:800;">' + dayTrades.length + 'T · ' + ctx.esc(ctx.fmtCompact(dayPnl)) + '</span></div></div>' +
+                '</div>' +
+                '<form id="tbp-ed-form" novalidate>' +
+                  '<div class="tbh-field" style="margin-bottom:7px;"><label for="tbp-ed-mood">Overall Mood</label><select id="tbp-ed-mood">' +
+                    ["Disciplined", "Calm", "Neutral", "Anxious", "FOMO", "Revenge"].map(function (m) {
+                      return '<option value="' + m + '"' + (cur.mood === m ? " selected" : "") + '>' + m + '</option>';
+                    }).join("") +
+                  '</select></div>' +
+                  '<div class="tbh-field" style="margin-bottom:7px;"><label for="tbp-ed-good">1. Aaj kya sahi kiya?</label><textarea id="tbp-ed-good" class="tbp-textarea" placeholder="e.g. SL follow kiya, opening volatility skip ki">' + ctx.esc(cur.good) + '</textarea></div>' +
+                  '<div class="tbh-field" style="margin-bottom:7px;"><label for="tbp-ed-bad">2. Aaj ki sabse badi galti?</label><textarea id="tbp-ed-bad" class="tbp-textarea" placeholder="e.g. Noon choppy market mein FOMO entry">' + ctx.esc(cur.bad) + '</textarea></div>' +
+                  '<div class="tbh-field" style="margin-bottom:7px;"><label for="tbp-ed-rule">3. Kal ke liye 1 rule?</label><textarea id="tbp-ed-rule" class="tbp-textarea" placeholder="e.g. 11:00 – 1:30 koi trade nahi lena">' + ctx.esc(cur.rule) + '</textarea></div>' +
+                  '<div class="tbh-field" style="margin-bottom:9px;"><label for="tbp-ed-chart">Chart Snapshot URL (TradingView — optional)</label><input id="tbp-ed-chart" type="url" value="' + ctx.esc(cur.chartUrl || "") + '" placeholder="https://www.tradingview.com/x/..." /></div>' +
+                  '<div class="tbh-grid-2">' +
+                    '<button type="submit" class="tbh-btn tbh-btn-primary">Save Diary</button>' +
+                    '<button type="button" class="tbh-btn" id="tbp-ed-copy">Copy Entry</button>' +
+                  '</div>' +
+                '</form>' +
+                (histHtml ? '<div class="tbh-divider"></div><div style="font-size:10.5px;font-weight:800;color:var(--tbh-muted);text-transform:uppercase;margin-bottom:6px;">Saved Reviews (' + keys.length + ')</div>' + histHtml : '') +
+                '<div style="font-size:10px;color:var(--tbh-muted);margin-top:6px;">Browser mein safely saved (₹0 storage).</div>';
+
+              el.querySelector("#tbp-ed-date").addEventListener("change", function (e) {
+                selectedDate = e.target.value || getIstDateKey();
+                pendingDelete = null;
+                paint();
+              });
+
+              el.querySelector("#tbp-ed-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var rawUrl = el.querySelector("#tbp-ed-chart").value.trim();
+                if (rawUrl && !safeHttpsUrl(rawUrl)) {
+                  ctx.toast("Chart URL https:// ya http:// se shuru hona chahiye.");
+                  return;
+                }
+                var data = loadDiary();
+                data[selectedDate] = {
+                  mood: el.querySelector("#tbp-ed-mood").value,
+                  good: el.querySelector("#tbp-ed-good").value.trim(),
+                  bad: el.querySelector("#tbp-ed-bad").value.trim(),
+                  rule: el.querySelector("#tbp-ed-rule").value.trim(),
+                  chartUrl: rawUrl
+                };
+                saveDiary(data);
+                ctx.toast(selectedDate + " diary save ho gayi!");
+                paint();
+              });
+
+              el.querySelector("#tbp-ed-copy").addEventListener("click", function () {
+                var txt = "EOD Trading Review (" + selectedDate + ")\n" +
+                  "Result: " + dayTrades.length + "T · " + ctx.fmtMoney(dayPnl, true) + "\n" +
+                  "Mood: " + el.querySelector("#tbp-ed-mood").value + "\n" +
+                  "1. Sahi kiya: " + (el.querySelector("#tbp-ed-good").value.trim() || "—") + "\n" +
+                  "2. Galti: " + (el.querySelector("#tbp-ed-bad").value.trim() || "—") + "\n" +
+                  "3. Kal ka rule: " + (el.querySelector("#tbp-ed-rule").value.trim() || "—");
+                ctx.copyText(txt, "Diary copy ho gayi!");
+              });
+
+              el.querySelectorAll("[data-ed-load]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  selectedDate = b.getAttribute("data-ed-load");
+                  pendingDelete = null;
+                  paint();
+                });
+              });
+
+              el.querySelectorAll("[data-ed-del]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  pendingDelete = b.getAttribute("data-ed-del");
+                  paint();
+                });
+              });
+
+              el.querySelectorAll("[data-ed-delok]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  var k = b.getAttribute("data-ed-delok");
+                  var data = loadDiary();
+                  delete data[k];
+                  saveDiary(data);
+                  pendingDelete = null;
+                  ctx.toast("Entry deleted.");
+                  paint();
+                });
+              });
+            }
+
+            paint();
+          }
+        });
+
+        /* ---------- MODULE #10: WEEKLY / PDF REPORT + GROSS VS NET ---------- */
+        hub.register({
+          id: "weekly-report",
+          label: "Weekly Report",
+          shortLabel: "Report",
+          subtitle: "WhatsApp summary, PDF print & charges reality",
+          order: 100,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+          render: function (el, ctx) {
+            var period = "7d";
+            var hideAmt = false;
+
+            function bestWorstStrategy(rangeTrades) {
+              var m = {};
+              rangeTrades.forEach(function (t) {
+                var s = String(t.strategy || "").trim() || "Untagged";
+                m[s] = r2((m[s] || 0) + getPnl(t));
+              });
+              var best = null, worst = null;
+              for (var k in m) {
+                if (!Object.prototype.hasOwnProperty.call(m, k)) continue;
+                if (!best || m[k] > best.pnl) best = { name: k, pnl: m[k] };
+                if (!worst || m[k] < worst.pnl) worst = { name: k, pnl: m[k] };
+              }
+              return { best: best, worst: worst };
+            }
+
+            function paint() {
+              var s = ctx.computeStats(period);
+              var now = Date.now();
+              var filteredTrades = (Array.isArray(ctx.trades) ? ctx.trades : []).filter(function (t) {
+                if (period === "all") return true;
+                var ds = getDateStr(t);
+                if (!ds) return false;
+                var d = new Date(ds + "T12:00:00");
+                if (period === "month") {
+                  var td = new Date();
+                  return d.getFullYear() === td.getFullYear() && d.getMonth() === td.getMonth();
+                }
+                var diff = (now - d.getTime()) / 86400000;
+                return period === "7d" ? diff <= 7 : diff <= 30;
+              });
+
+              var sw = bestWorstStrategy(filteredTrades);
+              var grossBeforeCharges = r2(s.netPnl + s.totalCharges);
+              var chPct = grossBeforeCharges > 0 ? Math.round((s.totalCharges / grossBeforeCharges) * 100) : 0;
+
+              var labelMap = { "7d": "Last 7 Days", "30d": "Last 30 Days", month: "This Month", all: "All Time" };
+              var summaryLines = [
+                ctx.brandName + " — " + labelMap[period] + " Review",
+                hideAmt
+                  ? "Return: " + (s.returnPct != null ? (s.returnPct >= 0 ? "+" : "") + s.returnPct.toFixed(1) + "%" : "PF " + (s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)))
+                  : "Net P&L: " + ctx.fmtMoney(s.netPnl, true) + (s.totalCharges > 0 ? " (Charges: ₹" + Math.round(s.totalCharges) + ")" : ""),
+                "Trades: " + s.count + " (" + s.wins + "W / " + s.losses + "L · " + s.winRate.toFixed(1) + "% WR)",
+                "Profit Factor: " + (s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)) + (s.payoff != null ? " | Avg R:R 1:" + s.payoff.toFixed(2) : ""),
+                sw.best ? "Best Setup: " + sw.best.name + (hideAmt ? "" : " (" + ctx.fmtCompact(sw.best.pnl) + ")") : "",
+                sw.worst && sw.worst.pnl < 0 ? "Fix Next: " + sw.worst.name + (hideAmt ? "" : " (" + ctx.fmtCompact(sw.worst.pnl) + ")") : "",
+                "Tracked on " + ctx.brandDomain
+              ].filter(Boolean).join("\n");
+
+              el.innerHTML =
+                '<div class="tbh-row"><div class="tbh-seg">' +
+                  '<button type="button" class="tbh-pill' + (period === "7d" ? " is-active" : "") + '" data-wr-p="7d">7D</button>' +
+                  '<button type="button" class="tbh-pill' + (period === "30d" ? " is-active" : "") + '" data-wr-p="30d">30D</button>' +
+                  '<button type="button" class="tbh-pill' + (period === "month" ? " is-active" : "") + '" data-wr-p="month">Month</button>' +
+                  '<button type="button" class="tbh-pill' + (period === "all" ? " is-active" : "") + '" data-wr-p="all">All</button>' +
+                '</div></div>' +
+                '<div class="tbh-grid-2" style="margin-bottom:9px;">' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Gross (Before Charges)</span><span class="tbh-tile-v ' + (grossBeforeCharges >= 0 ? "tbh-pos" : "tbh-neg") + '">' + (hideAmt ? "Hidden" : ctx.esc(ctx.fmtCompact(grossBeforeCharges))) + '</span><span class="tbh-tile-s">' + s.count + ' closed trades</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Net (After Charges)</span><span class="tbh-tile-v ' + (s.netPnl >= 0 ? "tbh-pos" : "tbh-neg") + '">' + (hideAmt ? "Hidden" : ctx.esc(ctx.fmtCompact(s.netPnl))) + '</span><span class="tbh-tile-s">Charges: ₹' + Math.round(s.totalCharges) + (chPct > 0 ? " (" + chPct + "%)" : "") + '</span></div>' +
+                '</div>' +
+                '<label class="tbh-switch" style="margin-bottom:8px;"><input type="checkbox" id="tbp-wr-hide"' + (hideAmt ? " checked" : "") + ' /><span>Hide ₹ Amounts (Privacy Mode)</span></label>' +
+                '<pre style="margin:0 0 10px;padding:10px;border-radius:11px;background:var(--tbh-surface);border:1px solid var(--tbh-border);font:600 11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tbh-text);white-space:pre-wrap;">' + ctx.esc(summaryLines) + '</pre>' +
+                '<div class="tbh-grid-2">' +
+                  '<button type="button" class="tbh-btn tbh-btn-primary" id="tbp-wr-copy">Copy for WhatsApp</button>' +
+                  '<button type="button" class="tbh-btn" id="tbp-wr-print">Print / Save PDF</button>' +
+                '</div>';
+
+              el.querySelectorAll("[data-wr-p]").forEach(function (b) {
+                b.addEventListener("click", function () { period = b.getAttribute("data-wr-p"); paint(); });
+              });
+
+              el.querySelector("#tbp-wr-hide").addEventListener("change", function (e) {
+                hideAmt = e.target.checked;
+                paint();
+              });
+
+              el.querySelector("#tbp-wr-copy").addEventListener("click", function () {
+                ctx.copyText(summaryLines, "Weekly summary copy ho gaya — ab WhatsApp/Telegram par paste karein!");
+              });
+
+              el.querySelector("#tbp-wr-print").addEventListener("click", function () {
+                try {
+                  var sheet = document.getElementById("tbp-print-sheet");
+                  if (!sheet) {
+                    sheet = document.createElement("div");
+                    sheet.id = "tbp-print-sheet";
+                    document.body.appendChild(sheet);
+                  }
+                  sheet.innerHTML =
+                    '<h1 style="margin:0 0 4px;">' + ctx.esc(ctx.brandName) + ' — ' + ctx.esc(labelMap[period]) + '</h1>' +
+                    '<p style="margin:0 0 16px;color:#475569;font-size:13px;">Generated on ' + ctx.esc(getIstDateKey()) + ' · ' + ctx.esc(ctx.brandDomain) + '</p>' +
+                    '<pre style="padding:16px;border:1px solid #cbd5e1;border-radius:10px;font:600 14px/1.7 Inter,sans-serif;white-space:pre-wrap;">' + ctx.esc(summaryLines) + '</pre>';
+                  document.body.classList.add("tbp-printing");
+                  setTimeout(function () {
+                    window.print();
+                    setTimeout(function () { document.body.classList.remove("tbp-printing"); }, 350);
+                  }, 100);
+                } catch (err) {
+                  ctx.toast("Print preview available nahi — 'Copy for WhatsApp' use karein.");
+                }
+              });
+            }
+
+            paint();
+          }
+        });
+
+        return true;
+      }
+
+      if (!registerAll()) {
+        var tries = 0;
+        var waitId = setInterval(function () {
+          tries++;
+          if (registerAll() || tries >= 25) clearInterval(waitId);
+        }, 150);
+      }
+    })();
+  </script>
+<!-- ==================== END FEATURES #5–#10 ==================== -->
 </body>
 </html>
