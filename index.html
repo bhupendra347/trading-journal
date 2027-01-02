@@ -9133,5 +9133,2048 @@ if (tabId === "refund") {
       }
     })();
   </script>
+<!-- ==================== TRADEBOOK PRO: LEFT-SIDE FEATURE HUB (Paste right before </body>) ==================== -->
+<style id="tb-hub-css">
+    :root {
+      --tbh-bg: #ffffff;
+      --tbh-surface: #f8fafc;
+      --tbh-surface-2: #f1f5f9;
+      --tbh-border: rgba(15, 23, 42, 0.12);
+      --tbh-text: #0f172a;
+      --tbh-text-2: #334155;
+      --tbh-muted: #64748b;
+      --tbh-hover: rgba(15, 23, 42, 0.055);
+      --tbh-active-bg: rgba(37, 99, 235, 0.10);
+      --tbh-active-bd: rgba(37, 99, 235, 0.28);
+      --tbh-accent: #2563eb;
+      --tbh-accent-tx: #1d4ed8;
+      --tbh-green: #059669;
+      --tbh-green-soft: rgba(16, 185, 129, 0.12);
+      --tbh-red: #e11d48;
+      --tbh-red-soft: rgba(244, 63, 94, 0.12);
+      --tbh-amber: #b45309;
+      --tbh-amber-soft: rgba(245, 158, 11, 0.14);
+      --tbh-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --tbh-backdrop: rgba(15, 23, 42, 0.36);
+    }
+
+    html.dark,
+    body.dark,
+    [data-theme="dark"] {
+      --tbh-bg: #0c1426;
+      --tbh-surface: #111b30;
+      --tbh-surface-2: #19253f;
+      --tbh-border: rgba(148, 163, 184, 0.16);
+      --tbh-text: #f8fafc;
+      --tbh-text-2: #cbd5e1;
+      --tbh-muted: #94a3b8;
+      --tbh-hover: rgba(148, 163, 184, 0.10);
+      --tbh-active-bg: rgba(59, 130, 246, 0.18);
+      --tbh-active-bd: rgba(96, 165, 250, 0.38);
+      --tbh-accent: #3b82f6;
+      --tbh-accent-tx: #60a5fa;
+      --tbh-green: #34d399;
+      --tbh-green-soft: rgba(16, 185, 129, 0.14);
+      --tbh-red: #fb7185;
+      --tbh-red-soft: rgba(244, 63, 94, 0.14);
+      --tbh-amber: #fbbf24;
+      --tbh-amber-soft: rgba(245, 158, 11, 0.16);
+      --tbh-shadow: 0 20px 52px rgba(0, 0, 0, 0.50);
+      --tbh-backdrop: rgba(2, 6, 23, 0.62);
+    }
+
+    #tbh-rail,
+    #tbh-fab,
+    #tbh-drawer,
+    #tbh-backdrop,
+    #tbh-toast {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #tbh-rail *,
+    #tbh-drawer * {
+      box-sizing: border-box;
+    }
+
+    /* Hide cleanly while printing or when logged-out landing page is open */
+    @media print {
+      #tbh-rail,
+      #tbh-fab,
+      #tbh-drawer,
+      #tbh-backdrop,
+      #tbh-toast {
+        display: none !important;
+      }
+    }
+
+    .tbh-hidden {
+      display: none !important;
+    }
+
+    /* -------------------------------------------------------------------------
+       1. DESKTOP LEFT-SIDE FIXED RAIL (Sits strictly inside empty left space)
+       NO transform bounce, NO scale jump, NO width reflow jitter!
+       ------------------------------------------------------------------------- */
+    #tbh-rail {
+      position: fixed;
+      left: 14px;
+      top: 84px;
+      width: 184px;
+      z-index: 48;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: var(--tbh-bg);
+      border: 1px solid var(--tbh-border);
+      box-shadow: var(--tbh-shadow);
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+      overflow-x: visible;
+      scrollbar-width: none;
+      transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    #tbh-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    #tbh-rail.tbh-mode-rail {
+      left: 10px;
+      width: 54px;
+      padding: 8px 6px;
+      align-items: center;
+      overflow: visible;
+    }
+
+    .tbh-rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px 6px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid var(--tbh-border);
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-rail-head {
+      width: 100%;
+      justify-content: center;
+      padding: 0 0 6px;
+    }
+
+    .tbh-rail-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tbh-muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-rail-title {
+      display: none;
+    }
+
+    .tbh-collapse-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--tbh-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .tbh-collapse-btn:hover {
+      background: var(--tbh-hover);
+      color: var(--tbh-text);
+    }
+
+    .tbh-collapse-btn:focus-visible {
+      outline: 2px solid var(--tbh-accent);
+      outline-offset: 1px;
+    }
+
+    .tbh-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    /* Stationary, rock-solid feature buttons ("bina uchle") */
+    .tbh-nav-btn {
+      position: relative;
+      appearance: none;
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--tbh-text-2);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transform: none !important;
+      animation: none !important;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .tbh-nav-btn:hover {
+      background: var(--tbh-hover);
+      color: var(--tbh-text);
+    }
+
+    .tbh-nav-btn.is-active {
+      background: var(--tbh-active-bg);
+      border-color: var(--tbh-active-bd);
+      color: var(--tbh-accent-tx);
+    }
+
+    .tbh-nav-btn:focus-visible {
+      outline: 2px solid var(--tbh-accent);
+      outline-offset: 1px;
+    }
+
+    /* Calm vertical active bar — opacity fade only, ZERO movement */
+    .tbh-nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--tbh-accent);
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .tbh-nav-btn.is-active::before {
+      opacity: 1;
+    }
+
+    .tbh-nav-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tbh-nav-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .tbh-nav-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tbh-nav-badge {
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--tbh-green-soft);
+      color: var(--tbh-green);
+      flex-shrink: 0;
+    }
+
+    /* Compact Icon-Only Rail Mode */
+    #tbh-rail.tbh-mode-rail .tbh-nav-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      margin: 0 auto;
+      justify-content: center;
+      gap: 0;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-nav-label,
+    #tbh-rail.tbh-mode-rail .tbh-nav-badge {
+      display: none;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-nav-btn::before {
+      left: -6px;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Tooltip on Compact Rail (pure opacity fade — ZERO jump) */
+    .tbh-tooltip {
+      position: absolute;
+      left: calc(100% + 12px);
+      top: 50%;
+      margin-top: -14px;
+      height: 28px;
+      line-height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 90;
+      transition: opacity 130ms ease;
+    }
+
+    #tbh-rail:not(.tbh-mode-rail) .tbh-tooltip {
+      display: none;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-nav-btn:hover .tbh-tooltip,
+    #tbh-rail.tbh-mode-rail .tbh-nav-btn:focus-visible .tbh-tooltip {
+      opacity: 1;
+    }
+
+    /* Subtle footer slot showing extensible plugin count */
+    .tbh-rail-foot {
+      margin-top: 4px;
+      padding: 6px 6px 2px;
+      border-top: 1px solid var(--tbh-border);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--tbh-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+    }
+
+    #tbh-rail.tbh-mode-rail .tbh-rail-foot {
+      display: none;
+    }
+
+    /* -------------------------------------------------------------------------
+       2. MOBILE & NARROW-LAPTOP FLOATING TRIGGER (Zero Overlap, Zero Bounce)
+       ------------------------------------------------------------------------- */
+    #tbh-fab {
+      position: fixed;
+      z-index: 52;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--tbh-active-bd);
+      background: var(--tbh-bg);
+      color: var(--tbh-text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: var(--tbh-shadow);
+      white-space: nowrap;
+      transform: none !important;
+      animation: none !important;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    #tbh-fab:hover {
+      background: var(--tbh-surface-2);
+      border-color: var(--tbh-accent);
+    }
+
+    #tbh-fab.tbh-fab-mobile {
+      right: 14px;
+      bottom: 82px;
+    }
+
+    #tbh-fab.tbh-fab-laptop {
+      left: 14px;
+      bottom: 18px;
+    }
+
+    #tbh-fab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tbh-green);
+      flex-shrink: 0;
+    }
+
+    /* -------------------------------------------------------------------------
+       3. BACKDROP & FEATURE DRAWER (Side Panel on Desktop / Bottom Sheet on Mobile)
+       ------------------------------------------------------------------------- */
+    #tbh-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 64;
+      background: var(--tbh-backdrop);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    #tbh-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #tbh-drawer {
+      position: fixed;
+      z-index: 65;
+      background: var(--tbh-bg);
+      color: var(--tbh-text);
+      border: 1px solid var(--tbh-border);
+      box-shadow: var(--tbh-shadow);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      overflow: hidden;
+    }
+
+    #tbh-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Desktop Side Drawer anchored cleanly next to the left rail */
+    #tbh-drawer.tbh-drawer-side {
+      top: 84px;
+      left: 208px;
+      width: min(400px, calc(100vw - 224px));
+      max-height: calc(100vh - 102px);
+      border-radius: 18px;
+    }
+
+    #tbh-drawer.tbh-drawer-side.from-rail {
+      left: 74px;
+      width: min(400px, calc(100vw - 90px));
+    }
+
+    #tbh-drawer.tbh-drawer-side.from-fab {
+      left: 14px;
+      width: min(400px, calc(100vw - 28px));
+    }
+
+    /* Mobile Bottom Sheet Drawer */
+    #tbh-drawer.tbh-drawer-sheet {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      width: 100%;
+      max-height: 84vh;
+      border-radius: 20px 20px 0 0;
+      border-bottom: 0;
+    }
+
+    .tbh-sheet-handle {
+      display: none;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--tbh-border);
+      margin: 8px auto 0;
+      flex-shrink: 0;
+    }
+
+    #tbh-drawer.tbh-drawer-sheet .tbh-sheet-handle {
+      display: block;
+    }
+
+    .tbh-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--tbh-border);
+      flex-shrink: 0;
+    }
+
+    .tbh-drawer-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--tbh-text);
+    }
+
+    .tbh-drawer-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--tbh-muted);
+    }
+
+    .tbh-close-btn {
+      appearance: none;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface-2);
+      color: var(--tbh-text-2);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 16px;
+      line-height: 1;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .tbh-close-btn:hover {
+      background: var(--tbh-hover);
+      color: var(--tbh-text);
+    }
+
+    /* Quick-Switch Tabs inside Drawer (shown on Mobile & FAB modes) */
+    .tbh-drawer-tabs {
+      display: none;
+      gap: 6px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--tbh-border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .tbh-drawer-tabs::-webkit-scrollbar { display: none; }
+
+    #tbh-drawer.tbh-drawer-sheet .tbh-drawer-tabs,
+    #tbh-drawer.from-fab .tbh-drawer-tabs {
+      display: flex;
+    }
+
+    .tbh-dtab {
+      appearance: none;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface);
+      color: var(--tbh-muted);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tbh-dtab.is-active {
+      background: var(--tbh-active-bg);
+      border-color: var(--tbh-active-bd);
+      color: var(--tbh-accent-tx);
+    }
+
+    .tbh-drawer-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Shared Module UI Primitives */
+    .tbh-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tbh-seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tbh-pill {
+      appearance: none;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface);
+      color: var(--tbh-muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .tbh-pill.is-active {
+      background: var(--tbh-active-bg);
+      border-color: var(--tbh-active-bd);
+      color: var(--tbh-accent-tx);
+    }
+
+    .tbh-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tbh-tile {
+      background: var(--tbh-surface);
+      border: 1px solid var(--tbh-border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      min-width: 0;
+    }
+
+    .tbh-tile-k {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tbh-muted);
+    }
+
+    .tbh-tile-v {
+      display: block;
+      margin-top: 3px;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .tbh-tile-s {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--tbh-muted);
+    }
+
+    .tbh-pos { color: var(--tbh-green); }
+    .tbh-neg { color: var(--tbh-red); }
+    .tbh-warn { color: var(--tbh-amber); }
+
+    .tbh-btn {
+      appearance: none;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface-2);
+      color: var(--tbh-text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tbh-btn:hover {
+      border-color: var(--tbh-accent);
+    }
+
+    .tbh-btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tbh-btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .tbh-field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--tbh-muted);
+      margin-bottom: 4px;
+    }
+
+    .tbh-field input,
+    .tbh-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--tbh-border);
+      background: var(--tbh-surface);
+      color: var(--tbh-text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .tbh-field input:focus,
+    .tbh-field select:focus {
+      border-color: var(--tbh-accent);
+    }
+
+    .tbh-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--tbh-active-bg);
+      border: 1px solid var(--tbh-active-bd);
+      color: var(--tbh-text);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .tbh-bar-wrap {
+      margin-top: 10px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tbh-red-soft);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .tbh-bar-green {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
+    .tbh-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 11.5px;
+    }
+
+    .tbh-table th,
+    .tbh-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--tbh-border);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tbh-table th {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--tbh-muted);
+      text-transform: uppercase;
+    }
+
+    .tbh-table tr.is-hl td {
+      background: var(--tbh-amber-soft);
+      font-weight: 800;
+    }
+
+    .tbh-canvas-preview {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--tbh-border);
+      margin-bottom: 10px;
+      background: #020617;
+    }
+
+    .tbh-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tbh-text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tbh-switch input {
+      accent-color: #2563eb;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .tbh-divider {
+      height: 1px;
+      background: var(--tbh-border);
+      margin: 10px 0;
+    }
+
+    .tbh-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 0;
+    }
+
+    .tbh-line.total {
+      padding-top: 7px;
+      margin-top: 4px;
+      border-top: 1px solid var(--tbh-border);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Non-blocking Toast */
+    #tbh-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(59, 130, 246, 0.48);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    #tbh-toast.show {
+      opacity: 1;
+    }
+  </style>
+
+<script id="tb-hub-js">
+    (function () {
+      "use strict";
+
+      if (window.__tbFeatureHubLoaded) return;
+      window.__tbFeatureHubLoaded = true;
+
+      /* =====================================================================
+         1. SIMPLE ON / OFF CONFIG (Future mein features yahin control karein!)
+         ===================================================================== */
+      var HUB_CONFIG = {
+        brandName: "TradeBook Pro",
+        brandDomain: "tradebookpro.in",
+        collapseKey: "tb_hub_collapsed_v1",
+        mobileBottomOffsetPx: 82, // Mobile bottom nav bar se safe distance
+        enabled: {
+          shareCard: true,     // Feature #1: Shareable P&L Card (PNG + Hide ₹)
+          edgeStats: true,     // Feature #2: Max Drawdown, Expectancy, Streaks, R:R
+          chargesCalc: true,   // Feature #3: Brokerage & Breakeven (Apr 2026 STT)
+          recoveryCalc: true   // Feature #4: Loss Recovery Calculator
+        }
+      };
+
+      /* Internal Hub State */
+      var registry = [];
+      var activeId = null;
+      var currentMode = "wide"; // wide | rail | laptop-fab | mobile-fab
+      var userCollapsed = false;
+      var toastTimer = null;
+      var layoutTimer = null;
+
+      try {
+        userCollapsed = window.localStorage.getItem(HUB_CONFIG.collapseKey) === "1";
+      } catch (e) {}
+
+      /* DOM Refs */
+      var railEl = null;
+      var fabEl = null;
+      var backdropEl = null;
+      var drawerEl = null;
+      var drawerTitleEl = null;
+      var drawerSubEl = null;
+      var drawerTabsEl = null;
+      var drawerBodyEl = null;
+      var toastEl = null;
+
+      /* =====================================================================
+         2. SAFE HELPERS (Escaping, Formatting, Toast, Live Trade Resolution)
+         ===================================================================== */
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function r2(n) {
+        var v = Math.round((Number(n) || 0) * 100) / 100;
+        return Object.is(v, -0) ? 0 : v;
+      }
+
+      function toNum(v) {
+        if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+        if (typeof v === "string") {
+          var s = v.replace(/[₹$€£,\s+]/g, "").replace(/\u2212/g, "-");
+          if (!s) return NaN;
+          var p = Number(s);
+          return Number.isFinite(p) ? p : NaN;
+        }
+        return NaN;
+      }
+
+      function getCurrency() {
+        try {
+          if (typeof state !== "undefined" && state && state.settings && state.settings.currency) {
+            return String(state.settings.currency);
+          }
+        } catch (e) {}
+        try {
+          if (window.state && window.state.settings && window.state.settings.currency) {
+            return String(window.state.settings.currency);
+          }
+        } catch (e) {}
+        return "₹";
+      }
+
+      function getStartingCapital() {
+        var candidates = [];
+        try {
+          if (typeof state !== "undefined" && state && state.settings) {
+            candidates.push(state.settings.startingCapital, state.settings.initialCapital, state.settings.capital);
+          }
+        } catch (e) {}
+        try {
+          if (window.state && window.state.settings) {
+            candidates.push(window.state.settings.startingCapital, window.state.settings.initialCapital, window.state.settings.capital);
+          }
+        } catch (e) {}
+        for (var i = 0; i < candidates.length; i++) {
+          var n = toNum(candidates[i]);
+          if (!Number.isNaN(n) && n > 0) return n;
+        }
+        return 0;
+      }
+
+      function fmtMoney(val, showPlus) {
+        var n = r2(val);
+        var cur = getCurrency();
+        var loc = cur === "₹" ? "en-IN" : "en-US";
+        var absStr = Math.abs(n).toLocaleString(loc, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        if (n < 0) return "-" + cur + absStr;
+        if (n > 0 && showPlus !== false) return "+" + cur + absStr;
+        return cur + absStr;
+      }
+
+      function fmtCompact(val) {
+        var n = r2(val);
+        var cur = getCurrency();
+        var abs = Math.abs(n);
+        var sign = n < 0 ? "-" : n > 0 ? "+" : "";
+        if (abs >= 100000 && cur === "₹") {
+          return sign + cur + (abs / 100000).toFixed(2).replace(/\.00$/, "") + "L";
+        }
+        if (abs >= 1000) {
+          return sign + cur + abs.toLocaleString(cur === "₹" ? "en-IN" : "en-US", { maximumFractionDigits: 0 });
+        }
+        return fmtMoney(n, true);
+      }
+
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = String(msg || "");
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2500);
+      }
+
+      function copyText(text, okMsg) {
+        var fallback = function () {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            toast(okMsg || "Copied!");
+          } catch (e) {
+            toast("Copy failed — manually select karke copy karein.");
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            toast(okMsg || "Copied!");
+          }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      /* Safe Multi-Source Trade Loader */
+      function looksLikeTrades(arr) {
+        if (!Array.isArray(arr) || !arr.length) return false;
+        var s = arr[0];
+        if (!s || typeof s !== "object") return false;
+        return ("pnl" in s) || ("netPnl" in s) || ("netPL" in s) || ("profit" in s) || ("entry" in s) || ("entryPrice" in s);
+      }
+
+      function getTrades() {
+        try { if (typeof state !== "undefined" && state && Array.isArray(state.trades)) return state.trades; } catch (e) {}
+        try { if (window.state && Array.isArray(window.state.trades)) return window.state.trades; } catch (e) {}
+        try { if (Array.isArray(window.trades)) return window.trades; } catch (e) {}
+        try { if (typeof trades !== "undefined" && Array.isArray(trades)) return trades; } catch (e) {}
+        try {
+          var best = [];
+          for (var i = 0; i < window.localStorage.length; i++) {
+            var k = window.localStorage.key(i);
+            if (!k || !/trade|journal/i.test(k)) continue;
+            var raw = window.localStorage.getItem(k);
+            if (!raw || (raw[0] !== "[" && raw[0] !== "{")) continue;
+            var obj = JSON.parse(raw);
+            if (looksLikeTrades(obj) && obj.length > best.length) best = obj;
+            else if (obj && looksLikeTrades(obj.trades) && obj.trades.length > best.length) best = obj.trades;
+          }
+          if (best.length) return best;
+        } catch (e) {}
+        return [];
+      }
+
+      function parseDate(t) {
+        if (!t || typeof t !== "object") return null;
+        var raw = t.exitDate || t.closeDate || t.date || t.tradeDate || t.entryDate || t.createdAt || t.timestamp;
+        if (raw == null || raw === "") return null;
+        try {
+          if (typeof raw === "object") {
+            if (typeof raw.toDate === "function") return raw.toDate();
+            if (typeof raw.seconds === "number") return new Date(raw.seconds * 1000);
+          }
+          if (typeof raw === "number") return new Date(raw < 1e12 ? raw * 1000 : raw);
+          var s = String(raw).trim();
+          var dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+          if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+          var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T12:00:00" : s);
+          return Number.isNaN(d.getTime()) ? null : d;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getTradePnl(t) {
+        var v = toNum(t.netPnl != null ? t.netPnl : (t.netPL != null ? t.netPL : (t.pnl != null ? t.pnl : (t.profit != null ? t.profit : t.pl))));
+        if (!Number.isNaN(v)) return r2(v);
+        var entry = toNum(t.entry != null ? t.entry : t.entryPrice);
+        var exit = toNum(t.exit != null ? t.exit : t.exitPrice);
+        var qty = toNum(t.qty != null ? t.qty : t.quantity);
+        if (!Number.isNaN(entry) && !Number.isNaN(exit) && !Number.isNaN(qty) && qty > 0) {
+          var dir = String(t.side || t.direction || t.type || "long").toLowerCase();
+          var isShort = dir.indexOf("short") !== -1 || dir.indexOf("sell") !== -1 || dir === "pe";
+          var ch = (toNum(t.charges) || 0) + (toNum(t.brokerage) || 0) + (toNum(t.fees) || 0);
+          return r2((isShort ? (entry - exit) * qty : (exit - entry) * qty) - ch);
+        }
+        return NaN;
+      }
+
+      /* Compute Complete Edge, Drawdown & Streak Metrics */
+      function computeStats(period) {
+        var all = getTrades();
+        var now = new Date();
+        var list = [];
+
+        for (var i = 0; i < all.length; i++) {
+          var t = all[i];
+          if (!t || typeof t !== "object") continue;
+          var st = String(t.status || "").toLowerCase().trim();
+          if (st === "open" || st === "active" || st === "pending" || st === "planned") continue;
+          var pnl = getTradePnl(t);
+          if (Number.isNaN(pnl)) continue;
+
+          var dt = parseDate(t);
+          if (period && period !== "all") {
+            if (!dt) continue;
+            var diffDays = (now.getTime() - dt.getTime()) / 86400000;
+            if (period === "7d" && diffDays > 7) continue;
+            if (period === "30d" && diffDays > 30) continue;
+            if (period === "month" && (dt.getFullYear() !== now.getFullYear() || dt.getMonth() !== now.getMonth())) continue;
+          }
+          var charges = (toNum(t.charges) || 0) + (toNum(t.brokerage) || 0) + (toNum(t.fees) || 0);
+          list.push({ trade: t, pnl: pnl, date: dt, ts: dt ? dt.getTime() : i, charges: Number.isFinite(charges) ? charges : 0 });
+        }
+
+        /* Sort chronologically for accurate Equity Curve, Drawdown & Streaks */
+        list.sort(function (a, b) { return a.ts - b.ts; });
+
+        var cap = getStartingCapital();
+        var equity = cap;
+        var peak = cap;
+        var maxDdAbs = 0;
+        var maxDdPct = 0;
+        var eqPoints = [equity];
+
+        var wins = 0, losses = 0, be = 0;
+        var grossProfit = 0, grossLoss = 0, netPnl = 0, totalCharges = 0;
+        var best = -Infinity, worst = Infinity;
+        var curW = 0, curL = 0, maxW = 0, maxL = 0;
+        var byDay = {};
+
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          netPnl += item.pnl;
+          totalCharges += item.charges;
+          equity += item.pnl;
+          eqPoints.push(r2(equity));
+
+          if (equity > peak) peak = equity;
+          var dd = peak - equity;
+          if (dd > maxDdAbs) {
+            maxDdAbs = dd;
+            if (peak > 0) maxDdPct = (dd / peak) * 100;
+          }
+
+          if (item.pnl > 0) {
+            wins++; grossProfit += item.pnl; curW++; curL = 0;
+            if (curW > maxW) maxW = curW;
+          } else if (item.pnl < 0) {
+            losses++; grossLoss += Math.abs(item.pnl); curL++; curW = 0;
+            if (curL > maxL) maxL = curL;
+          } else {
+            be++; curW = 0; curL = 0;
+          }
+
+          if (item.pnl > best) best = item.pnl;
+          if (item.pnl < worst) worst = item.pnl;
+
+          if (item.date) {
+            var dayKey = item.date.toISOString().slice(0, 10);
+            byDay[dayKey] = (byDay[dayKey] || 0) + item.pnl;
+          }
+        }
+
+        var bestDay = null, worstDay = null;
+        for (var dk in byDay) {
+          if (!Object.prototype.hasOwnProperty.call(byDay, dk)) continue;
+          var dp = r2(byDay[dk]);
+          if (!bestDay || dp > bestDay.pnl) bestDay = { day: dk, pnl: dp };
+          if (!worstDay || dp < worstDay.pnl) worstDay = { day: dk, pnl: dp };
+        }
+
+        var count = list.length;
+        var winRate = count > 0 ? (wins / count) * 100 : 0;
+        var avgWin = wins > 0 ? r2(grossProfit / wins) : 0;
+        var avgLoss = losses > 0 ? r2(grossLoss / losses) : 0;
+        var payoff = (avgWin > 0 && avgLoss > 0) ? (avgWin / avgLoss) : null;
+        var pf = grossLoss > 0 ? (grossProfit / grossLoss) : (grossProfit > 0 ? Infinity : 0);
+        var expectancy = count > 0 ? r2(netPnl / count) : 0;
+        var recoveryFactor = maxDdAbs > 0 ? (netPnl / maxDdAbs) : null;
+        var returnPct = cap > 0 ? (netPnl / cap) * 100 : null;
+
+        return {
+          count: count,
+          wins: wins,
+          losses: losses,
+          be: be,
+          winRate: winRate,
+          netPnl: r2(netPnl),
+          grossProfit: r2(grossProfit),
+          grossLoss: r2(grossLoss),
+          profitFactor: pf,
+          avgWin: avgWin,
+          avgLoss: avgLoss,
+          payoff: payoff,
+          expectancy: expectancy,
+          bestTrade: best === -Infinity ? 0 : r2(best),
+          worstTrade: worst === Infinity ? 0 : r2(worst),
+          maxDdAbs: r2(maxDdAbs),
+          maxDdPct: maxDdPct,
+          recoveryFactor: recoveryFactor,
+          maxWinStreak: maxW,
+          maxLossStreak: maxL,
+          bestDay: bestDay,
+          worstDay: worstDay,
+          totalCharges: r2(totalCharges),
+          startCapital: cap,
+          returnPct: returnPct,
+          eqPoints: eqPoints
+        };
+      }
+
+      /* =====================================================================
+         3. ADAPTIVE LAYOUT & LANDING-PAGE GUARD (Zero Overlap, Zero Jitter!)
+         ===================================================================== */
+      function isLandingVisible() {
+        var lp = document.getElementById("tb-landing-page");
+        if (!lp) return false;
+        if (lp.classList.contains("hidden")) return false;
+        var st = window.getComputedStyle(lp);
+        return st.display !== "none" && st.visibility !== "hidden" && st.opacity !== "0";
+      }
+
+      function measureLeftGutter() {
+        var forced = window.__tbhForceMode || null;
+        if (forced === "mobile") return { vw: 390, gutter: 0, headerBottom: 64, forced: "mobile" };
+        if (forced === "rail") return { vw: 1440, gutter: 74, headerBottom: 64, forced: "rail" };
+        if (forced === "wide") return { vw: 1600, gutter: 210, headerBottom: 64, forced: "wide" };
+
+        var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var headerBottom = 64;
+        var headers = document.querySelectorAll("header");
+        for (var i = 0; i < headers.length; i++) {
+          var h = headers[i];
+          if (h.closest("#tb-landing-page") || h.closest("[role='dialog']")) continue;
+          var r = h.getBoundingClientRect();
+          if (r.height > 20 && r.top >= -4 && r.top <= 40) {
+            headerBottom = Math.round(r.bottom);
+            break;
+          }
+        }
+
+        /* Find real centered content wrapper (max-w-7xl / main) to measure true empty left space */
+        var gutter = 0;
+        var candidates = document.querySelectorAll("main .max-w-7xl, main > div, main, .max-w-7xl");
+        for (var j = 0; j < candidates.length; j++) {
+          var el = candidates[j];
+          if (el.closest("header") || el.closest("#tb-landing-page") || el.closest("[role='dialog']")) continue;
+          var rect = el.getBoundingClientRect();
+          if (rect.width >= 300 && rect.left >= 0) {
+            gutter = Math.floor(rect.left);
+            if (gutter >= 40) break;
+          }
+        }
+
+        return { vw: vw, gutter: gutter, headerBottom: headerBottom, forced: null };
+      }
+
+      function computeMode(info) {
+        if (info.forced === "mobile" || info.vw < 768) return "mobile-fab";
+        if (info.forced === "rail") return "rail";
+        if (info.forced === "wide") return userCollapsed ? "rail" : "wide";
+        if (info.gutter >= 204) return userCollapsed ? "rail" : "wide";
+        if (info.gutter >= 66) return "rail";
+        return "laptop-fab";
+      }
+
+      function applyLayout() {
+        ensureShell();
+        if (isLandingVisible()) {
+          railEl.classList.add("tbh-hidden");
+          fabEl.classList.add("tbh-hidden");
+          closeDrawer();
+          return;
+        }
+
+        var info = measureLeftGutter();
+        currentMode = computeMode(info);
+        var topPx = Math.max(76, info.headerBottom + 14);
+
+        railEl.style.top = topPx + "px";
+        railEl.style.maxHeight = "calc(100vh - " + (topPx + 18) + "px)";
+
+        if (currentMode === "wide") {
+          railEl.classList.remove("tbh-hidden", "tbh-mode-rail");
+          fabEl.classList.add("tbh-hidden");
+          drawerEl.className = "tbh-drawer-side" + (activeId ? " is-open" : "");
+          drawerEl.style.top = topPx + "px";
+          drawerEl.style.maxHeight = "calc(100vh - " + (topPx + 18) + "px)";
+        } else if (currentMode === "rail") {
+          railEl.classList.remove("tbh-hidden");
+          railEl.classList.add("tbh-mode-rail");
+          fabEl.classList.add("tbh-hidden");
+          drawerEl.className = "tbh-drawer-side from-rail" + (activeId ? " is-open" : "");
+          drawerEl.style.top = topPx + "px";
+          drawerEl.style.maxHeight = "calc(100vh - " + (topPx + 18) + "px)";
+        } else if (currentMode === "laptop-fab") {
+          railEl.classList.add("tbh-hidden");
+          fabEl.classList.remove("tbh-hidden", "tbh-fab-mobile");
+          fabEl.classList.add("tbh-fab-laptop");
+          drawerEl.className = "tbh-drawer-side from-fab" + (activeId ? " is-open" : "");
+          drawerEl.style.top = topPx + "px";
+          drawerEl.style.maxHeight = "calc(100vh - " + (topPx + 18) + "px)";
+        } else {
+          railEl.classList.add("tbh-hidden");
+          fabEl.classList.remove("tbh-hidden", "tbh-fab-laptop");
+          fabEl.classList.add("tbh-fab-mobile");
+          fabEl.style.bottom = (HUB_CONFIG.mobileBottomOffsetPx || 82) + "px";
+          drawerEl.className = "tbh-drawer-sheet" + (activeId ? " is-open" : "");
+          drawerEl.style.top = "";
+          drawerEl.style.maxHeight = "84vh";
+        }
+
+        /* Flip collapse chevron cleanly */
+        var colBtn = railEl.querySelector("[data-tbh-collapse]");
+        if (colBtn) {
+          colBtn.title = currentMode === "wide" ? "Compact Icon Bar" : "Expand Sidebar";
+          colBtn.setAttribute("aria-label", colBtn.title);
+          colBtn.innerHTML = currentMode === "wide"
+            ? '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>'
+            : '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
+        }
+      }
+
+      /* =====================================================================
+         4. BUILD SHELL & RENDER BUTTONS FROM REGISTRY
+         ===================================================================== */
+      function ensureShell() {
+        if (railEl && document.body.contains(railEl)) return;
+
+        railEl = document.createElement("aside");
+        railEl.id = "tbh-rail";
+        railEl.setAttribute("aria-label", "Pro Feature Tools");
+        railEl.innerHTML =
+          '<div class="tbh-rail-head">' +
+            '<span class="tbh-rail-title">Pro Tools</span>' +
+            '<button type="button" class="tbh-collapse-btn" data-tbh-collapse="1" aria-label="Toggle Rail"></button>' +
+          '</div>' +
+          '<div class="tbh-list" id="tbh-rail-list"></div>' +
+          '<div class="tbh-rail-foot" id="tbh-rail-foot"></div>';
+
+        fabEl = document.createElement("button");
+        fabEl.type = "button";
+        fabEl.id = "tbh-fab";
+        fabEl.setAttribute("aria-label", "Open Pro Tools");
+        fabEl.innerHTML = '<span id="tbh-fab-dot"></span><span>Pro Tools</span>';
+
+        backdropEl = document.createElement("div");
+        backdropEl.id = "tbh-backdrop";
+
+        drawerEl = document.createElement("section");
+        drawerEl.id = "tbh-drawer";
+        drawerEl.setAttribute("role", "dialog");
+        drawerEl.setAttribute("aria-modal", "true");
+        drawerEl.setAttribute("aria-label", "Pro Tool Panel");
+        drawerEl.innerHTML =
+          '<div class="tbh-sheet-handle" aria-hidden="true"></div>' +
+          '<div class="tbh-drawer-head">' +
+            '<div style="min-width:0;">' +
+              '<h3 class="tbh-drawer-title" id="tbh-drawer-title">Pro Tools</h3>' +
+              '<p class="tbh-drawer-sub" id="tbh-drawer-sub"></p>' +
+            '</div>' +
+            '<button type="button" class="tbh-close-btn" id="tbh-close-btn" aria-label="Close">&times;</button>' +
+          '</div>' +
+          '<div class="tbh-drawer-tabs" id="tbh-drawer-tabs" role="tablist"></div>' +
+          '<div class="tbh-drawer-body" id="tbh-drawer-body"></div>';
+
+        toastEl = document.createElement("div");
+        toastEl.id = "tbh-toast";
+        toastEl.setAttribute("role", "status");
+        toastEl.setAttribute("aria-live", "polite");
+
+        document.body.appendChild(railEl);
+        document.body.appendChild(fabEl);
+        document.body.appendChild(backdropEl);
+        document.body.appendChild(drawerEl);
+        document.body.appendChild(toastEl);
+
+        drawerTitleEl = document.getElementById("tbh-drawer-title");
+        drawerSubEl = document.getElementById("tbh-drawer-sub");
+        drawerTabsEl = document.getElementById("tbh-drawer-tabs");
+        drawerBodyEl = document.getElementById("tbh-drawer-body");
+
+        /* Events */
+        railEl.addEventListener("click", function (e) {
+          if (e.target.closest("[data-tbh-collapse]")) {
+            userCollapsed = !userCollapsed;
+            try { window.localStorage.setItem(HUB_CONFIG.collapseKey, userCollapsed ? "1" : "0"); } catch (err) {}
+            applyLayout();
+            return;
+          }
+          var btn = e.target.closest("[data-tbh-id]");
+          if (btn) {
+            var id = btn.getAttribute("data-tbh-id");
+            if (activeId === id) closeDrawer();
+            else openFeature(id);
+          }
+        });
+
+        fabEl.addEventListener("click", function () {
+          if (!registry.length) return;
+          openFeature(activeId || registry[0].id);
+        });
+
+        drawerTabsEl.addEventListener("click", function (e) {
+          var tBtn = e.target.closest("[data-tbh-id]");
+          if (tBtn) openFeature(tBtn.getAttribute("data-tbh-id"));
+        });
+
+        document.getElementById("tbh-close-btn").addEventListener("click", closeDrawer);
+        backdropEl.addEventListener("click", closeDrawer);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && activeId) closeDrawer();
+        });
+      }
+
+      function renderNavButtons() {
+        ensureShell();
+        registry.sort(function (a, b) { return (a.order || 50) - (b.order || 50); });
+
+        var listEl = document.getElementById("tbh-rail-list");
+        var footEl = document.getElementById("tbh-rail-foot");
+
+        listEl.innerHTML = registry.map(function (f) {
+          var isAct = activeId === f.id;
+          return '<button type="button" class="tbh-nav-btn' + (isAct ? " is-active" : "") + '" data-tbh-id="' + esc(f.id) + '" aria-pressed="' + (isAct ? "true" : "false") + '">' +
+            '<span class="tbh-nav-icon" aria-hidden="true">' + (f.icon || "") + '</span>' +
+            '<span class="tbh-nav-label">' + esc(f.label) + '</span>' +
+            (f.badge ? '<span class="tbh-nav-badge">' + esc(f.badge) + '</span>' : '') +
+            '<span class="tbh-tooltip" role="tooltip">' + esc(f.label) + '</span>' +
+          '</button>';
+        }).join("");
+
+        drawerTabsEl.innerHTML = registry.map(function (f) {
+          var isAct = activeId === f.id;
+          return '<button type="button" class="tbh-dtab' + (isAct ? " is-active" : "") + '" data-tbh-id="' + esc(f.id) + '">' +
+            esc(f.shortLabel || f.label) +
+          '</button>';
+        }).join("");
+
+        if (footEl) {
+          footEl.innerHTML = '<span>' + registry.length + ' modules active</span><span>' + esc(HUB_CONFIG.brandDomain.split(".")[0]) + '</span>';
+        }
+      }
+
+      function makeContext() {
+        return {
+          brandName: HUB_CONFIG.brandName,
+          brandDomain: HUB_CONFIG.brandDomain,
+          trades: getTrades(),
+          currency: getCurrency(),
+          computeStats: computeStats,
+          fmtMoney: fmtMoney,
+          fmtCompact: fmtCompact,
+          esc: esc,
+          toast: toast,
+          copyText: copyText,
+          close: closeDrawer,
+          refresh: function () {
+            if (activeId) openFeature(activeId, true);
+          }
+        };
+      }
+
+      function openFeature(id, isRefresh) {
+        ensureShell();
+        var feat = null;
+        for (var i = 0; i < registry.length; i++) {
+          if (registry[i].id === id) { feat = registry[i]; break; }
+        }
+        if (!feat) return;
+
+        activeId = feat.id;
+        renderNavButtons();
+        applyLayout();
+
+        drawerTitleEl.textContent = feat.label;
+        drawerSubEl.textContent = feat.subtitle || "";
+        backdropEl.classList.add("is-open");
+        drawerEl.classList.add("is-open");
+
+        if (!isRefresh) drawerBodyEl.scrollTop = 0;
+        drawerBodyEl.innerHTML = "";
+        try {
+          feat.render(drawerBodyEl, makeContext());
+        } catch (err) {
+          console.error("TB_FEATURE_HUB render error [" + feat.id + "]:", err);
+          drawerBodyEl.innerHTML = '<div class="tbh-note tbh-neg">Is feature ko load karte waqt chhota error aaya. Console check karein.</div>';
+        }
+      }
+
+      function closeDrawer() {
+        activeId = null;
+        if (backdropEl) backdropEl.classList.remove("is-open");
+        if (drawerEl) drawerEl.classList.remove("is-open");
+        renderNavButtons();
+      }
+
+      /* Public Plugin API — Add or remove features cleanly anytime! */
+      var API = {
+        config: HUB_CONFIG,
+        register: function (feature) {
+          if (!feature || !feature.id || typeof feature.render !== "function") return;
+          for (var i = 0; i < registry.length; i++) {
+            if (registry[i].id === feature.id) {
+              registry[i] = feature;
+              renderNavButtons();
+              applyLayout();
+              return;
+            }
+          }
+          registry.push(feature);
+          renderNavButtons();
+          applyLayout();
+        },
+        unregister: function (id) {
+          registry = registry.filter(function (f) { return f.id !== id; });
+          if (activeId === id) closeDrawer();
+          renderNavButtons();
+        },
+        open: function (id) { openFeature(id); },
+        close: closeDrawer,
+        refresh: function () {
+          applyLayout();
+          if (activeId) openFeature(activeId, true);
+        },
+        list: function () { return registry.map(function (f) { return f.id; }); }
+      };
+      window.TB_FEATURE_HUB = API;
+
+      /* =====================================================================
+         5. BUILT-IN PRIORITY FEATURES (4 Live Working Modules!)
+         ===================================================================== */
+
+      /* --- MODULE 1: Shareable P&L Card (PNG Download + Hide ₹ Toggle) --- */
+      if (HUB_CONFIG.enabled.shareCard) {
+        API.register({
+          id: "share-card",
+          label: "Share Card",
+          shortLabel: "Share Card",
+          subtitle: "WhatsApp / Instagram / X ke liye clean P&L image",
+          order: 10,
+          badge: "NEW",
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>',
+          render: function (el, ctx) {
+            var st = { period: "all", hideMoney: false, showCurve: true };
+
+            el.innerHTML =
+              '<div class="tbh-row">' +
+                '<div class="tbh-seg">' +
+                  '<button type="button" class="tbh-pill is-active" data-sc-p="all">All Time</button>' +
+                  '<button type="button" class="tbh-pill" data-sc-p="month">Month</button>' +
+                  '<button type="button" class="tbh-pill" data-sc-p="30d">30D</button>' +
+                  '<button type="button" class="tbh-pill" data-sc-p="7d">7D</button>' +
+                '</div>' +
+              '</div>' +
+              '<canvas id="tbh-share-canvas" width="900" height="900" class="tbh-canvas-preview"></canvas>' +
+              '<div class="tbh-row" style="margin-bottom:12px;">' +
+                '<label class="tbh-switch"><input type="checkbox" id="tbh-sc-hide" /><span>Hide ₹ Amounts</span></label>' +
+                '<label class="tbh-switch"><input type="checkbox" id="tbh-sc-curve" checked /><span>Show Equity Line</span></label>' +
+              '</div>' +
+              '<div class="tbh-grid-2">' +
+                '<button type="button" class="tbh-btn tbh-btn-primary" id="tbh-sc-dl">Download PNG</button>' +
+                '<button type="button" class="tbh-btn" id="tbh-sc-copy">Copy Summary</button>' +
+              '</div>';
+
+            var canvas = el.querySelector("#tbh-share-canvas");
+
+            function roundRect(c, x, y, w, h, r) {
+              c.beginPath();
+              c.moveTo(x + r, y);
+              c.arcTo(x + w, y, x + w, y + h, r);
+              c.arcTo(x + w, y + h, x, y + h, r);
+              c.arcTo(x, y + h, x, y, r);
+              c.arcTo(x, y, x + w, y, r);
+              c.closePath();
+            }
+
+            function draw() {
+              var s = ctx.computeStats(st.period);
+              var c = canvas.getContext("2d");
+              var W = 900, H = 900;
+
+              /* Background Gradient */
+              var bg = c.createLinearGradient(0, 0, W, H);
+              bg.addColorStop(0, "#050b18");
+              bg.addColorStop(0.55, "#0b1428");
+              bg.addColorStop(1, "#071022");
+              c.fillStyle = bg;
+              c.fillRect(0, 0, W, H);
+
+              /* Subtle Top Glow */
+              var glowColor = s.netPnl >= 0 ? "rgba(16, 185, 129, 0.20)" : "rgba(244, 63, 94, 0.20)";
+              var rg = c.createRadialGradient(W * 0.82, 120, 20, W * 0.82, 120, 420);
+              rg.addColorStop(0, glowColor);
+              rg.addColorStop(1, "rgba(0,0,0,0)");
+              c.fillStyle = rg;
+              c.fillRect(0, 0, W, H);
+
+              /* Outer Card Border */
+              roundRect(c, 36, 36, W - 72, H - 72, 34);
+              c.strokeStyle = "rgba(148, 163, 184, 0.18)";
+              c.lineWidth = 2;
+              c.stroke();
+
+              /* Brand Header */
+              var logoG = c.createLinearGradient(76, 76, 134, 134);
+              logoG.addColorStop(0, "#2563eb");
+              logoG.addColorStop(1, "#10b981");
+              roundRect(c, 76, 76, 58, 58, 16);
+              c.fillStyle = logoG;
+              c.fill();
+
+              c.strokeStyle = "#ffffff";
+              c.lineWidth = 4.5;
+              c.lineCap = "round";
+              c.lineJoin = "round";
+              c.beginPath();
+              c.moveTo(91, 118);
+              c.lineTo(101, 106);
+              c.lineTo(108, 113);
+              c.lineTo(120, 96);
+              c.stroke();
+
+              c.fillStyle = "#f8fafc";
+              c.font = "800 32px Inter, system-ui, sans-serif";
+              c.fillText(ctx.brandName, 152, 106);
+              c.fillStyle = "#94a3b8";
+              c.font = "600 18px Inter, system-ui, sans-serif";
+              c.fillText("Performance Snapshot", 152, 132);
+
+              /* Period Badge */
+              var pLabels = { all: "ALL TIME", month: "THIS MONTH", "30d": "LAST 30 DAYS", "7d": "LAST 7 DAYS" };
+              roundRect(c, W - 266, 84, 190, 42, 21);
+              c.fillStyle = "rgba(59, 130, 246, 0.16)";
+              c.fill();
+              c.strokeStyle = "rgba(96, 165, 250, 0.42)";
+              c.lineWidth = 1.5;
+              c.stroke();
+              c.fillStyle = "#93c5fd";
+              c.font = "800 17px Inter, system-ui, sans-serif";
+              c.textAlign = "center";
+              c.fillText(pLabels[st.period] || "ALL TIME", W - 171, 111);
+              c.textAlign = "left";
+
+              /* Hero Stat (Money OR Privacy Return/R-Multiple) */
+              c.fillStyle = "#94a3b8";
+              c.font = "700 20px Inter, system-ui, sans-serif";
+              c.fillText(st.hideMoney ? "VERIFIED RETURN & EDGE" : "NET PROFIT & LOSS", 76, 212);
+
+              var heroVal = "";
+              if (st.hideMoney) {
+                heroVal = s.returnPct != null
+                  ? ((s.returnPct >= 0 ? "+" : "") + s.returnPct.toFixed(1) + "% Return")
+                  : (s.profitFactor === Infinity ? "PF ∞ (All Green)" : "PF " + s.profitFactor.toFixed(2));
+              } else {
+                heroVal = ctx.fmtMoney(s.netPnl, true);
+              }
+              c.fillStyle = s.netPnl >= 0 ? "#34d399" : "#fb7185";
+              c.font = "800 68px Inter, system-ui, sans-serif";
+              c.fillText(heroVal, 76, 286);
+
+              c.fillStyle = "#cbd5e1";
+              c.font = "600 22px Inter, system-ui, sans-serif";
+              c.fillText(s.count + " Trades  ·  " + s.wins + "W / " + s.losses + "L" + (s.be ? " / " + s.be + "BE" : ""), 76, 326);
+
+              /* Mini Equity Sparkline */
+              if (st.showCurve && s.eqPoints.length >= 2) {
+                var cx = 76, cy = 368, cw = W - 152, ch = 152;
+                roundRect(c, cx, cy, cw, ch, 20);
+                c.fillStyle = "rgba(15, 23, 42, 0.72)";
+                c.fill();
+                c.strokeStyle = "rgba(148, 163, 184, 0.14)";
+                c.lineWidth = 1.5;
+                c.stroke();
+
+                var minE = Math.min.apply(null, s.eqPoints);
+                var maxE = Math.max.apply(null, s.eqPoints);
+                var span = Math.max(1, maxE - minE);
+                var padX = 24, padY = 26;
+                var lineCol = s.netPnl >= 0 ? "#34d399" : "#fb7185";
+
+                c.beginPath();
+                s.eqPoints.forEach(function (val, idx) {
+                  var px = cx + padX + (idx / (s.eqPoints.length - 1)) * (cw - padX * 2);
+                  var py = cy + ch - padY - ((val - minE) / span) * (ch - padY * 2);
+                  if (idx === 0) c.moveTo(px, py);
+                  else c.lineTo(px, py);
+                });
+                c.strokeStyle = lineCol;
+                c.lineWidth = 4.5;
+                c.lineJoin = "round";
+                c.lineCap = "round";
+                c.stroke();
+              }
+
+              /* 4 Metric Tiles */
+              var ty = st.showCurve && s.eqPoints.length >= 2 ? 556 : 395;
+              var tw = (W - 152 - 22) / 2;
+              var th = 104;
+              var tiles = [
+                { k: "WIN RATE", v: s.winRate.toFixed(1) + "%", col: "#f8fafc" },
+                { k: "PROFIT FACTOR", v: s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2), col: s.profitFactor >= 1.5 ? "#34d399" : "#f8fafc" },
+                { k: "AVG REWARD : RISK", v: s.payoff != null ? "1 : " + s.payoff.toFixed(2) : "—", col: "#60a5fa" },
+                { k: st.hideMoney ? "MAX WIN STREAK" : "EXPECTANCY / TRADE", v: st.hideMoney ? s.maxWinStreak + " Wins" : ctx.fmtCompact(s.expectancy), col: "#f8fafc" }
+              ];
+
+              tiles.forEach(function (t, i) {
+                var tx = 76 + (i % 2) * (tw + 22);
+                var yPos = ty + Math.floor(i / 2) * (th + 20);
+                roundRect(c, tx, yPos, tw, th, 18);
+                c.fillStyle = "rgba(30, 41, 59, 0.56)";
+                c.fill();
+                c.strokeStyle = "rgba(148, 163, 184, 0.14)";
+                c.lineWidth = 1.5;
+                c.stroke();
+
+                c.fillStyle = "#94a3b8";
+                c.font = "700 17px Inter, system-ui, sans-serif";
+                c.fillText(t.k, tx + 24, yPos + 38);
+
+                c.fillStyle = t.col;
+                c.font = "800 34px Inter, system-ui, sans-serif";
+                c.fillText(t.v, tx + 24, yPos + 80);
+              });
+
+              /* Watermark Footer */
+              c.fillStyle = "#64748b";
+              c.font = "600 19px Inter, system-ui, sans-serif";
+              c.fillText("Tracked on " + ctx.brandDomain, 76, H - 64);
+
+              c.textAlign = "right";
+              c.fillStyle = "#34d399";
+              c.font = "700 19px Inter, system-ui, sans-serif";
+              c.fillText("Smart Trading Journal", W - 76, H - 64);
+              c.textAlign = "left";
+            }
+
+            el.querySelectorAll("[data-sc-p]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                el.querySelectorAll("[data-sc-p]").forEach(function (b) { b.classList.remove("is-active"); });
+                btn.classList.add("is-active");
+                st.period = btn.getAttribute("data-sc-p");
+                draw();
+              });
+            });
+
+            el.querySelector("#tbh-sc-hide").addEventListener("change", function (e) {
+              st.hideMoney = e.target.checked;
+              draw();
+            });
+
+            el.querySelector("#tbh-sc-curve").addEventListener("change", function (e) {
+              st.showCurve = e.target.checked;
+              draw();
+            });
+
+            el.querySelector("#tbh-sc-dl").addEventListener("click", function () {
+              try {
+                var a = document.createElement("a");
+                a.href = canvas.toDataURL("image/png");
+                a.download = "tradebook_pnl_card_" + st.period + ".png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                ctx.toast("PNG download ho gaya! Ab Instagram/WhatsApp par share karein.");
+              } catch (err) {
+                ctx.toast("Download block hua — image par long-press / right-click karke save karein.");
+              }
+            });
+
+            el.querySelector("#tbh-sc-copy").addEventListener("click", function () {
+              var s = ctx.computeStats(st.period);
+              var pnlLine = st.hideMoney
+                ? (s.returnPct != null ? "Return: " + (s.returnPct >= 0 ? "+" : "") + s.returnPct.toFixed(1) + "%" : "Profit Factor: " + (s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)))
+                : "Net P&L: " + ctx.fmtMoney(s.netPnl, true);
+              var msg = ctx.brandName + " Report (" + st.period.toUpperCase() + ")\n" +
+                pnlLine + "\n" +
+                "Win Rate: " + s.winRate.toFixed(1) + "% (" + s.wins + "W/" + s.losses + "L)\n" +
+                "Profit Factor: " + (s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)) + "\n" +
+                (s.payoff != null ? "Avg R:R: 1:" + s.payoff.toFixed(2) + "\n" : "") +
+                "Journaled on " + ctx.brandDomain;
+              ctx.copyText(msg, "Summary copy ho gaya!");
+            });
+
+            draw();
+          }
+        });
+      }
+
+      /* --- MODULE 2: Edge & Drawdown (Expectancy, R:R, Max DD, Streaks) --- */
+      if (HUB_CONFIG.enabled.edgeStats) {
+        API.register({
+          id: "edge-stats",
+          label: "Edge & Drawdown",
+          shortLabel: "Edge Stats",
+          subtitle: "Max drawdown, expectancy, R:R aur streaks",
+          order: 20,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M3 21h18"/></svg>',
+          render: function (el, ctx) {
+            var period = "all";
+
+            function paint() {
+              var s = ctx.computeStats(period);
+              var grossTot = Math.max(1, s.grossProfit + s.grossLoss);
+              var winShare = Math.round((s.grossProfit / grossTot) * 100);
+
+              var verdict = "";
+              if (s.count === 0) {
+                verdict = "Is range mein abhi koi closed trade nahi mila.";
+              } else if (s.netPnl > 0 && s.winRate < 50 && s.payoff != null && s.payoff >= 1.5) {
+                verdict = "Aapka Win Rate " + s.winRate.toFixed(1) + "% hai, phir bhi aap net profit mein hain kyunki Avg Win, Avg Loss ka <strong>" + s.payoff.toFixed(2) + "x</strong> hai!";
+              } else if (s.netPnl > 0) {
+                verdict = "Solid edge! Har trade par average <strong>" + ctx.esc(ctx.fmtCompact(s.expectancy)) + "</strong> expectancy mil rahi hai.";
+              } else {
+                verdict = "Abhi net negative phase hai — Avg Loss ko chhota aur Max Loss Streak (" + s.maxLossStreak + ") par Daily Stop set karein.";
+              }
+
+              el.innerHTML =
+                '<div class="tbh-row"><div class="tbh-seg">' +
+                  '<button type="button" class="tbh-pill' + (period === "all" ? " is-active" : "") + '" data-es-p="all">All Time</button>' +
+                  '<button type="button" class="tbh-pill' + (period === "month" ? " is-active" : "") + '" data-es-p="month">This Month</button>' +
+                  '<button type="button" class="tbh-pill' + (period === "30d" ? " is-active" : "") + '" data-es-p="30d">Last 30D</button>' +
+                '</div></div>' +
+                '<div class="tbh-grid-2">' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Expectancy / Trade</span><span class="tbh-tile-v ' + (s.expectancy >= 0 ? "tbh-pos" : "tbh-neg") + '">' + ctx.esc(ctx.fmtCompact(s.expectancy)) + '</span><span class="tbh-tile-s">Per trade avg outcome</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Avg Reward : Risk</span><span class="tbh-tile-v">' + (s.payoff != null ? "1 : " + s.payoff.toFixed(2) : "—") + '</span><span class="tbh-tile-s">' + ctx.esc(ctx.fmtCompact(s.avgWin)) + ' vs ' + ctx.esc(ctx.fmtCompact(-s.avgLoss)) + '</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Max Drawdown</span><span class="tbh-tile-v tbh-neg">' + ctx.esc(ctx.fmtCompact(-s.maxDdAbs)) + '</span><span class="tbh-tile-s">' + (s.maxDdPct > 0 ? s.maxDdPct.toFixed(1) + "% peak dip" : "Peak equity safe") + '</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Recovery Factor</span><span class="tbh-tile-v">' + (s.recoveryFactor != null ? s.recoveryFactor.toFixed(2) + "x" : "—") + '</span><span class="tbh-tile-s">Net P&amp;L ÷ Max DD</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Max Win Streak</span><span class="tbh-tile-v tbh-pos">' + s.maxWinStreak + '</span><span class="tbh-tile-s">Lagatar winning trades</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Max Loss Streak</span><span class="tbh-tile-v tbh-neg">' + s.maxLossStreak + '</span><span class="tbh-tile-s">Lagatar losing trades</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Best Day</span><span class="tbh-tile-v tbh-pos">' + (s.bestDay ? ctx.esc(ctx.fmtCompact(s.bestDay.pnl)) : "—") + '</span><span class="tbh-tile-s">' + (s.bestDay ? ctx.esc(s.bestDay.day) : "No date") + '</span></div>' +
+                  '<div class="tbh-tile"><span class="tbh-tile-k">Worst Day</span><span class="tbh-tile-v tbh-neg">' + (s.worstDay ? ctx.esc(ctx.fmtCompact(s.worstDay.pnl)) : "—") + '</span><span class="tbh-tile-s">' + (s.worstDay ? ctx.esc(s.worstDay.day) : "No date") + '</span></div>' +
+                '</div>' +
+                '<div class="tbh-tile" style="margin-top:8px;">' +
+                  '<div class="tbh-line" style="padding:0;"><span class="tbh-pos" style="font-weight:800;">Gross Win: ' + ctx.esc(ctx.fmtCompact(s.grossProfit)) + '</span><span class="tbh-neg" style="font-weight:800;">Gross Loss: ' + ctx.esc(ctx.fmtCompact(-s.grossLoss)) + '</span></div>' +
+                  '<div class="tbh-bar-wrap"><div class="tbh-bar-green" style="width:' + winShare + '%;"></div></div>' +
+                '</div>' +
+                '<div class="tbh-note">' + verdict + '</div>';
+
+              el.querySelectorAll("[data-es-p]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  period = b.getAttribute("data-es-p");
+                  paint();
+                });
+              });
+            }
+
+            paint();
+          }
+        });
+      }
+
+      /* --- MODULE 3: Brokerage & Breakeven Calc (Budget 2026 Eff. 1 Apr 2026 STT) --- */
+      if (HUB_CONFIG.enabled.chargesCalc) {
+        API.register({
+          id: "charges-calc",
+          label: "Charges Calc",
+          shortLabel: "Charges",
+          subtitle: "India F&O / Equity taxes & breakeven (Apr 2026 STT)",
+          order: 30,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3m4 5H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v13a2 2 0 01-2 2z"/></svg>',
+          render: function (el, ctx) {
+            var sAll = ctx.computeStats("all");
+            el.innerHTML =
+              (sAll.totalCharges > 0
+                ? '<div class="tbh-tile" style="margin-bottom:10px;"><span class="tbh-tile-k">Logged Charges (All Trades)</span><span class="tbh-tile-v tbh-warn">' + ctx.esc(ctx.fmtMoney(sAll.totalCharges, false)) + '</span></div>'
+                : '') +
+              '<div class="tbh-field" style="margin-bottom:8px;">' +
+                '<label for="tbh-bc-seg">Segment (NSE)</label>' +
+                '<select id="tbh-bc-seg">' +
+                  '<option value="options">F&amp;O — Options (STT 0.15% sell)</option>' +
+                  '<option value="futures">F&amp;O — Futures (STT 0.05% sell)</option>' +
+                  '<option value="intraday">Equity — Intraday (STT 0.025% sell)</option>' +
+                  '<option value="delivery">Equity — Delivery (STT 0.1% both)</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="tbh-grid-2" style="margin-bottom:8px;">' +
+                '<div class="tbh-field"><label for="tbh-bc-buy">Buy Price (₹)</label><input id="tbh-bc-buy" type="number" step="0.05" value="120" /></div>' +
+                '<div class="tbh-field"><label for="tbh-bc-sell">Sell Price (₹)</label><input id="tbh-bc-sell" type="number" step="0.05" value="135" /></div>' +
+                '<div class="tbh-field"><label for="tbh-bc-qty">Quantity</label><input id="tbh-bc-qty" type="number" step="1" value="75" /></div>' +
+                '<div class="tbh-field"><label for="tbh-bc-brk">Brokerage / Order (₹)</label><input id="tbh-bc-brk" type="number" step="1" value="20" /></div>' +
+              '</div>' +
+              '<div class="tbh-tile" id="tbh-bc-out"></div>' +
+              '<div style="font-size:10px;color:var(--tbh-muted);margin-top:7px;">Rates: NSE / Budget 2026 STT (effective 1 Apr 2026) · Approx estimate.</div>';
+
+            var segEl = el.querySelector("#tbh-bc-seg");
+            var buyEl = el.querySelector("#tbh-bc-buy");
+            var sellEl = el.querySelector("#tbh-bc-sell");
+            var qtyEl = el.querySelector("#tbh-bc-qty");
+            var brkEl = el.querySelector("#tbh-bc-brk");
+            var outEl = el.querySelector("#tbh-bc-out");
+
+            function calc() {
+              var seg = segEl.value;
+              var buy = Math.max(0, Number(buyEl.value) || 0);
+              var sell = Math.max(0, Number(sellEl.value) || 0);
+              var qty = Math.max(1, Number(qtyEl.value) || 1);
+              var flatBrk = Math.max(0, Number(brkEl.value) || 0);
+
+              var buyVal = buy * qty;
+              var sellVal = sell * qty;
+              var turnover = buyVal + sellVal;
+              var gross = sellVal - buyVal;
+
+              var brokerage = 0, stt = 0, txn = 0, stamp = 0;
+              if (seg === "options") {
+                brokerage = flatBrk * 2;
+                stt = Math.round(sellVal * 0.0015);
+                txn = turnover * 0.0003553;
+                stamp = Math.round(buyVal * 0.00003);
+              } else if (seg === "futures") {
+                brokerage = Math.min(flatBrk, buyVal * 0.0003) + Math.min(flatBrk, sellVal * 0.0003);
+                stt = Math.round(sellVal * 0.0005);
+                txn = turnover * 0.0000183;
+                stamp = Math.round(buyVal * 0.00002);
+              } else if (seg === "intraday") {
+                brokerage = Math.min(flatBrk, buyVal * 0.0003) + Math.min(flatBrk, sellVal * 0.0003);
+                stt = Math.round(sellVal * 0.00025);
+                txn = turnover * 0.0000307;
+                stamp = Math.round(buyVal * 0.00003);
+              } else {
+                brokerage = flatBrk * 2;
+                stt = Math.round(turnover * 0.001);
+                txn = turnover * 0.0000307;
+                stamp = Math.round(buyVal * 0.00015);
+              }
+
+              var sebi = turnover * 0.000001;
+              var gst = (brokerage + txn + sebi) * 0.18;
+              var totalCh = brokerage + stt + txn + sebi + stamp + gst;
+              var net = gross - totalCh;
+              var bePts = totalCh / qty;
+
+              outEl.innerHTML =
+                '<div class="tbh-line"><span>Gross P&amp;L</span><strong class="' + (gross >= 0 ? "tbh-pos" : "tbh-neg") + '">' + ctx.esc(ctx.fmtMoney(gross, true)) + '</strong></div>' +
+                '<div class="tbh-line"><span>Brokerage (Buy + Sell)</span><span>₹' + brokerage.toFixed(2) + '</span></div>' +
+                '<div class="tbh-line"><span>STT + Stamp Duty</span><span>₹' + (stt + stamp).toFixed(2) + '</span></div>' +
+                '<div class="tbh-line"><span>Exchange + SEBI + GST</span><span>₹' + (txn + sebi + gst).toFixed(2) + '</span></div>' +
+                '<div class="tbh-line"><span>Total Charges</span><strong class="tbh-warn">₹' + totalCh.toFixed(2) + '</strong></div>' +
+                '<div class="tbh-line total"><span>Net In-Hand</span><span class="' + (net >= 0 ? "tbh-pos" : "tbh-neg") + '">' + ctx.esc(ctx.fmtMoney(net, true)) + '</span></div>' +
+                '<div style="font-size:11px;color:var(--tbh-muted);margin-top:6px;">Breakeven Move: <strong>+' + bePts.toFixed(2) + ' pts</strong> (Turnover ₹' + Math.round(turnover).toLocaleString("en-IN") + ')</div>';
+            }
+
+            segEl.addEventListener("change", function () {
+              brkEl.value = segEl.value === "delivery" ? "0" : "20";
+              calc();
+            });
+            [buyEl, sellEl, qtyEl, brkEl].forEach(function (inp) { inp.addEventListener("input", calc); });
+            calc();
+          }
+        });
+      }
+
+      /* --- MODULE 4: Loss Recovery Calculator --- */
+      if (HUB_CONFIG.enabled.recoveryCalc) {
+        API.register({
+          id: "recovery-calc",
+          label: "Loss Recovery",
+          shortLabel: "Recovery",
+          subtitle: "Drawdown se wapas breakeven ke liye kitna % chahiye",
+          order: 40,
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
+          render: function (el, ctx) {
+            var s = ctx.computeStats("all");
+            var defCap = s.startCapital > 0 ? Math.round(s.startCapital) : 50000;
+            var defDd = s.maxDdPct >= 1 && s.maxDdPct < 95 ? Math.round(s.maxDdPct) : 20;
+
+            el.innerHTML =
+              '<div class="tbh-grid-2" style="margin-bottom:10px;">' +
+                '<div class="tbh-field"><label for="tbh-rc-cap">Capital (₹)</label><input id="tbh-rc-cap" type="number" min="100" value="' + defCap + '" /></div>' +
+                '<div class="tbh-field"><label for="tbh-rc-dd">Drawdown (%)</label><input id="tbh-rc-dd" type="number" min="1" max="95" step="0.5" value="' + defDd + '" /></div>' +
+              '</div>' +
+              '<div class="tbh-grid-2" id="tbh-rc-cards"></div>' +
+              '<table class="tbh-table" id="tbh-rc-table"></table>' +
+              '<div class="tbh-note">Rule: Daily loss cap lagane se account bada drawdown (30%–50%) hit nahi karta aur recovery fast rehti hai.</div>';
+
+            var capEl = el.querySelector("#tbh-rc-cap");
+            var ddEl = el.querySelector("#tbh-rc-dd");
+            var cardsEl = el.querySelector("#tbh-rc-cards");
+            var tblEl = el.querySelector("#tbh-rc-table");
+
+            function calc() {
+              var cap = Math.max(100, Number(capEl.value) || 50000);
+              var dd = Math.min(95, Math.max(0.5, Number(ddEl.value) || 1));
+              var lost = cap * (dd / 100);
+              var rem = cap - lost;
+              var gainNeeded = (dd / (100 - dd)) * 100;
+
+              cardsEl.innerHTML =
+                '<div class="tbh-tile"><span class="tbh-tile-k">Gain Needed</span><span class="tbh-tile-v tbh-warn">+' + gainNeeded.toFixed(1) + '%</span><span class="tbh-tile-s">Breakeven ke liye</span></div>' +
+                '<div class="tbh-tile"><span class="tbh-tile-k">Remaining Capital</span><span class="tbh-tile-v">' + ctx.esc(ctx.fmtCompact(rem)).replace(/^\+/, "") + '</span><span class="tbh-tile-s">Loss: -' + Math.round(lost).toLocaleString("en-IN") + '</span></div>';
+
+              var rows = [5, 10, 15, 20, 30, 50, 75];
+              tblEl.innerHTML = '<thead><tr><th>Loss %</th><th>Recovery Needed</th><th>Left (on ₹' + Math.round(cap / 1000) + 'k)</th></tr></thead><tbody>' +
+                rows.map(function (p) {
+                  var req = (p / (100 - p)) * 100;
+                  var left = cap * (1 - p / 100);
+                  var hl = Math.abs(p - dd) <= 2.5 ? ' class="is-hl"' : '';
+                  return '<tr' + hl + '><td>-' + p + '%</td><td class="tbh-warn">+' + req.toFixed(1) + '%</td><td>₹' + Math.round(left).toLocaleString("en-IN") + '</td></tr>';
+                }).join("") + '</tbody>';
+            }
+
+            capEl.addEventListener("input", calc);
+            ddEl.addEventListener("input", calc);
+            calc();
+          }
+        });
+      }
+
+      /* =====================================================================
+         6. FUTURE FEATURE TEMPLATE (Jab agla feature add karna ho!)
+         Bas neeche wali lines copy karke naya id/label/render paste karein:
+
+         window.TB_FEATURE_HUB.register({
+           id: "mistake-cost",
+           label: "Mistake Cost",
+           shortLabel: "Mistakes",
+           subtitle: "FOMO / Revenge trade ne kitna paisa liya",
+           order: 50,
+           icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>',
+           render: function (el, ctx) {
+             el.innerHTML = '<div class="tbh-note">Total trades: ' + ctx.trades.length + '</div>';
+           }
+         });
+         ===================================================================== */
+
+      function scheduleLayout() {
+        if (layoutTimer) clearTimeout(layoutTimer);
+        layoutTimer = setTimeout(applyLayout, 90);
+      }
+
+      function init() {
+        ensureShell();
+        renderNavButtons();
+        applyLayout();
+        [250, 800, 1800].forEach(function (ms) { setTimeout(applyLayout, ms); });
+
+        window.addEventListener("resize", scheduleLayout);
+        window.addEventListener("orientationchange", function () { setTimeout(applyLayout, 180); });
+
+        /* Watch only landing page visibility class/style so logged-out view stays clean */
+        var lp = document.getElementById("tb-landing-page");
+        if (lp && typeof MutationObserver === "function") {
+          new MutationObserver(scheduleLayout).observe(lp, { attributes: true, attributeFilter: ["class", "style"] });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+<!-- ==================== END LEFT-SIDE FEATURE HUB ==================== -->
 </body>
 </html>
