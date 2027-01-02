@@ -1502,7 +1502,7 @@ function renderStrategyBreakdown(trades) {
         return `
           <div onclick="openDetailModal('${t.id}')" class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer flex items-center justify-between gap-3 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${isLong ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400'}">
+              <div class="w-16 h-9 rounded-xl flex items-center justify-center font-bold text-[11px] tracking-wide whitespace-nowrap shrink-0 ${isLong ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400'}">
                 ${isLong ? 'LONG' : 'SHORT'}
               </div>
               <div class="min-w-0">
