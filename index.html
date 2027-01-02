@@ -3526,6 +3526,7 @@ function renderStrategyBreakdown(trades) {
         <!-- Desktop 3 Tabs in Header -->
         <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/60" aria-label="Landing Navigation">
           <button type="button" onclick="window.switchLandingTab('about', true)" id="lp-top-tab-about" class="px-3 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition">About Us</button>
+         <button type="button" onclick="window.openLandingBrokerageCalc()" id="lp-top-tab-brokerage" class="px-2.5 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-white/70 dark:hover:bg-slate-700/70 whitespace-nowrap shrink-0 transition">Brokerage<span class="hidden lg:inline"> Calculator</span><span class="lg:hidden"> Calc</span></button>
           <button type="button" onclick="window.switchLandingTab('subscription', true)" id="lp-top-tab-subscription" class="px-3 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition">Subscription</button>
           <button type="button" onclick="window.switchLandingTab('help', true)" id="lp-top-tab-help" class="px-3 lg:px-4 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition">Help</button>
         </nav>
@@ -3561,7 +3562,8 @@ function renderStrategyBreakdown(trades) {
       <div id="lp-mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
         <div class="px-4 py-4 space-y-2">
           <button type="button" onclick="window.switchLandingTab('about', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">About Us</button>
-          <button type="button" onclick="window.switchLandingTab('subscription', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Subscription</button>
+          <button type="button" onclick="window.toggleLandingMobileMenu(true); window.openLandingBrokerageCalc();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/15 transition">Brokerage Calculator</button>
+         <button type="button" onclick="window.switchLandingTab('subscription', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Subscription</button>
           <button type="button" onclick="window.switchLandingTab('help', true); window.toggleLandingMobileMenu(true);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Help</button>
 
           <div class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
