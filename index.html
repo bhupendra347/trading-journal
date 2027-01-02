@@ -11176,5 +11176,662 @@ if (tabId === "refund") {
     })();
   </script>
 <!-- ==================== END LEFT-SIDE FEATURE HUB ==================== -->
+<!-- ==================== FEATURE #5: DAILY RULES & KILL-SWITCH (Paste right before </body>) ==================== -->
+<script id="tb-hub-feat-daily-rules">
+    (function () {
+      "use strict";
+
+      if (window.__tbDailyRulesLoaded) return;
+      window.__tbDailyRulesLoaded = true;
+
+      var RULES_KEY = "tb_daily_rules_v1";
+      var CHECKLIST_KEY = "tb_dr_checklist_v1";
+      var COOLDOWN_KEY = "tb_dr_cooldown_end_v1";
+
+      var DEFAULT_RULES = {
+        maxTrades: 3,       // Ek din mein maximum allowed trades
+        maxLoss: 1500,      // Daily max loss limit (₹)
+        dailyTarget: 3000,  // Daily profit target (₹) — 0 = OFF
+        maxRiskPct: 1.0     // Per trade max risk (%)
+      };
+
+      var CHECKLIST_ITEMS = [
+        { id: "trend", text: "Aaj ka market trend aur key levels check kiye" },
+        { id: "sl", text: "Trade lene se pehle Stop Loss fix kar liya hai" },
+        { id: "setup", text: "Yeh setup meri trading strategy se match karta hai" },
+        { id: "mood", text: "Main calm hoon — FOMO ya revenge trade nahi le raha" },
+        { id: "size", text: "Position size mere max risk limit ke andar hai" }
+      ];
+
+      /* In-memory fallback agar browser mein localStorage blocked ho */
+      var memRules = Object.assign({}, DEFAULT_RULES);
+      var memCheck = { date: "", done: {} };
+      var memCooldownEnd = 0;
+
+      /* Inject standalone scoped CSS (reuses --tbh-* variables from Hub) */
+      function ensureStyles() {
+        if (document.getElementById("tb-dr-css")) return;
+        var st = document.createElement("style");
+        st.id = "tb-dr-css";
+        st.textContent = [
+          ".tbdr-tabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--tbh-surface-2);border:1px solid var(--tbh-border);margin-bottom:11px;}",
+          ".tbdr-tab{flex:1;appearance:none;border:0;background:transparent;color:var(--tbh-muted);font:inherit;font-size:11.5px;font-weight:700;padding:7px 8px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background-color 140ms ease,color 140ms ease;}",
+          ".tbdr-tab.is-active{background:var(--tbh-bg);color:var(--tbh-text);box-shadow:0 1px 4px rgba(0,0,0,0.16);}",
+          ".tbdr-status{border-radius:13px;padding:11px 12px;border:1px solid var(--tbh-border);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;}",
+          ".tbdr-status.is-safe{background:var(--tbh-green-soft);border-color:rgba(16,185,129,0.34);}",
+          ".tbdr-status.is-caution{background:var(--tbh-amber-soft);border-color:rgba(245,158,11,0.38);}",
+          ".tbdr-status.is-stop{background:var(--tbh-red-soft);border-color:rgba(244,63,94,0.42);}",
+          ".tbdr-status.is-target{background:var(--tbh-active-bg);border-color:var(--tbh-active-bd);}",
+          ".tbdr-st-title{font-size:12.5px;font-weight:800;line-height:1.2;color:var(--tbh-text);}",
+          ".tbdr-st-sub{font-size:11px;color:var(--tbh-text-2);margin-top:2px;line-height:1.3;}",
+          ".tbdr-pill{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:0.04em;white-space:nowrap;flex-shrink:0;}",
+          ".tbdr-status.is-safe .tbdr-pill{background:rgba(16,185,129,0.20);color:var(--tbh-green);}",
+          ".tbdr-status.is-caution .tbdr-pill{background:rgba(245,158,11,0.22);color:var(--tbh-amber);}",
+          ".tbdr-status.is-stop .tbdr-pill{background:rgba(244,63,94,0.22);color:var(--tbh-red);}",
+          ".tbdr-status.is-target .tbdr-pill{background:rgba(59,130,246,0.22);color:var(--tbh-accent-tx);}",
+          ".tbdr-prog-block{margin-top:9px;background:var(--tbh-surface);border:1px solid var(--tbh-border);border-radius:11px;padding:9px 11px;}",
+          ".tbdr-prog-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--tbh-text-2);gap:8px;}",
+          ".tbdr-prog-track{height:8px;width:100%;border-radius:999px;background:var(--tbh-surface-2);overflow:hidden;margin-top:6px;border:1px solid var(--tbh-border);}",
+          ".tbdr-prog-fill{height:100%;border-radius:999px;transition:width 220ms ease;}",
+          ".tbdr-fill-green{background:linear-gradient(90deg,#10b981,#34d399);}",
+          ".tbdr-fill-amber{background:linear-gradient(90deg,#f59e0b,#fbbf24);}",
+          ".tbdr-fill-red{background:linear-gradient(90deg,#e11d48,#fb7185);}",
+          ".tbdr-fill-blue{background:linear-gradient(90deg,#2563eb,#60a5fa);}",
+          ".tbdr-timer{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;background:var(--tbh-surface);border:1px solid var(--tbh-border);}",
+          ".tbdr-timer-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tbh-text);}",
+          ".tbdr-lastday{margin-top:9px;padding:8px 11px;border-radius:10px;background:var(--tbh-surface);border:1px dashed var(--tbh-border);font-size:11px;color:var(--tbh-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;}",
+          ".tbdr-check-list{display:flex;flex-direction:column;gap:6px;}",
+          ".tbdr-check-item{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;min-height:42px;border-radius:11px;background:var(--tbh-surface);border:1px solid var(--tbh-border);cursor:pointer;font-size:12px;font-weight:600;color:var(--tbh-text);transition:border-color 140ms ease,background-color 140ms ease;}",
+          ".tbdr-check-item.is-done{background:var(--tbh-green-soft);border-color:rgba(16,185,129,0.34);}",
+          ".tbdr-check-item input{width:17px;height:17px;margin-top:1px;accent-color:#10b981;flex-shrink:0;cursor:pointer;}",
+          ".tbdr-tiny-btn{appearance:none;border:1px solid var(--tbh-border);background:var(--tbh-surface-2);color:var(--tbh-text);font:inherit;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:border-color 140ms ease,background-color 140ms ease;}",
+          ".tbdr-tiny-btn:hover{border-color:var(--tbh-accent);}"
+        ].join("\n");
+        document.head.appendChild(st);
+      }
+
+      /* Safe storage helpers */
+      function loadRules() {
+        try {
+          var raw = window.localStorage.getItem(RULES_KEY);
+          if (!raw) return Object.assign({}, memRules);
+          var obj = JSON.parse(raw);
+          return {
+            maxTrades: Math.max(1, Math.min(50, Math.round(Number(obj.maxTrades) || DEFAULT_RULES.maxTrades))),
+            maxLoss: Math.max(50, Number(obj.maxLoss) || DEFAULT_RULES.maxLoss),
+            dailyTarget: Math.max(0, Number.isFinite(Number(obj.dailyTarget)) ? Number(obj.dailyTarget) : DEFAULT_RULES.dailyTarget),
+            maxRiskPct: Math.max(0.1, Math.min(20, Number(obj.maxRiskPct) || DEFAULT_RULES.maxRiskPct))
+          };
+        } catch (e) {
+          return Object.assign({}, memRules);
+        }
+      }
+
+      function saveRules(next) {
+        memRules = Object.assign({}, next);
+        try { window.localStorage.setItem(RULES_KEY, JSON.stringify(next)); } catch (e) {}
+      }
+
+      /* IST-aware YYYY-MM-DD key so Indian market days never shift around midnight */
+      function getTodayKey() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (e) {
+          var d = new Date();
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+      }
+
+      function loadChecklist(todayKey) {
+        try {
+          var raw = window.localStorage.getItem(CHECKLIST_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.date === todayKey && parsed.done && typeof parsed.done === "object") {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        if (memCheck.date === todayKey) return memCheck;
+        return { date: todayKey, done: {} };
+      }
+
+      function saveChecklist(obj) {
+        memCheck = obj;
+        try { window.localStorage.setItem(CHECKLIST_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function loadCooldownEnd() {
+        try {
+          var raw = Number(window.localStorage.getItem(COOLDOWN_KEY) || 0);
+          return Number.isFinite(raw) ? raw : memCooldownEnd;
+        } catch (e) {
+          return memCooldownEnd;
+        }
+      }
+
+      function saveCooldownEnd(ts) {
+        memCooldownEnd = ts;
+        try {
+          if (ts > 0) window.localStorage.setItem(COOLDOWN_KEY, String(ts));
+          else window.localStorage.removeItem(COOLDOWN_KEY);
+        } catch (e) {}
+      }
+
+      /* Safe numeric & trade extraction helpers */
+      function toNum(v) {
+        if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+        if (typeof v === "string") {
+          var cleaned = v.replace(/[₹$€£,\s+]/g, "").replace(/\u2212/g, "-");
+          if (!cleaned) return NaN;
+          var parsed = Number(cleaned);
+          return Number.isFinite(parsed) ? parsed : NaN;
+        }
+        return NaN;
+      }
+
+      function tradePnl(t) {
+        var direct = toNum(t.netPnl != null ? t.netPnl : (t.netPL != null ? t.netPL : (t.pnl != null ? t.pnl : (t.profit != null ? t.profit : t.pl))));
+        if (!Number.isNaN(direct)) return Math.round(direct * 100) / 100;
+        var entry = toNum(t.entry != null ? t.entry : t.entryPrice);
+        var exit = toNum(t.exit != null ? t.exit : t.exitPrice);
+        var qty = toNum(t.qty != null ? t.qty : t.quantity);
+        if (!Number.isNaN(entry) && !Number.isNaN(exit) && !Number.isNaN(qty) && qty > 0) {
+          var dir = String(t.side || t.direction || t.type || "long").toLowerCase();
+          var isShort = dir.indexOf("short") !== -1 || dir.indexOf("sell") !== -1 || dir === "pe";
+          var ch = (toNum(t.charges) || 0) + (toNum(t.brokerage) || 0) + (toNum(t.fees) || 0);
+          return Math.round(((isShort ? (entry - exit) * qty : (exit - entry) * qty) - ch) * 100) / 100;
+        }
+        return NaN;
+      }
+
+      function tradeDateKey(t) {
+        if (!t || typeof t !== "object") return null;
+        var raw = t.exitDate || t.closeDate || t.date || t.tradeDate || t.entryDate || t.createdAt || t.timestamp;
+        if (raw == null || raw === "") return null;
+        try {
+          if (typeof raw === "string") {
+            var s = raw.trim();
+            var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+            var dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2, "0") + "-" + String(dmy[1]).padStart(2, "0");
+          }
+          var dt = null;
+          if (typeof raw === "object") {
+            if (typeof raw.toDate === "function") dt = raw.toDate();
+            else if (typeof raw.seconds === "number") dt = new Date(raw.seconds * 1000);
+          } else if (typeof raw === "number") {
+            dt = new Date(raw < 1e12 ? raw * 1000 : raw);
+          } else {
+            dt = new Date(raw);
+          }
+          if (!dt || Number.isNaN(dt.getTime())) return null;
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(dt);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getCapitalFallback() {
+        try {
+          if (typeof state !== "undefined" && state && state.settings) {
+            var c1 = toNum(state.settings.startingCapital || state.settings.initialCapital || state.settings.capital);
+            if (!Number.isNaN(c1) && c1 > 0) return c1;
+          }
+        } catch (e) {}
+        try {
+          if (window.state && window.state.settings) {
+            var c2 = toNum(window.state.settings.startingCapital || window.state.settings.initialCapital || window.state.settings.capital);
+            if (!Number.isNaN(c2) && c2 > 0) return c2;
+          }
+        } catch (e) {}
+        return 0;
+      }
+
+      /* Compute today's live metrics + latest logged day fallback */
+      function computeTodaySnapshot(trades, rules) {
+        var todayKey = getTodayKey();
+        var todayCount = 0;
+        var todayWins = 0;
+        var todayLosses = 0;
+        var todayPnl = 0;
+        var byDay = {};
+
+        var list = Array.isArray(trades) ? trades : [];
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i];
+          if (!t || typeof t !== "object") continue;
+          var st = String(t.status || "").toLowerCase().trim();
+          if (st === "open" || st === "active" || st === "pending" || st === "planned") continue;
+          var pnl = tradePnl(t);
+          if (Number.isNaN(pnl)) continue;
+          var dk = tradeDateKey(t);
+          if (!dk) continue;
+
+          if (!byDay[dk]) byDay[dk] = { date: dk, count: 0, pnl: 0 };
+          byDay[dk].count++;
+          byDay[dk].pnl += pnl;
+
+          if (dk === todayKey) {
+            todayCount++;
+            todayPnl += pnl;
+            if (pnl > 0) todayWins++;
+            else if (pnl < 0) todayLosses++;
+          }
+        }
+
+        todayPnl = Math.round(todayPnl * 100) / 100;
+        var lossUsed = todayPnl < 0 ? Math.abs(todayPnl) : 0;
+        var lossLeft = Math.max(0, rules.maxLoss - lossUsed);
+        var tradesLeft = Math.max(0, rules.maxTrades - todayCount);
+        var lossPct = Math.min(100, (lossUsed / rules.maxLoss) * 100);
+        var tradePct = Math.min(100, (todayCount / rules.maxTrades) * 100);
+        var targetPct = rules.dailyTarget > 0 ? Math.min(100, (Math.max(0, todayPnl) / rules.dailyTarget) * 100) : 0;
+
+        /* Find most recent trading day if today is empty */
+        var dayKeys = Object.keys(byDay).sort();
+        var lastDay = dayKeys.length ? byDay[dayKeys[dayKeys.length - 1]] : null;
+        if (lastDay) lastDay.pnl = Math.round(lastDay.pnl * 100) / 100;
+
+        var status = {
+          code: "safe",
+          pill: "SAFE",
+          title: "Rules Safe — Discipline ON",
+          sub: "Aaj limit ke andar hain. Sirf A+ setup hi trade karein."
+        };
+        if (lossUsed >= rules.maxLoss) {
+          status = {
+            code: "stop",
+            pill: "STOP",
+            title: "Daily Loss Limit Hit!",
+            sub: "Kill-Switch active — revenge trade se bachne ke liye aaj screen close karein."
+          };
+        } else if (todayCount > rules.maxTrades) {
+          status = {
+            code: "stop",
+            pill: "STOP",
+            title: "Overtrading Limit Crossed!",
+            sub: "Max " + rules.maxTrades + " trades poore ho chuke hain. Agle din fresh start karein."
+          };
+        } else if (rules.dailyTarget > 0 && todayPnl >= rules.dailyTarget) {
+          status = {
+            code: "target",
+            pill: "TARGET HIT",
+            title: "Daily Target Achieved!",
+            sub: "Aaj ka goal poora ho gaya — profit wapas market ko dene se bachein."
+          };
+        } else if (lossUsed >= rules.maxLoss * 0.75 || todayCount === rules.maxTrades) {
+          status = {
+            code: "caution",
+            pill: "CAUTION",
+            title: "Limit Ke Kareeb Hain",
+            sub: todayCount === rules.maxTrades
+              ? "Aaj ke sabhi " + rules.maxTrades + " trades ho gaye — ab koi naya trade avoid karein."
+              : "Daily loss limit ka " + Math.round(lossPct) + "% use ho chuka hai. Risk aadha karein."
+          };
+        }
+
+        return {
+          todayKey: todayKey,
+          todayCount: todayCount,
+          todayWins: todayWins,
+          todayLosses: todayLosses,
+          todayPnl: todayPnl,
+          lossUsed: lossUsed,
+          lossLeft: lossLeft,
+          tradesLeft: tradesLeft,
+          lossPct: lossPct,
+          tradePct: tradePct,
+          targetPct: targetPct,
+          lastDay: lastDay,
+          status: status
+        };
+      }
+
+      /* Gently update only the sidebar button badge text without re-rendering layout */
+      function syncSidebarBadge(badgeTxt) {
+        var btn = document.querySelector('#tbh-rail [data-tbh-id="daily-rules"]');
+        if (!btn) return;
+        var badge = btn.querySelector(".tbh-nav-badge");
+        if (!badge) return;
+        badge.textContent = badgeTxt;
+        if (badgeTxt === "STOP") {
+          badge.style.background = "var(--tbh-red-soft)";
+          badge.style.color = "var(--tbh-red)";
+        } else if (badgeTxt === "TARGET" || badgeTxt === "HIT") {
+          badge.style.background = "var(--tbh-active-bg)";
+          badge.style.color = "var(--tbh-accent-tx)";
+        } else if (badgeTxt === "WARN") {
+          badge.style.background = "var(--tbh-amber-soft)";
+          badge.style.color = "var(--tbh-amber)";
+        } else {
+          badge.style.background = "var(--tbh-green-soft)";
+          badge.style.color = "var(--tbh-green)";
+        }
+      }
+
+      function computeBadgeLabel(snap) {
+        if (snap.status.code === "stop") return "STOP";
+        if (snap.status.code === "target") return "HIT";
+        if (snap.status.code === "caution") return "WARN";
+        return "NEW";
+      }
+
+      function clearTimer() {
+        if (window.__tbDrTimerId) {
+          clearInterval(window.__tbDrTimerId);
+          window.__tbDrTimerId = null;
+        }
+      }
+
+      function registerPlugin() {
+        var hub = window.TB_FEATURE_HUB;
+        if (!hub || typeof hub.register !== "function") return false;
+        if (hub.config && hub.config.enabled && hub.config.enabled.dailyRules === false) return true;
+
+        ensureStyles();
+        var activeSubTab = "today"; // today | checklist | settings
+
+        var initRules = loadRules();
+        var initTrades = [];
+        try {
+          if (typeof state !== "undefined" && state && Array.isArray(state.trades)) initTrades = state.trades;
+          else if (window.state && Array.isArray(window.state.trades)) initTrades = window.state.trades;
+        } catch (e) {}
+        var initSnap = computeTodaySnapshot(initTrades, initRules);
+
+        hub.register({
+          id: "daily-rules",
+          label: "Daily Rules",
+          shortLabel: "Rules",
+          subtitle: "Kill-switch, daily limits & pre-trade checklist",
+          order: 50,
+          badge: computeBadgeLabel(initSnap),
+          icon: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+          render: function (el, ctx) {
+            clearTimer();
+
+            function formatMMSS(sec) {
+              var s = Math.max(0, Math.floor(sec));
+              var m = Math.floor(s / 60);
+              var r = s % 60;
+              return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+            }
+
+            function paint() {
+              clearTimer();
+              var rules = loadRules();
+              var snap = computeTodaySnapshot(ctx.trades, rules);
+              var checklist = loadChecklist(snap.todayKey);
+              var doneCount = CHECKLIST_ITEMS.filter(function (item) { return Boolean(checklist.done[item.id]); }).length;
+              var cap = getCapitalFallback();
+              var riskAmt = cap > 0 ? Math.round((cap * rules.maxRiskPct) / 100) : 0;
+
+              syncSidebarBadge(computeBadgeLabel(snap));
+
+              var tabsHtml =
+                '<div class="tbdr-tabs" role="tablist">' +
+                  '<button type="button" class="tbdr-tab' + (activeSubTab === "today" ? " is-active" : "") + '" data-dr-tab="today">Today</button>' +
+                  '<button type="button" class="tbdr-tab' + (activeSubTab === "checklist" ? " is-active" : "") + '" data-dr-tab="checklist">Checklist (' + doneCount + '/5)</button>' +
+                  '<button type="button" class="tbdr-tab' + (activeSubTab === "settings" ? " is-active" : "") + '" data-dr-tab="settings">Rules</button>' +
+                '</div>';
+
+              var bodyHtml = "";
+
+              if (activeSubTab === "today") {
+                var lossBarCls = snap.lossPct >= 100 ? "tbdr-fill-red" : (snap.lossPct >= 75 ? "tbdr-fill-amber" : "tbdr-fill-green");
+                var tradeBarCls = snap.todayCount > rules.maxTrades ? "tbdr-fill-red" : (snap.todayCount === rules.maxTrades ? "tbdr-fill-amber" : "tbdr-fill-blue");
+                var cooldownEnd = loadCooldownEnd();
+                var remSec = Math.max(0, Math.ceil((cooldownEnd - Date.now()) / 1000));
+
+                var lastDayHtml = "";
+                if (snap.todayCount === 0 && snap.lastDay) {
+                  lastDayHtml = '<div class="tbdr-lastday">' +
+                    '<span>Last logged day: <strong>' + ctx.esc(snap.lastDay.date) + '</strong> (' + snap.lastDay.count + 'T)</span>' +
+                    '<strong class="' + (snap.lastDay.pnl >= 0 ? "tbh-pos" : "tbh-neg") + '">' + ctx.esc(ctx.fmtCompact(snap.lastDay.pnl)) + '</strong>' +
+                  '</div>';
+                }
+
+                var targetBlock = rules.dailyTarget > 0
+                  ? '<div class="tbdr-prog-block">' +
+                      '<div class="tbdr-prog-head"><span>Daily Target</span><span>' + ctx.esc(ctx.fmtCompact(Math.max(0, snap.todayPnl))) + ' / ' + ctx.esc(ctx.fmtCompact(rules.dailyTarget)).replace(/^\+/, "") + '</span></div>' +
+                      '<div class="tbdr-prog-track"><div class="tbdr-prog-fill tbdr-fill-blue" style="width:' + snap.targetPct.toFixed(1) + '%;"></div></div>' +
+                    '</div>'
+                  : '';
+
+                bodyHtml =
+                  '<div class="tbdr-status is-' + snap.status.code + '">' +
+                    '<div style="min-width:0;">' +
+                      '<div class="tbdr-st-title">' + ctx.esc(snap.status.title) + '</div>' +
+                      '<div class="tbdr-st-sub">' + ctx.esc(snap.status.sub) + '</div>' +
+                    '</div>' +
+                    '<span class="tbdr-pill">' + ctx.esc(snap.status.pill) + '</span>' +
+                  '</div>' +
+
+                  '<div class="tbh-grid-2">' +
+                    '<div class="tbh-tile">' +
+                      '<span class="tbh-tile-k">Today P&amp;L</span>' +
+                      '<span class="tbh-tile-v ' + (snap.todayPnl > 0 ? "tbh-pos" : (snap.todayPnl < 0 ? "tbh-neg" : "")) + '">' + ctx.esc(ctx.fmtCompact(snap.todayPnl)) + '</span>' +
+                      '<span class="tbh-tile-s">' + ctx.esc(snap.todayKey) + '</span>' +
+                    '</div>' +
+                    '<div class="tbh-tile">' +
+                      '<span class="tbh-tile-k">Trades Left</span>' +
+                      '<span class="tbh-tile-v ' + (snap.todayCount > rules.maxTrades ? "tbh-neg" : "") + '">' + snap.tradesLeft + '</span>' +
+                      '<span class="tbh-tile-s">' + snap.todayCount + ' / ' + rules.maxTrades + ' logged</span>' +
+                    '</div>' +
+                    '<div class="tbh-tile">' +
+                      '<span class="tbh-tile-k">Loss Budget Left</span>' +
+                      '<span class="tbh-tile-v ' + (snap.lossLeft <= 0 ? "tbh-neg" : "tbh-pos") + '">' + ctx.esc(ctx.fmtCompact(snap.lossLeft)).replace(/^\+/, "") + '</span>' +
+                      '<span class="tbh-tile-s">Max: ' + ctx.esc(ctx.fmtCompact(rules.maxLoss)).replace(/^\+/, "") + '</span>' +
+                    '</div>' +
+                    '<div class="tbh-tile">' +
+                      '<span class="tbh-tile-k">Risk / Trade</span>' +
+                      '<span class="tbh-tile-v">' + rules.maxRiskPct.toFixed(1) + '%</span>' +
+                      '<span class="tbh-tile-s">' + (riskAmt > 0 ? "≈ ₹" + riskAmt.toLocaleString("en-IN") : "Set capital in Settings") + '</span>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="tbdr-prog-block">' +
+                    '<div class="tbdr-prog-head"><span>Daily Loss Used</span><span>' + ctx.esc(ctx.fmtCompact(-snap.lossUsed)).replace(/^\+/, "") + ' / -₹' + Math.round(rules.maxLoss).toLocaleString("en-IN") + '</span></div>' +
+                    '<div class="tbdr-prog-track"><div class="tbdr-prog-fill ' + lossBarCls + '" style="width:' + snap.lossPct.toFixed(1) + '%;"></div></div>' +
+                  '</div>' +
+
+                  '<div class="tbdr-prog-block">' +
+                    '<div class="tbdr-prog-head"><span>Trades Used Today</span><span>' + snap.todayCount + ' / ' + rules.maxTrades + ' trades</span></div>' +
+                    '<div class="tbdr-prog-track"><div class="tbdr-prog-fill ' + tradeBarCls + '" style="width:' + snap.tradePct.toFixed(1) + '%;"></div></div>' +
+                  '</div>' +
+
+                  targetBlock +
+
+                  '<div class="tbdr-timer">' +
+                    '<div>' +
+                      '<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--tbh-muted);">Cool-Down Break</div>' +
+                      '<div class="tbdr-timer-val" id="tbdr-timer-val">' + (remSec > 0 ? formatMMSS(remSec) : "10:00") + '</div>' +
+                    '</div>' +
+                    '<div style="display:flex;gap:6px;">' +
+                      (remSec > 0
+                        ? '<button type="button" class="tbdr-tiny-btn" id="tbdr-timer-stop">Reset</button>'
+                        : '<button type="button" class="tbdr-tiny-btn" id="tbdr-timer-start">Start 10m Break</button>') +
+                    '</div>' +
+                  '</div>' +
+
+                  lastDayHtml +
+
+                  '<div class="tbh-row" style="margin-top:10px;margin-bottom:0;">' +
+                    '<span style="font-size:11px;color:var(--tbh-muted);">Checklist: <strong>' + doneCount + '/5 ready</strong></span>' +
+                    '<button type="button" class="tbdr-tiny-btn" id="tbdr-refresh-btn">Refresh Live</button>' +
+                  '</div>';
+              } else if (activeSubTab === "checklist") {
+                var itemsHtml = CHECKLIST_ITEMS.map(function (item) {
+                  var checked = Boolean(checklist.done[item.id]);
+                  return '<label class="tbdr-check-item' + (checked ? " is-done" : "") + '">' +
+                    '<input type="checkbox" data-dr-check="' + ctx.esc(item.id) + '"' + (checked ? " checked" : "") + ' />' +
+                    '<span>' + ctx.esc(item.text) + '</span>' +
+                  '</label>';
+                }).join("");
+
+                bodyHtml =
+                  '<div class="tbdr-status ' + (doneCount === 5 ? "is-safe" : "is-caution") + '">' +
+                    '<div>' +
+                      '<div class="tbdr-st-title">' + (doneCount === 5 ? "Ready to Trade!" : "Pre-Trade Checklist") + '</div>' +
+                      '<div class="tbdr-st-sub">' + (doneCount === 5 ? "Sabhi 5 rules clear hain — plan follow karein." : "Trade lene se pehle 5 checks tick karein (" + ctx.esc(snap.todayKey) + ").") + '</div>' +
+                    '</div>' +
+                    '<span class="tbdr-pill">' + doneCount + ' / 5</span>' +
+                  '</div>' +
+                  '<div class="tbdr-check-list">' + itemsHtml + '</div>' +
+                  '<div class="tbh-row" style="margin-top:10px;margin-bottom:0;">' +
+                    '<span style="font-size:10.5px;color:var(--tbh-muted);">Har subah auto-reset hota hai (IST)</span>' +
+                    '<button type="button" class="tbdr-tiny-btn" id="tbdr-check-reset">Clear All</button>' +
+                  '</div>';
+              } else {
+                bodyHtml =
+                  '<form id="tbdr-rules-form" novalidate>' +
+                    '<div class="tbh-grid-2" style="margin-bottom:10px;">' +
+                      '<div class="tbh-field">' +
+                        '<label for="tbdr-in-trades">Max Trades / Day</label>' +
+                        '<input id="tbdr-in-trades" type="number" min="1" max="50" step="1" value="' + rules.maxTrades + '" />' +
+                      '</div>' +
+                      '<div class="tbh-field">' +
+                        '<label for="tbdr-in-loss">Max Daily Loss (₹)</label>' +
+                        '<input id="tbdr-in-loss" type="number" min="50" step="50" value="' + rules.maxLoss + '" />' +
+                      '</div>' +
+                      '<div class="tbh-field">' +
+                        '<label for="tbdr-in-target">Daily Target (₹, 0 = OFF)</label>' +
+                        '<input id="tbdr-in-target" type="number" min="0" step="100" value="' + rules.dailyTarget + '" />' +
+                      '</div>' +
+                      '<div class="tbh-field">' +
+                        '<label for="tbdr-in-risk">Max Risk / Trade (%)</label>' +
+                        '<input id="tbdr-in-risk" type="number" min="0.1" max="20" step="0.1" value="' + rules.maxRiskPct + '" />' +
+                      '</div>' +
+                    '</div>' +
+                    '<button type="submit" class="tbh-btn tbh-btn-primary" style="width:100%;">Save Daily Rules</button>' +
+                  '</form>' +
+                  '<div class="tbh-note">Rules aapke browser mein safely save hote hain (zero database change). Jab bhi <strong>Max Loss</strong> ya <strong>Max Trades</strong> hit ho, yahan <strong>STOP</strong> alert dikhta hai.</div>';
+              }
+
+              el.innerHTML = tabsHtml + bodyHtml;
+
+              /* Sub-tab navigation */
+              el.querySelectorAll("[data-dr-tab]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  activeSubTab = btn.getAttribute("data-dr-tab");
+                  paint();
+                });
+              });
+
+              /* Today tab events */
+              var startBtn = el.querySelector("#tbdr-timer-start");
+              if (startBtn) {
+                startBtn.addEventListener("click", function () {
+                  saveCooldownEnd(Date.now() + 10 * 60 * 1000);
+                  ctx.toast("10-minute break started — charts band karke paani pi lein!");
+                  paint();
+                });
+              }
+
+              var stopBtn = el.querySelector("#tbdr-timer-stop");
+              if (stopBtn) {
+                stopBtn.addEventListener("click", function () {
+                  saveCooldownEnd(0);
+                  paint();
+                });
+              }
+
+              var refreshBtn = el.querySelector("#tbdr-refresh-btn");
+              if (refreshBtn) {
+                refreshBtn.addEventListener("click", function () {
+                  ctx.refresh();
+                  ctx.toast("Today stats refreshed!");
+                });
+              }
+
+              /* Live countdown tick while Today tab is open */
+              var timerValEl = el.querySelector("#tbdr-timer-val");
+              var endTs = loadCooldownEnd();
+              if (timerValEl && endTs > Date.now()) {
+                window.__tbDrTimerId = setInterval(function () {
+                  if (!document.body.contains(timerValEl)) {
+                    clearTimer();
+                    return;
+                  }
+                  var left = Math.ceil((endTs - Date.now()) / 1000);
+                  if (left <= 0) {
+                    saveCooldownEnd(0);
+                    clearTimer();
+                    ctx.toast("10m cool-down complete! Ab calm mind se decide karein.");
+                    paint();
+                  } else {
+                    timerValEl.textContent = formatMMSS(left);
+                  }
+                }, 1000);
+              }
+
+              /* Checklist events */
+              el.querySelectorAll("[data-dr-check]").forEach(function (cb) {
+                cb.addEventListener("change", function () {
+                  var curList = loadChecklist(snap.todayKey);
+                  curList.done[cb.getAttribute("data-dr-check")] = cb.checked;
+                  saveChecklist(curList);
+                  paint();
+                });
+              });
+
+              var clearBtn = el.querySelector("#tbdr-check-reset");
+              if (clearBtn) {
+                clearBtn.addEventListener("click", function () {
+                  saveChecklist({ date: snap.todayKey, done: {} });
+                  paint();
+                });
+              }
+
+              /* Settings form submit */
+              var form = el.querySelector("#tbdr-rules-form");
+              if (form) {
+                form.addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  var next = {
+                    maxTrades: Math.max(1, Math.min(50, Math.round(Number(el.querySelector("#tbdr-in-trades").value) || 3))),
+                    maxLoss: Math.max(50, Number(el.querySelector("#tbdr-in-loss").value) || 1500),
+                    dailyTarget: Math.max(0, Number(el.querySelector("#tbdr-in-target").value) || 0),
+                    maxRiskPct: Math.max(0.1, Math.min(20, Number(el.querySelector("#tbdr-in-risk").value) || 1.0))
+                  };
+                  saveRules(next);
+                  activeSubTab = "today";
+                  ctx.toast("Daily Rules save ho gaye!");
+                  paint();
+                });
+              }
+            }
+
+            paint();
+          }
+        });
+
+        syncSidebarBadge(computeBadgeLabel(initSnap));
+        return true;
+      }
+
+      /* Safe boot with retry so script works in any load order */
+      if (!registerPlugin()) {
+        var tries = 0;
+        var waitId = setInterval(function () {
+          tries++;
+          if (registerPlugin() || tries >= 25) clearInterval(waitId);
+        }, 150);
+      }
+    })();
+  </script>
+<!-- ==================== END FEATURE #5: DAILY RULES & KILL-SWITCH ==================== -->
 </body>
 </html>
